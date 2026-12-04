@@ -32,6 +32,7 @@ namespace VBTMProSuite
         private bool _darkMode = true;
         private string _activeView = "overview";
         private VbtmServiceStatus _lastStatus;
+        private Vp360ReminderService _reminderService;
 
         private readonly Dictionary<string, Button> _navButtons = new Dictionary<string, Button>();
         private readonly Dictionary<string, Panel> _viewPanels = new Dictionary<string, Panel>();
@@ -137,7 +138,8 @@ namespace VBTMProSuite
             _hostForm.Controls.Add(_topServiceBar);
             _moduleHostPanel.BringToFront();
 
-            _hostForm.FormClosing += (s, e) => VbtmLocalServiceManager.ShutdownOwnedProcessesOnly();
+            _reminderService = new Vp360ReminderService(_hostForm, (tid) => NavigateTo("tasks"));
+            _hostForm.FormClosing += (s, e) => { try { if (_reminderService != null) _reminderService.Dispose(); } catch { } VbtmLocalServiceManager.ShutdownOwnedProcessesOnly(); };
             _hostForm.Shown += (s, e) =>
             {
                 RefreshServicesAndCurrentView(true);
@@ -317,7 +319,7 @@ namespace VBTMProSuite
         private Panel BuildOverviewPanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.0.0-RC.9)", 16, 12));
+            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.1.0-RC.1)", 16, 12));
 
             _lblStatDocs = MakeStatCard(p, "Công văn Đến / Đi (SQLite)", "—", 16, 52, Color.FromArgb(56, 189, 248));
             _lblStatTasks = MakeStatCard(p, "Nhiệm vụ (Tổng / Quá hạn)", "—", 242, 52, Color.FromArgb(74, 222, 128));

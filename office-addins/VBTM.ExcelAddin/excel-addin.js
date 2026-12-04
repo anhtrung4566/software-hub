@@ -147,6 +147,55 @@
     document.getElementById('btnCopyExcelOut').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(document.getElementById('txtExcelOutput').value); showAlert('ok', 'Đã sao chép kết quả.'); } catch (e) {}
     });
+    const btnSpellXls = document.getElementById('btnExcelSpellVp360');
+    if (btnSpellXls && window.Vp360Engines) {
+      btnSpellXls.addEventListener('click', async () => {
+        try {
+          const cells = [];
+          if (typeof Excel !== 'undefined' && Excel.run) {
+            await Excel.run(async (ctx) => {
+              const range = ctx.workbook.getSelectedRange();
+              const sheet = range.worksheet;
+              range.load(['values', 'formulas', 'address']);
+              sheet.load('name');
+              await ctx.sync();
+              for (let r = 0; r < range.values.length; r++) {
+                for (let c = 0; c < range.values[r].length; c++) {
+                  cells.push({ sheet: sheet.name, address: `R${r + 1}C${c + 1}`, value: range.values[r][c], formula: range.formulas[r][c] });
+                }
+              }
+            });
+          } else {
+            const raw = (document.getElementById('txtExcelQuestion') || {}).value || '';
+            cells.push({ sheet: 'Preview', address: 'A1', value: raw, formula: '' });
+          }
+          const res = window.Vp360Engines.checkExcelCells(cells);
+          document.getElementById('txtExcelOutput').value = JSON.stringify(res, null, 2);
+          document.getElementById('excelResultCard').classList.remove('hidden');
+          showAlert('ok', `VP360 Excel Spell: kiểm tra ${res.checkedCells} ô, bảo vệ ${res.skippedProtected} ô công thức/số liệu, phát hiện ${res.findings.length} lỗi chính tả.`);
+        } catch (err) { showAlert('err', err.message || 'Lỗi kiểm tra chính tả Excel.'); }
+      });
+    }
+    const btnMoneyXls = document.getElementById('btnExcelMoneyVp360');
+    if (btnMoneyXls && window.Vp360Engines) {
+      btnMoneyXls.addEventListener('click', async () => {
+        try {
+          let val = (document.getElementById('txtExcelQuestion') || {}).value || '';
+          if (typeof Excel !== 'undefined' && Excel.run) {
+            await Excel.run(async (ctx) => {
+              const range = ctx.workbook.getSelectedRange();
+              range.load('values');
+              await ctx.sync();
+              if (range.values && range.values[0] && range.values[0][0] !== undefined) val = String(range.values[0][0]);
+            });
+          }
+          const r = window.Vp360Engines.numberToVietnameseWords(val, { currency: 'đồng', style: 'hanhchinh' });
+          document.getElementById('txtExcelOutput').value = r.ok ? r.words : r.error;
+          document.getElementById('excelResultCard').classList.remove('hidden');
+          showAlert(r.ok ? 'ok' : 'warn', r.ok ? 'Đã chuyển số tiền thành chữ (xem trước trước khi ghi).' : r.error);
+        } catch (err) { showAlert('err', err.message || 'Lỗi đọc số tiền.'); }
+      });
+    }
   }
 
   if (typeof Office !== 'undefined' && Office.onReady) Office.onReady(() => initExcelUi());

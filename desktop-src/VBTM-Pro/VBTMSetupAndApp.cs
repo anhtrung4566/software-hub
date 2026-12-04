@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.0.0-rc.9)")]
-[assembly: AssemblyDescription("VP360 Smart Office 4.0.0-rc.9: Mot nen tang – Toan dien nghiep vu van phong. Hop nhat 10 phan he VP360, SQLite cuc bo, 3 Office Add-ins (Word/Excel/PowerPoint).")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.1)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.1: Kanban, Desktop Reminder, Recurrence, KPI, Excel Spell, Signature Guard, VN Lunar Calendar, Money-to-Words, AI Text Cleaner, WPS Adapter")]
 [assembly: AssemblyCompany("VP360 Smart Office")]
-[assembly: AssemblyProduct("VP360 Smart Office 4.0.0-rc.9")]
-[assembly: AssemblyVersion("4.0.0.9")]
-[assembly: AssemblyFileVersion("4.0.0.9")]
-[assembly: AssemblyInformationalVersion("4.0.0-rc.9")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.1")]
+[assembly: AssemblyVersion("4.1.0.1")]
+[assembly: AssemblyFileVersion("4.1.0.1")]
+[assembly: AssemblyInformationalVersion("4.1.0-rc.1")]
 
 namespace VBTMProSuite
 {
@@ -6279,8 +6279,8 @@ namespace VBTMProSuite
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
 
-            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (RC.9)
-            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.0.0-rc.9)";
+            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.1)
+            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.1)";
             try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
                 this,

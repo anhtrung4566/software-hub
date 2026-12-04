@@ -18,7 +18,7 @@ const crypto = require('crypto');
 const os = require('os');
 const { DatabaseSync } = require('node:sqlite');
 
-const CURRENT_SCHEMA_VERSION = 1;
+const CURRENT_SCHEMA_VERSION = 2;
 
 function getDefaultDbPath() {
   if (process.env.VBTM_DB_PATH) return path.resolve(process.env.VBTM_DB_PATH);
@@ -167,6 +167,110 @@ class VbtmDatabase {
     this.db.prepare('INSERT OR IGNORE INTO security_policies(id, mode, offline_lockdown, classification, updated_at) VALUES(1, ?, 0, ?, ?)').run(
       'LOCAL_ONLY',
       'internal',
+      now
+    );
+
+    // Schema v2 Migration (VP360 4.1: Kanban, Recurrence, Reminders, Holidays, KPI) — idempotent & non-destructive!
+    this.migrateToV2();
+  }
+
+  migrateToV2() {
+    const cols = this.db.prepare('PRAGMA table_info(tasks);').all().map(r => r.name);
+    const addCol = (name, ddl) => {
+      if (!cols.includes(name)) this.db.exec(`ALTER TABLE tasks ADD COLUMN ${name} ${ddl};`);
+    };
+    addCol('kanban_status', "TEXT NOT NULL DEFAULT 'Chờ xử lý'");
+    addCol('position', 'INTEGER NOT NULL DEFAULT 0');
+    addCol('unit', "TEXT NOT NULL DEFAULT ''");
+    addCol('description', "TEXT NOT NULL DEFAULT ''");
+    addCol('tags_json', "TEXT NOT NULL DEFAULT '[]'");
+    addCol('checklist_json', "TEXT NOT NULL DEFAULT '[]'");
+    addCol('completed_at', "TEXT NOT NULL DEFAULT ''");
+    addCol('archived', 'INTEGER NOT NULL DEFAULT 0');
+
+    // Sync legacy completed tasks to kanban_status='Hoàn thành'
+    this.db.exec("UPDATE tasks SET kanban_status = 'Hoàn thành' WHERE status = 'Hoàn thành' AND kanban_status != 'Hoàn thành';");
+
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS task_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id TEXT NOT NULL,
+        action TEXT NOT NULL,
+        old_value TEXT NOT NULL DEFAULT '',
+        new_value TEXT NOT NULL DEFAULT '',
+        actor TEXT NOT NULL DEFAULT 'local',
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_task_hist_tid ON task_history(task_id);
+
+      CREATE TABLE IF NOT EXISTS recurrence_rules (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        owner TEXT NOT NULL DEFAULT '',
+        unit TEXT NOT NULL DEFAULT '',
+        priority TEXT NOT NULL DEFAULT 'Thường',
+        frequency TEXT NOT NULL DEFAULT 'MONTHLY',
+        interval_val INTEGER NOT NULL DEFAULT 1,
+        start_date TEXT NOT NULL,
+        end_date TEXT NOT NULL DEFAULT '',
+        count_limit INTEGER NOT NULL DEFAULT 12,
+        holiday_policy TEXT NOT NULL DEFAULT 'keep',
+        exceptions_json TEXT NOT NULL DEFAULT '[]',
+        paused INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS recurrence_instances (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        rule_id TEXT NOT NULL,
+        period_key TEXT NOT NULL,
+        task_id TEXT NOT NULL,
+        due_date TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        UNIQUE(rule_id, period_key)
+      );
+
+      CREATE TABLE IF NOT EXISTS reminders (
+        id TEXT PRIMARY KEY,
+        task_id TEXT DEFAULT NULL,
+        title TEXT NOT NULL,
+        remind_at TEXT NOT NULL,
+        privacy_mode INTEGER NOT NULL DEFAULT 1,
+        status TEXT NOT NULL DEFAULT 'pending',
+        snoozed_until TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_reminders_at ON reminders(remind_at, status);
+
+      CREATE TABLE IF NOT EXISTS reminder_delivery_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        reminder_id TEXT NOT NULL,
+        action TEXT NOT NULL,
+        delivered_at TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS holidays (
+        id TEXT PRIMARY KEY,
+        year INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        start_date TEXT NOT NULL,
+        end_date TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'statutory_holiday',
+        is_day_off INTEGER NOT NULL DEFAULT 1,
+        scope TEXT NOT NULL DEFAULT 'Toàn quốc',
+        source TEXT NOT NULL DEFAULT '',
+        verified_at TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'official'
+      );
+      CREATE INDEX IF NOT EXISTS idx_holidays_year ON holidays(year);
+    `);
+
+    const now = new Date().toISOString();
+    this.db.prepare('INSERT OR IGNORE INTO schema_migrations(version, description, applied_at) VALUES(?, ?, ?)').run(
+      2,
+      'VP360 4.1.0-rc.1 schema: Kanban, task_history, recurrence_rules/instances, reminders, holidays',
       now
     );
   }
@@ -511,6 +615,148 @@ class VbtmDatabase {
     }
     this.logAudit('BACKUP_RESTORED_SQLITE', res);
     return { ok: true, restored: res };
+  }
+
+  // ---------------- VP360 4.1: KANBAN, RECURRENCE, REMINDERS, HOLIDAYS ----------------
+  listKanbanTasks() {
+    return this.db.prepare('SELECT id, title, owner, unit, description, due_date AS dueDate, priority, status, kanban_status AS kanbanStatus, position, source_doc_id AS sourceDocId, tags_json AS tagsJson, checklist_json AS checklistJson, completed_at AS completedAt, archived, created_at AS createdAt, updated_at AS updatedAt FROM tasks WHERE archived = 0 ORDER BY position ASC, created_at DESC').all();
+  }
+
+  moveKanbanTask(id, kanbanStatus, position, actor = 'local') {
+    const validCols = new Set(['Chờ xử lý', 'Đang thực hiện', 'Chờ phối hợp', 'Chờ trình ký', 'Hoàn thành']);
+    if (!validCols.has(kanbanStatus)) throw new Error('Cột Kanban không hợp lệ: ' + kanbanStatus);
+    const cur = this.db.prepare('SELECT id, status, kanban_status FROM tasks WHERE id = ?').get(id);
+    if (!cur) throw new Error('Không tìm thấy nhiệm vụ: ' + id);
+    const now = new Date().toISOString();
+    const newStatus = kanbanStatus === 'Hoàn thành' ? 'Hoàn thành' : (kanbanStatus === 'Chờ xử lý' ? 'Chưa hoàn thành' : 'Đang xử lý');
+    const compAt = kanbanStatus === 'Hoàn thành' ? now : '';
+    this.db.exec('BEGIN IMMEDIATE;');
+    try {
+      this.db.prepare('UPDATE tasks SET kanban_status = ?, status = ?, position = ?, completed_at = ?, updated_at = ? WHERE id = ?').run(
+        kanbanStatus, newStatus, Number(position || 0), compAt, now, id
+      );
+      this.db.prepare('INSERT INTO task_history(task_id, action, old_value, new_value, actor, created_at) VALUES(?,?,?,?,?,?)').run(
+        id, 'KANBAN_MOVE', cur.kanban_status || '', kanbanStatus, actor, now
+      );
+      this.db.exec('COMMIT;');
+      return { ok: true, id, kanbanStatus, status: newStatus, updatedAt: now };
+    } catch (e) {
+      try { this.db.exec('ROLLBACK;'); } catch {}
+      throw e;
+    }
+  }
+
+  getTaskHistory(taskId) {
+    return this.db.prepare('SELECT id, task_id AS taskId, action, old_value AS oldValue, new_value AS newValue, actor, created_at AS createdAt FROM task_history WHERE task_id = ? ORDER BY id DESC').all(taskId);
+  }
+
+  addRecurrenceRule(r) {
+    const now = new Date().toISOString();
+    const id = String(r.id || ('REC-' + Date.now() + '-' + Math.floor(Math.random() * 9000 + 1000)));
+    this.db.prepare('INSERT INTO recurrence_rules(id, title, owner, unit, priority, frequency, interval_val, start_date, end_date, count_limit, holiday_policy, exceptions_json, paused, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(
+      id, String(r.title || 'Nhiệm vụ định kỳ'), String(r.owner || ''), String(r.unit || ''), String(r.priority || 'Thường'),
+      String(r.frequency || 'MONTHLY').toUpperCase(), Math.max(1, Number(r.interval || 1)),
+      String(r.startDate || now.slice(0, 10)), String(r.endDate || ''), Math.min(366, Number(r.count || 12)),
+      String(r.holidayPolicy || 'keep'), JSON.stringify(r.exceptions || []), r.paused ? 1 : 0, now, now
+    );
+    return this.db.prepare('SELECT * FROM recurrence_rules WHERE id = ?').get(id);
+  }
+
+  listRecurrenceRules() {
+    return this.db.prepare('SELECT id, title, owner, unit, priority, frequency, interval_val AS interval, start_date AS startDate, end_date AS endDate, count_limit AS count, holiday_policy AS holidayPolicy, exceptions_json AS exceptionsJson, paused, created_at AS createdAt FROM recurrence_rules ORDER BY created_at DESC').all();
+  }
+
+  generateRecurrenceInstances(ruleId, vp360Engines) {
+    const rule = this.db.prepare('SELECT * FROM recurrence_rules WHERE id = ?').get(ruleId);
+    if (!rule) throw new Error('Không tìm thấy quy tắc lặp: ' + ruleId);
+    if (rule.paused) return { ok: true, paused: true, created: 0, skipped: 0 };
+    const holidays = this.db.prepare('SELECT start_date FROM holidays WHERE is_day_off = 1').all().map(h => h.start_date);
+    const dates = vp360Engines.generateRecurrenceDates({
+      startDate: rule.start_date,
+      endDate: rule.end_date,
+      count: rule.count_limit,
+      frequency: rule.frequency,
+      interval: rule.interval_val,
+      holidayPolicy: rule.holiday_policy,
+      exceptions: JSON.parse(rule.exceptions_json || '[]')
+    }, { holidayDates: holidays });
+
+    let created = 0, skipped = 0;
+    const now = new Date().toISOString();
+    this.db.exec('BEGIN IMMEDIATE;');
+    try {
+      for (const d of dates) {
+        const exists = this.db.prepare('SELECT id FROM recurrence_instances WHERE rule_id = ? AND period_key = ?').get(ruleId, d.periodKey);
+        if (exists) { skipped++; continue; }
+        const taskId = `TASK-REC-${sha256Hex(ruleId + '|' + d.periodKey).slice(0, 12)}`;
+        this.db.prepare('INSERT OR IGNORE INTO tasks(id, title, owner, unit, due_date, priority, status, kanban_status, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)').run(
+          taskId, `${rule.title} (${d.periodKey})`, rule.owner, rule.unit, d.dueDate, rule.priority, 'Chưa hoàn thành', 'Chờ xử lý', now, now
+        );
+        this.db.prepare('INSERT INTO recurrence_instances(rule_id, period_key, task_id, due_date, created_at) VALUES(?,?,?,?,?)').run(
+          ruleId, d.periodKey, taskId, d.dueDate, now
+        );
+        created++;
+      }
+      this.db.exec('COMMIT;');
+      return { ok: true, ruleId, created, skipped };
+    } catch (e) {
+      try { this.db.exec('ROLLBACK;'); } catch {}
+      throw e;
+    }
+  }
+
+  addReminder(rem) {
+    const now = new Date().toISOString();
+    const id = String(rem.id || ('REM-' + Date.now() + '-' + Math.floor(Math.random() * 9000 + 1000)));
+    this.db.prepare('INSERT INTO reminders(id, task_id, title, remind_at, privacy_mode, status, snoozed_until, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?,?)').run(
+      id, rem.taskId || null, String(rem.title || 'Nhắc việc'), String(rem.remindAt || now),
+      rem.privacyMode === false ? 0 : 1, 'pending', '', now, now
+    );
+    return this.db.prepare('SELECT id, task_id AS taskId, title, remind_at AS remindAt, privacy_mode AS privacyMode, status, snoozed_until AS snoozedUntil FROM reminders WHERE id = ?').get(id);
+  }
+
+  listReminders(onlyDue) {
+    const all = this.db.prepare('SELECT id, task_id AS taskId, title, remind_at AS remindAt, privacy_mode AS privacyMode, status, snoozed_until AS snoozedUntil FROM reminders ORDER BY remind_at ASC').all();
+    if (!onlyDue) return all;
+    const nowIso = new Date().toISOString();
+    return all.filter(r => r.status === 'pending' && r.remindAt <= nowIso && (!r.snoozedUntil || r.snoozedUntil <= nowIso));
+  }
+
+  snoozeReminder(id, minutes) {
+    const until = new Date(Date.now() + Math.max(1, Number(minutes || 15)) * 60000).toISOString();
+    const now = new Date().toISOString();
+    this.db.prepare('UPDATE reminders SET snoozed_until = ?, updated_at = ? WHERE id = ?').run(until, now, id);
+    this.db.prepare('INSERT INTO reminder_delivery_log(reminder_id, action, delivered_at) VALUES(?,?,?)').run(id, `SNOOZE_${minutes}M`, now);
+    return { ok: true, id, snoozedUntil: until };
+  }
+
+  completeReminder(id) {
+    const rem = this.db.prepare('SELECT id, task_id FROM reminders WHERE id = ?').get(id);
+    if (!rem) throw new Error('Không tìm thấy lịch nhắc: ' + id);
+    const now = new Date().toISOString();
+    this.db.exec('BEGIN IMMEDIATE;');
+    try {
+      this.db.prepare("UPDATE reminders SET status = 'completed', updated_at = ? WHERE id = ?").run(now, id);
+      if (rem.task_id) {
+        this.db.prepare("UPDATE tasks SET status = 'Hoàn thành', kanban_status = 'Hoàn thành', completed_at = ?, updated_at = ? WHERE id = ?").run(now, now, rem.task_id);
+        this.db.prepare('INSERT INTO task_history(task_id, action, old_value, new_value, actor, created_at) VALUES(?,?,?,?,?,?)').run(
+          rem.task_id, 'COMPLETE_FROM_REMINDER', '', 'Hoàn thành', 'reminder_popup', now
+        );
+      }
+      this.db.prepare('INSERT INTO reminder_delivery_log(reminder_id, action, delivered_at) VALUES(?,?,?)').run(id, 'COMPLETED', now);
+      this.db.exec('COMMIT;');
+      return { ok: true, id, taskId: rem.task_id, status: 'completed' };
+    } catch (e) {
+      try { this.db.exec('ROLLBACK;'); } catch {}
+      throw e;
+    }
+  }
+
+  listHolidays(year, vp360Engines) {
+    const y = Number(year) || new Date().getFullYear();
+    const rows = this.db.prepare('SELECT id, year, name, start_date AS startDate, end_date AS endDate, category, is_day_off AS isDayOff, scope, source, verified_at AS verifiedAt, status FROM holidays WHERE year = ? ORDER BY start_date ASC').all(y);
+    if (rows.length > 0) return rows;
+    return vp360Engines ? vp360Engines.getDefaultVietnamHolidays(y) : [];
   }
 
   close() {

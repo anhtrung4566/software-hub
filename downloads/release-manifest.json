@@ -2,44 +2,49 @@
     "product":  "VP360 – Hệ sinh thái văn phòng thông minh",
     "englishName":  "VP360 Smart Office",
     "slogan":  "Một nền tảng – Toàn diện nghiệp vụ văn phòng",
-    "legacyProduct":  "VBTM Pro",
-    "version":  "4.0.0-rc.9",
-    "channel":  "staging-vp360-rebranding",
+    "version":  "4.1.0-rc.1",
+    "branch":  "feature/vp360-4.1-smart-office",
     "status":  "READY_FOR_OWNER_UAT",
-    "officeAddinsScope":  [
-                              "VP360 for Word (19)",
-                              "VP360 for Excel (11)",
-                              "VP360 for PowerPoint (8)"
-                          ],
-    "officeAddinsTotalActions":  38,
+    "authenticode":  "UNSIGNED (internal UAT only)",
     "outlookIncluded":  false,
     "productionBaselinePreserved":  "3.6.0",
     "previousRcsPreserved":  [
                                  "4.0.0-rc.6",
                                  "4.0.0-rc.7",
-                                 "4.0.0-rc.8"
+                                 "4.0.0-rc.8",
+                                 "4.0.0-rc.9"
                              ],
-    "generatedAt":  "2026-12-04T14:21:25.0518706+07:00",
+    "generatedAt":  "2026-12-04T14:33:13.1084619+07:00",
     "artifacts":  [
                       {
-                          "file":  "VP360-Setup-4.0.0-rc.9.exe",
-                          "sizeBytes":  694784,
-                          "sha256":  "c163af2193e544d3bb58d5f14ea890cc4d508705a88d7dc0257115a43f6bc1b3"
+                          "file":  "VP360-Setup-4.1.0-rc.1.exe",
+                          "sizeBytes":  700928,
+                          "sha256":  "6a4cf6b7ca9db5508daeee4cc51b997f7a721ac8ea886e256b7e3053ccc3a58d"
                       },
                       {
-                          "file":  "VP360-Portable-4.0.0-rc.9.zip",
-                          "sizeBytes":  1358786,
-                          "sha256":  "a8bda4458eebbee1d48269cf3b60074bd239816c6db57e9398375fe7dff4934a"
+                          "file":  "VP360-Setup-4.1.0-rc.1.zip",
+                          "sizeBytes":  228374,
+                          "sha256":  "c5e66f36442e9ba0ec3e4b9aa09023abd9b4244cf054712c9e7851375d6dacb5"
                       },
                       {
-                          "file":  "VP360-Office-Addins-4.0.0-rc.9.zip",
-                          "sizeBytes":  92485,
-                          "sha256":  "58cca007fad3899218268c670b86bb01417aaccb4a4b884e1be7cf25efe53710"
+                          "file":  "VP360-Portable-4.1.0-rc.1.zip",
+                          "sizeBytes":  1402191,
+                          "sha256":  "da71939a68536a4aaa0aebfc821d1b0e4668455dee1f8f4a46810da9495655f6"
                       },
                       {
-                          "file":  "VP360-Offline-Dependencies-4.0.0-rc.9.zip",
-                          "sizeBytes":  661886,
-                          "sha256":  "a3bdd3366a95d8c6d49974c8bf5c5c8425bf3fd5c7993a3c7b110a9024c0a55a"
+                          "file":  "VP360-Office-Addins-4.1.0-rc.1.zip",
+                          "sizeBytes":  103493,
+                          "sha256":  "5a9059203bf42d8238ebe6b97d7dd302935b66a8ea3dda494eb02d27e9f15c66"
+                      },
+                      {
+                          "file":  "VP360-WPS-Integration-4.1.0-rc.1.zip",
+                          "sizeBytes":  10600,
+                          "sha256":  "6db336624f114a2f39eff72e3fb5d6c97124ff1b0f596347c86295ab145965c3"
+                      },
+                      {
+                          "file":  "VP360-Offline-Dependencies-4.1.0-rc.1.zip",
+                          "sizeBytes":  661456,
+                          "sha256":  "9959475246f4d384f2fead7810028ed1445f5eb17c7a3ae4ac060ee3886c3061"
                       }
                   ]
 }

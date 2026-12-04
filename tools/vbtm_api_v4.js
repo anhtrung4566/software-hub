@@ -15,6 +15,7 @@ const os = require('os');
 const http = require('http');
 const { execFile } = require('child_process');
 const { getDb } = require('./vbtm_db.js');
+const vp360 = require('./vp360_engines.js');
 
 const MAX_JSON_BYTES = 2 * 1024 * 1024;
 const PYTHON_EXE = process.env.VBTM_PYTHON || 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
@@ -103,7 +104,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
         ok: true,
         status: 'ok',
         product: 'VP360 Smart Office',
-        version: '4.0.0-rc.9',
+        version: '4.1.0-rc.1',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,
@@ -257,6 +258,79 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
       const model = String(body.model || 'qwen2.5:3b').replace(/[^a-zA-Z0-9._:-]/g, '');
       const resAsk = await runPythonKb(['ask', '--db', kbDb, '--question', q, '--model', model], 30000);
       return sendJson(res, 200, resAsk);
+    }
+
+    // 10. VP360 4.1 APIs: Kanban, Recurrence, Reminders, Lunar/Holidays, KPI, Excel Spell, Money-to-Words, Cleaner, Signature Guard, WPS/Office Capabilities
+    if (pathname === '/api/v4/tasks/kanban') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, columns: ['Chờ xử lý', 'Đang thực hiện', 'Chờ phối hợp', 'Chờ trình ký', 'Hoàn thành'], tasks: db.listKanbanTasks() });
+      if (method === 'PUT' || method === 'POST') {
+        const body = await readJsonBody(req);
+        return sendJson(res, 200, db.moveKanbanTask(body.id, body.kanbanStatus, body.position, body.actor || 'local'));
+      }
+    }
+    const histMatch = /^\/api\/v4\/tasks\/([^/]+)\/history$/.exec(pathname);
+    if (histMatch && method === 'GET') {
+      return sendJson(res, 200, { ok: true, history: db.getTaskHistory(decodeURIComponent(histMatch[1])) });
+    }
+    if (pathname === '/api/v4/tasks/recurrence') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, rules: db.listRecurrenceRules() });
+      if (method === 'POST') return sendJson(res, 201, { ok: true, rule: db.addRecurrenceRule(await readJsonBody(req)) });
+    }
+    if (pathname === '/api/v4/tasks/recurrence/generate' && method === 'POST') {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, db.generateRecurrenceInstances(body.ruleId, vp360));
+    }
+    if (pathname === '/api/v4/reminders') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, reminders: db.listReminders(parsedUrl.searchParams.get('due') === '1') });
+      if (method === 'POST') return sendJson(res, 201, { ok: true, reminder: db.addReminder(await readJsonBody(req)) });
+    }
+    const remSnooze = /^\/api\/v4\/reminders\/([^/]+)\/snooze$/.exec(pathname);
+    if (remSnooze && method === 'POST') {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, db.snoozeReminder(decodeURIComponent(remSnooze[1]), body.minutes || 15));
+    }
+    const remDone = /^\/api\/v4\/reminders\/([^/]+)\/complete$/.exec(pathname);
+    if (remDone && method === 'POST') {
+      return sendJson(res, 200, db.completeReminder(decodeURIComponent(remDone[1])));
+    }
+    if (pathname === '/api/v4/calendar/lunar' && method === 'GET') {
+      const dateStr = parsedUrl.searchParams.get('date') || new Date().toISOString().slice(0, 10);
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+      if (!m) return sendJson(res, 400, { ok: false, error: 'Định dạng ngày phải là YYYY-MM-DD.' });
+      return sendJson(res, 200, { ok: true, solar: dateStr, lunar: vp360.solarToLunar(Number(m[3]), Number(m[2]), Number(m[1]), 7) });
+    }
+    if (pathname === '/api/v4/holidays' && method === 'GET') {
+      const yr = Number(parsedUrl.searchParams.get('year') || new Date().getFullYear());
+      return sendJson(res, 200, { ok: true, year: yr, holidays: db.listHolidays(yr, vp360) });
+    }
+    if (pathname === '/api/v4/kpi' && method === 'GET') {
+      const kpi = vp360.computeKpiSummary(db.listKanbanTasks(), db.listDocs({ direction: 'ALL' }));
+      return sendJson(res, 200, Object.assign({ ok: true }, kpi));
+    }
+    if (pathname === '/api/v4/spell/excel' && method === 'POST') {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, vp360.checkExcelCells(body.cells || []));
+    }
+    if (pathname === '/api/v4/tools/number-to-words' && method === 'POST') {
+      const body = await readJsonBody(req);
+      const r = vp360.numberToVietnameseWords(body.value, { currency: body.currency !== undefined ? body.currency : 'đồng', style: body.style || 'hanhchinh', locale: body.locale || 'vi-VN' });
+      return sendJson(res, r.ok ? 200 : 400, r);
+    }
+    if (pathname === '/api/v4/tools/clean-text' && method === 'POST') {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, vp360.cleanAiText(body.text || '', { mode: body.mode || 'admin', keepLinks: Boolean(body.keepLinks) }));
+    }
+    if (pathname === '/api/v4/document/signature-guard' && method === 'POST') {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, vp360.detectSignatureZones(body.text || ''));
+    }
+    if (pathname === '/api/v4/office/capabilities' && method === 'GET') {
+      const msWord = fs.existsSync('C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE') || fs.existsSync('C:\\Program Files (x86)\\Microsoft Office\\root\\Office16\\WINWORD.EXE');
+      const msExcel = fs.existsSync('C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE') || fs.existsSync('C:\\Program Files (x86)\\Microsoft Office\\root\\Office16\\EXCEL.EXE');
+      const msPpt = fs.existsSync('C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE') || fs.existsSync('C:\\Program Files (x86)\\Microsoft Office\\root\\Office16\\POWERPNT.EXE');
+      const localApp = process.env.LOCALAPPDATA || '';
+      const wpsInstalled = Boolean(localApp && fs.existsSync(path.join(localApp, 'Kingsoft', 'WPS Office')));
+      return sendJson(res, 200, Object.assign({ ok: true }, vp360.getOfficeAndWpsCapabilities({ msWord, msExcel, msPpt, wpsInstalled })));
     }
 
     return sendJson(res, 404, { error: 'Endpoint /api/v4 không tồn tại.' });
