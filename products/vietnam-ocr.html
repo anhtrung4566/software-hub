@@ -509,7 +509,32 @@
       </div>
     </section>
 
+    <!-- KẾT NỐI AN TOÀN SANG VP360 SMART OFFICE (DOCUMENT EXCHANGE CONTRACT v1.0) -->
+    <section class="features-box" id="ocrToVp360Bridge" style="margin-top:20px;border-left:4px solid #0284c7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h3 style="margin:0 0 4px;color:#38bdf8;font-size:1.05rem;">🔗 Kết Nối Hệ Sinh Thái Software Hub: VietNamOCR Pro → VP360 Smart Office</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Chuyển nội dung văn bản OCR hiện tại sang <strong>VP360 Smart Office</strong> để kiểm tra chính tả, rà soát thể thức 05-HD/VPTW &amp; NĐ 30/2020 hoặc lưu sổ công văn (có bước xác nhận trước khi áp dụng).</p>
+        </div>
+        <button type="button" id="btnSendOcrToVp360" class="btn-tool primary" style="background:#0284c7;color:#fff;border:none;padding:9px 16px;font-weight:700;">🚀 Chuyển kết quả OCR sang VP360</button>
+      </div>
+    </section>
+
   </main>
+  <script src="../js/vp360-exchange.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btnSendOcrToVp360');
+      if (!btn || !window.SoftwareHubExchange) return;
+      btn.addEventListener('click', async () => {
+        const textEl = document.getElementById('ocrResultText') || document.querySelector('textarea');
+        const txt = textEl ? (textEl.value || textEl.textContent || '').trim() : '';
+        if (!txt) { alert('Chưa có văn bản OCR để chuyển sang VP360. Hãy nhận dạng tài liệu trước.'); return; }
+        await window.SoftwareHubExchange.sendToVp360({ sourceProduct: 'vietnam-ocr', sourceFile: 'ocr-output.txt', ocrText: txt, confidence: null });
+        window.location.href = './vp360.html?from=vietnam-ocr';
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="app-container">

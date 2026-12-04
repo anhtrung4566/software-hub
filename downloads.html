@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung Tâm Tải Xuống · Software Hub (VP360 Smart Office &amp; VietNamOCR Pro)</title>
+  <meta name="description" content="Trung tâm tải xuống chính thức của Software Hub: VP360 Smart Office (Stable 3.6.0 & RC 4.1.0-rc.2) và VietNamOCR Pro 3.5.0 kèm SHA-256 kiểm chứng toàn vẹn.">
+  <link rel="icon" type="image/svg+xml" href="./assets/vp360-logo.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/vp360-theme.css">
+</head>
+<body class="vp360-theme">
+  <header class="site-header">
+    <nav class="glass-nav">
+      <a href="./index.html" class="brand-wrapper">
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #38bdf8;">
+          <img src="./assets/vp360-logo.png" alt="Software Hub" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Software Hub</span>
+          <span class="brand-sub"><span class="status-indicator-dot"></span>VP360 · VietNamOCR Pro</span>
+        </div>
+      </a>
+      <div class="nav-center">
+        <a href="./index.html" class="nav-link">Trang chủ</a>
+        <a href="./products/vp360.html" class="nav-link">VP360 Smart Office</a>
+        <a href="./products/vietnam-ocr.html" class="nav-link">VietNamOCR Pro</a>
+        <a href="./downloads.html" class="nav-link active">Tải xuống</a>
+        <a href="https://github.com/anhtrung4566/software-hub/releases" target="_blank" rel="noopener" class="nav-link">GitHub Releases</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="glass-btn-icon" aria-label="Đổi giao diện"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-container" style="padding-top:24px;padding-bottom:48px;">
+    <section class="detail-hero-box" style="margin-bottom:24px;">
+      <h1 style="margin:0 0 8px;font-size:1.7rem;color:#38bdf8;">⬇ Trung Tâm Tải Xuống Thống Nhất — Software Hub</h1>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">
+        Toàn bộ thông tin phiên bản, dung lượng và mã kiểm tra <strong>SHA-256</strong> dưới đây được nạp trực tiếp từ nguồn duy nhất <code>data/software-hub-manifest.json</code>. Phân biệt rõ bản <strong>Stable</strong> và bản thử nghiệm <strong>Release Candidate (RC)</strong>.
+      </p>
+      <div style="margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(2,132,199,0.12);border:1px solid rgba(56,189,248,0.35);font-size:0.84rem;color:var(--text-secondary);">
+        <strong>Lưu ý minh bạch:</strong> Các tệp <code>.exe</code> hiện ở trạng thái <strong>UNSIGNED</strong> (phục vụ nghiệm thu nội bộ). Mã <code>SHA-256</code> dùng để kiểm tra toàn vẹn tệp, không thay thế chứng thư số Authenticode. Trên GitHub Pages (Web Public), các tính năng SQLite cục bộ / Knowledge RAG cần chạy bằng bản Desktop / Portable trên Windows.
+      </div>
+    </section>
+
+    <div id="downloadCenterRoot" style="display:flex;flex-direction:column;gap:22px;">
+      <div style="color:var(--text-muted);">Đang nạp danh sách gói phát hành từ software-hub-manifest.json...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="footer-inner">
+        <div class="footer-copy">&copy; 2026 Software Hub · VP360 Smart Office &amp; VietNamOCR Pro.</div>
+        <div class="footer-links">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./products/vp360.html">VP360 Smart Office</a>
+          <a href="./products/vbtm-pro.html">VBTM Pro (URL cũ)</a>
+          <a href="./products/vietnam-ocr.html">VietNamOCR Pro</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+  <script>
+    (async function () {
+      const root = document.getElementById('downloadCenterRoot');
+      const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB';
+
+      function renderChannel(title, badgeText, badgeColor, ch) {
+        if (!ch) return '';
+        const rows = (ch.artifacts || []).map(a => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);margin-top:8px;">
+            <div style="min-width:240px;flex:1;">
+              <div style="font-weight:700;font-size:0.92rem;">${esc(a.label || a.fileName)} <span style="font-size:0.78rem;color:#94a3b8;">(${fmtSize(a.sizeBytes)})</span></div>
+              <div style="font-size:0.74rem;color:#94a3b8;word-break:break-all;margin-top:3px;">SHA-256: <code>${esc(a.sha256)}</code></div>
+            </div>
+            <a href="${esc(a.downloadUrl)}" download="${esc(a.fileName)}" class="btn-tool primary" style="text-decoration:none;white-space:nowrap;">⬇ Tải ${esc(a.fileName)}</a>
+          </div>
+        `).join('');
+        const lims = (ch.knownLimitations || []).length
+          ? `<ul style="margin:8px 0 0 18px;font-size:0.82rem;color:#cbd5e1;">${ch.knownLimitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+          : '';
+        return `
+          <div style="margin-top:14px;padding:14px;border-radius:12px;background:rgba(15,23,42,0.45);border:1px solid rgba(56,189,248,0.25);">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:1rem;">${esc(title)} v${esc(ch.version)}</strong>
+              <span style="padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;background:${badgeColor};color:#fff;">${esc(badgeText)}</span>
+              <span style="font-size:0.78rem;color:#94a3b8;">Ngày: ${esc(ch.releaseDate)} · Chữ ký: ${esc(ch.signatureStatus || 'UNSIGNED')}</span>
+            </div>
+            ${ch.systemRequirements ? `<div style="font-size:0.82rem;color:#94a3b8;margin-top:6px;"><strong>Yêu cầu hệ thống:</strong> ${esc(ch.systemRequirements)}</div>` : ''}
+            ${rows}
+            ${lims}
+          </div>
+        `;
+      }
+
+      try {
+        const res = await fetch('./data/software-hub-manifest.json', { cache: 'no-store' });
+        const m = await res.json();
+        root.innerHTML = (m.products || []).map(p => `
+          <section class="features-box" style="margin:0;border-left:5px solid ${esc(p.accentColor || '#0284c7')};">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h2 style="margin:0;font-size:1.35rem;color:${esc(p.accentColor || '#38bdf8')};">${esc(p.fullName)}</h2>
+                <div style="font-size:0.88rem;color:var(--text-secondary);margin-top:3px;">${esc(p.slogan)}</div>
+              </div>
+              <a href="${esc(p.productPage)}" class="btn-tool primary" style="text-decoration:none;">🚀 Mở trang sản phẩm</a>
+            </div>
+            ${renderChannel('Phiên bản thử nghiệm (Release Candidate)', 'RC · CHỜ NGHIỆM THU', '#0284c7', p.latestPreview)}
+            ${renderChannel('Phiên bản ổn định hiện hành (Stable)', 'STABLE', '#059669', p.latestStable)}
+          </section>
+        `).join('');
+      } catch (e) {
+        root.innerHTML = `<div style="color:#fca5a5;">Lỗi tải manifest: ${esc(e.message)}</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

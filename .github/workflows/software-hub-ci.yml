@@ -1,0 +1,41 @@
+name: Software Hub CI (VP360 Smart Office + VietNamOCR Pro)
+
+on:
+  push:
+    branches: [ main, "release/**", "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22+
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Secret scan (block plaintext API keys)
+        shell: pwsh
+        run: |
+          $hits = Select-String -Path (Get-ChildItem -Recurse -Include *.js,*.html,*.json,*.cs,*.py | Where-Object { $_.FullName -notmatch 'node_modules|tests' }) -Pattern 'AIza[0-9A-Za-z_-]{30,}'
+          if ($hits) { $hits; throw "SECRET_LEAK_DETECTED" }
+          Write-Output "Secret scan passed: 0 API keys found."
+
+      - name: Run VP360 & Software Hub Automated Suites
+        shell: pwsh
+        run: |
+          node tests/test_rc5_security_hotfix.js
+          node tests/test_rc7_unified_integration.js
+          node tests/test_rc9_vp360_rebranding.js
+          node tests/test_vp360_41_full_suite.js
+          node tests/test_vp360_41_rc2_uat.js
+          node tests/test_software_hub_ecosystem.js
+          node office-addins/tests/verify_office_addins.js
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1

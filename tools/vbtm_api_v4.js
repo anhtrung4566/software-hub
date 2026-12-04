@@ -17,6 +17,7 @@ const { execFile } = require('child_process');
 const { getDb } = require('./vbtm_db.js');
 const vp360 = require('./vp360_engines.js');
 const kpiExport = require('./vp360_kpi_export.js');
+let lastExchangeEnvelope = null;
 
 const MAX_JSON_BYTES = 2 * 1024 * 1024;
 const PYTHON_EXE = process.env.VBTM_PYTHON || 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
@@ -350,6 +351,33 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
       const localApp = process.env.LOCALAPPDATA || '';
       const wpsInstalled = Boolean(localApp && fs.existsSync(path.join(localApp, 'Kingsoft', 'WPS Office')));
       return sendJson(res, 200, Object.assign({ ok: true }, vp360.getOfficeAndWpsCapabilities({ msWord, msExcel, msPpt, wpsInstalled })));
+    }
+
+    // 11. Software Hub Document Exchange Contract v1.0 (VietNamOCR Pro <-> VP360)
+    if (pathname === '/api/v4/exchange/handoff' && method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body || typeof body.ocrText !== 'string') {
+        return sendJson(res, 400, { ok: false, error: 'Gói trao đổi thiếu trường ocrText hợp lệ.' });
+      }
+      lastExchangeEnvelope = {
+        schemaVersion: '1.0',
+        documentId: String(body.documentId || ('EX-' + Date.now())),
+        sourceProduct: String(body.sourceProduct || 'vietnam-ocr'),
+        sourceFile: path.basename(String(body.sourceFile || 'document.pdf')),
+        fileHash: String(body.fileHash || ''),
+        ocrText: vp360.cleanAiText(body.ocrText, { mode: 'light' }).cleanedText,
+        pageCount: Number(body.pageCount || 1),
+        confidence: typeof body.confidence === 'number' ? body.confidence : null,
+        tableData: Array.isArray(body.tableData) ? body.tableData : [],
+        createdAt: String(body.createdAt || new Date().toISOString()),
+        securityClassification: String(body.securityClassification || 'internal'),
+        metadata: (body.metadata && typeof body.metadata === 'object') ? body.metadata : {}
+      };
+      db.logAudit('DOCUMENT_EXCHANGE_HANDOFF', { documentId: lastExchangeEnvelope.documentId, sourceProduct: lastExchangeEnvelope.sourceProduct, chars: lastExchangeEnvelope.ocrText.length });
+      return sendJson(res, 201, { ok: true, envelope: lastExchangeEnvelope });
+    }
+    if (pathname === '/api/v4/exchange/latest' && method === 'GET') {
+      return sendJson(res, 200, { ok: true, envelope: lastExchangeEnvelope });
     }
 
     return sendJson(res, 404, { error: 'Endpoint /api/v4 không tồn tại.' });

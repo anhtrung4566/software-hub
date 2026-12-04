@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "ecosystem": "Software Hub",
+  "repository": "https://github.com/anhtrung4566/software-hub",
+  "website": "https://anhtrung4566.github.io/software-hub/",
+  "updatedAt": "2026-12-04T14:48:00+07:00",
+  "products": [
+    {
+      "id": "vp360",
+      "name": "VP360 Smart Office",
+      "fullName": "VP360 – Hệ sinh thái văn phòng thông minh",
+      "legacyName": "VBTM Pro",
+      "slogan": "Một nền tảng – Toàn diện nghiệp vụ văn phòng",
+      "accentColor": "#0284c7",
+      "productPage": "./products/vp360.html",
+      "legacyPage": "./products/vbtm-pro.html",
+      "latestStable": {
+        "version": "3.6.0",
+        "legacyBrand": "VBTM Pro 3.6.0",
+        "channel": "stable",
+        "releaseDate": "2026-11-23",
+        "signatureStatus": "UNSIGNED (Nội bộ)",
+        "artifacts": [
+          {
+            "kind": "setup-exe",
+            "fileName": "VBTM-Setup-3.6.0.exe",
+            "sizeBytes": 595968,
+            "sha256": "f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054",
+            "downloadUrl": "./downloads/VBTM-Setup-3.6.0.exe"
+          }
+        ]
+      },
+      "latestPreview": {
+        "version": "4.1.0-rc.2",
+        "channel": "rc",
+        "releaseDate": "2026-12-04",
+        "branch": "feature/vp360-4.1-smart-office",
+        "commit": "73af4d0",
+        "signatureStatus": "UNSIGNED (Chờ nghiệm thu nội bộ)",
+        "officeAddins": ["VP360 for Word (19)", "VP360 for Excel (11)", "VP360 for PowerPoint (8)"],
+        "outlookIncluded": false,
+        "systemRequirements": "Windows 10/11 64-bit, .NET Framework 4.x (có sẵn); Node.js 22+ cho Local SQLite Backend; Python 3.11+ cho Knowledge RAG; Ollama Local (tùy chọn AI).",
+        "knownLimitations": [
+          "Chưa ký chứng thư số Authenticode (UNSIGNED).",
+          "WPS Office mới xác minh xử lý định dạng tệp OpenXML (.docx/.xlsx/.pptx), chưa kiểm thử live trên máy cài WPS.",
+          "Live sideload 3 Office Add-ins và Clean Windows VM chờ Chủ sở hữu nghiệm thu.",
+          "Gói Offline Dependencies chỉ chứa thư viện ứng dụng (PDF.js/Mammoth/QRCode), không đóng gói binary Node.js/Python/Ollama."
+        ],
+        "artifacts": [
+          {
+            "kind": "setup-exe",
+            "label": "Bộ cài Desktop EXE (RC.2)",
+            "fileName": "VP360-Setup-4.1.0-rc.2.exe",
+            "sizeBytes": 701952,
+            "sha256": "3a0439c50be5d7137c375f494903f293e4f2d881c9a20fb430023b84f770e4c5",
+            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.2.exe"
+          },
+          {
+            "kind": "setup-zip",
+            "label": "Bộ cài Desktop ZIP (RC.2)",
+            "fileName": "VP360-Setup-4.1.0-rc.2.zip",
+            "sizeBytes": 228792,
+            "sha256": "6ed11780e82b12237c367f94cb26d26336906aded7e9049d471d15a9ea20d620",
+            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.2.zip"
+          },
+          {
+            "kind": "portable",
+            "label": "Bản Portable Đầy Đủ (Web Studio + Desktop + 3 Office Add-ins)",
+            "fileName": "VP360-Portable-4.1.0-rc.2.zip",
+            "sizeBytes": 1407895,
+            "sha256": "ef0fe24eda806f975a8beb8753e0f22fd81b93c19cef2eb110a61200673ecfca",
+            "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.2.zip"
+          },
+          {
+            "kind": "office-addins",
+            "label": "3 Office Add-ins (Word · Excel · PowerPoint)",
+            "fileName": "VP360-Office-Addins-4.1.0-rc.2.zip",
+            "sizeBytes": 103848,
+            "sha256": "64ce3f311d0307b4256aa0a5aff4e8a3f1f2b6fba84c58fa343185b5c7c32afa",
+            "downloadUrl": "./downloads/VP360-Office-Addins-4.1.0-rc.2.zip"
+          },
+          {
+            "kind": "wps-integration",
+            "label": "WPS Compatibility & OpenXML Tools",
+            "fileName": "VP360-WPS-Integration-4.1.0-rc.2.zip",
+            "sizeBytes": 10929,
+            "sha256": "9814ada8351ff577351de55cff4219887f6b69752bf74f39b51b58e6a0dde443",
+            "downloadUrl": "./downloads/VP360-WPS-Integration-4.1.0-rc.2.zip"
+          },
+          {
+            "kind": "offline-dependencies",
+            "label": "Thư viện ứng dụng Offline (PDF.js · Mammoth · QRCode)",
+            "fileName": "VP360-Offline-Dependencies-4.1.0-rc.2.zip",
+            "sizeBytes": 661516,
+            "sha256": "b8207ede0b0d83c1e3118fabdc02c04167d012e6e9fb70207a553da3355f8f4e",
+            "downloadUrl": "./downloads/VP360-Offline-Dependencies-4.1.0-rc.2.zip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vietnam-ocr",
+      "name": "VietNamOCR Pro",
+      "fullName": "VietNamOCR 3.5 Pro – Chuyển PDF Scan Sang Word Giữ Nguyên Thể Thức",
+      "slogan": "Số hóa và nhận dạng tài liệu tiếng Việt chuẩn xác, bảo toàn bảng biểu",
+      "accentColor": "#0d9488",
+      "productPage": "./products/vietnam-ocr.html",
+      "latestStable": {
+        "version": "3.5.0",
+        "channel": "stable",
+        "releaseDate": "2026-11-23",
+        "signatureStatus": "UNSIGNED (Nội bộ)",
+        "systemRequirements": "Windows 10/11 64-bit hoặc trình duyệt hiện đại (Edge/Chrome) chạy PDF.js cục bộ.",
+        "knownLimitations": [
+          "Giữ nguyên lõi OCR 3.5.0 đã kiểm chứng, không tự nâng số phiên bản khi lõi OCR không thay đổi.",
+          "Chưa ký chứng thư số Authenticode."
+        ],
+        "artifacts": [
+          {
+            "kind": "setup-exe",
+            "label": "Bộ cài Windows x64 EXE (Stable 3.5.0)",
+            "fileName": "VietNamOCR-Setup-3.5.0-x64.exe",
+            "sizeBytes": 65536,
+            "sha256": "918a136c9ebed1d044009a7f9642ed27a9372f67cce7ecb4360978d74af8b61b",
+            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.exe"
+          },
+          {
+            "kind": "setup-zip",
+            "label": "Bản nén ZIP Windows x64 (Stable 3.5.0)",
+            "fileName": "VietNamOCR-Setup-3.5.0-x64.zip",
+            "sizeBytes": 23274,
+            "sha256": "c89e12593b050b556f6a77a4998b98121d437ba8d18b94053c5c2fdb246701ab",
+            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.zip"
+          }
+        ]
+      },
+      "latestPreview": null
+    }
+  ]
+}
