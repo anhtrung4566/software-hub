@@ -67,6 +67,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/test_vp360_41_rc2_uat.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_vp360_doc_mgmt_sheets.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/test_software_hub_ecosystem.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node office-addins/tests/verify_office_addins.js
