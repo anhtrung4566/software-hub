@@ -102,7 +102,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
       return sendJson(res, 200, {
         ok: true,
         status: 'ok',
-        version: '4.0.0-rc.7',
+        version: '4.0.0-rc.8',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,

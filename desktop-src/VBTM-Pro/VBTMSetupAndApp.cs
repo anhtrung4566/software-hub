@@ -15,21 +15,25 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.7 - He Sinh Thai Van Phong Thong Minh Hop Nhat (Unified Integration)")]
-[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.7: Unified Web Studio, Full Desktop DOCX Pro GUI, Shared SQLite Local DB, Synced 4 Office Add-ins")]
+[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.8 - He Sinh Thai Van Phong Thong Minh Hop Nhat Toan Dien")]
+[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.8: Complete 15-Module Desktop Unified Workspace, Automatic Local Service Manager, Standalone Packages, Hardened SQLite SSOT")]
 [assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.7")]
-[assembly: AssemblyVersion("4.0.0.7")]
-[assembly: AssemblyFileVersion("4.0.0.7")]
-[assembly: AssemblyInformationalVersion("4.0.0-rc.7")]
+[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.8")]
+[assembly: AssemblyVersion("4.0.0.8")]
+[assembly: AssemblyFileVersion("4.0.0.8")]
+[assembly: AssemblyInformationalVersion("4.0.0-rc.8")]
 
 namespace VBTMProSuite
 {
     static class Program
     {
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
+
         [STAThread]
         static void Main(string[] args)
         {
+            try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -75,6 +79,55 @@ namespace VBTMProSuite
                 else if (a.Equals("--v4-hub", StringComparison.OrdinalIgnoreCase))
                 {
                     Application.Run(new VbtmDocxProHubForm());
+                    return;
+                }
+                else if (a.Equals("--desktop-capture", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string capDir = args[++idx];
+                    var f = new MainStudioForm();
+                    f.StartPosition = FormStartPosition.Manual;
+                    f.Location = new Point(0, 0);
+                    f.Size = new Size(1366, 768);
+                    f.Shown += (s, e) =>
+                    {
+                        var t = new System.Windows.Forms.Timer { Interval = 1600 };
+                        t.Tick += (ts, te) =>
+                        {
+                            t.Stop();
+                            try
+                            {
+                                Directory.CreateDirectory(capDir);
+                                Action<string, string> snap = (view, fname) =>
+                                {
+                                    if (f.UnifiedWorkspace != null) f.UnifiedWorkspace.NavigateTo(view);
+                                    Application.DoEvents();
+                                    System.Threading.Thread.Sleep(450);
+                                    Application.DoEvents();
+                                    using (var bmp = new Bitmap(f.Width, f.Height))
+                                    {
+                                        f.DrawToBitmap(bmp, new Rectangle(0, 0, f.Width, f.Height));
+                                        bmp.Save(Path.Combine(capDir, fname), ImageFormat.Png);
+                                    }
+                                };
+                                snap("overview", "rc8_desktop_overview_1366x768.png");
+                                snap("docs", "rc8_desktop_docs_sqlite_1366x768.png");
+                                snap("knowledge", "rc8_desktop_knowledge_rag_1366x768.png");
+                                snap("security", "rc8_desktop_security_policy_1366x768.png");
+                                if (f.UnifiedWorkspace != null) f.UnifiedWorkspace.ToggleTheme();
+                                snap("overview", "rc8_desktop_overview_light_1366x768.png");
+                            }
+                            catch (Exception ex)
+                            {
+                                File.WriteAllText(Path.Combine(capDir, "capture_error.txt"), ex.ToString());
+                            }
+                            finally
+                            {
+                                f.Close();
+                            }
+                        };
+                        t.Start();
+                    };
+                    Application.Run(f);
                     return;
                 }
                 else if (a.Equals("--page-setup-word", StringComparison.OrdinalIgnoreCase))
@@ -5851,6 +5904,7 @@ namespace VBTMProSuite
     // =========================================================================
     public class MainStudioForm : Form
     {
+        public VbtmUnifiedWorkspaceController UnifiedWorkspace { get; private set; }
         private ComboBox cboTemplate;
         private TextBox txtGovOrg, txtIssueOrg, txtDocNum, txtLocation, txtDocType, txtSubject, txtSignerTitle, txtSignerName, txtQrContent;
         private RichTextBox txtBody;
@@ -6224,6 +6278,16 @@ namespace VBTMProSuite
             this.Controls.Add(aiRibbonBar);
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
+
+            // HỢP NHẤT TOÀN BỘ 15 PHÂN HỆ TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (RC.8)
+            UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
+                this,
+                mainArea,
+                () => StandardizeAndFixAll(),
+                () => AuditFormatStandardDesktop(true),
+                () => { if (pnlAiDock != null) pnlAiDock.Visible = true; RefreshDesktopOllamaModelsAsync(); }
+            );
+            UnifiedWorkspace.AttachToMainStudio();
 
             this.Shown += (s, e) =>
             {

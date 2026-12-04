@@ -1,4 +1,4 @@
-﻿30cf00ffd53636de7c843108795f86db07b5ab01c0d770a546da8fa5e6d816e7  VBTM-Pro-Setup-4.0.0-rc.7.exe
-3514d90038c087428a3cf644abb32267bc618a9dc5db966612f7f3b80622e89d  VBTM-Pro-Setup-4.0.0-rc.7.zip
-f7f58b3490a0b9fc42f1ef54928c0e7d19624cae78bc6dcde759d079944b0d98  VBTM-Pro-Portable-4.0.0-rc.7.zip
-a9576d1b5378a8afd257c19b2e4315f42cee70b35fa4124ae958821ab89a36f4  VBTM-Pro-Office-Addins-4.0.0-rc.7.zip
+﻿1beb5f8e64129ced1b43b475455df6bed29e60371d30d2c75a8902939815579f  VBTM-Pro-Setup-4.0.0-rc.8.exe
+ab6e6c091500fec79e66430f717cc0c7ee6f58eef8249882ffae2b76dd7abe2a  VBTM-Pro-Setup-4.0.0-rc.8.zip
+77c93477e68cbcde8ab82bfec002b964fadcff332698474bc5fe60e032d135bb  VBTM-Pro-Portable-4.0.0-rc.8.zip
+94a92a52f8a5d451f0b59e228d0c50f62a4e80a932f67211f018d4a1e75e1761  VBTM-Pro-Office-Addins-4.0.0-rc.8.zip

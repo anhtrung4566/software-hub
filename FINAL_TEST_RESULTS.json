@@ -1,6 +1,6 @@
 {
-  "version": "4.0.0-rc.7",
-  "executedAt": "2026-12-04T13:46:00+07:00",
+  "version": "4.0.0-rc.8",
+  "executedAt": "2026-12-04T14:09:00+07:00",
   "environment": {
     "os": "Windows 64-bit",
     "node": "v26.13.1 (built-in node:sqlite)",
@@ -18,34 +18,38 @@
     { "id": "S05", "file": "tools/vbtm_knowledge_sqlite.py (self-test)", "type": "integration", "passed": 7, "failed": 0, "status": "PASS" },
     { "id": "S06", "file": "tools/vbtm_meeting_engine.py (self-test)", "type": "unit", "passed": 4, "failed": 0, "status": "PASS" },
     { "id": "S07", "file": "tools/vbtm_pdf_tools.py (self-test)", "type": "unit", "passed": 3, "failed": 0, "status": "PASS" },
-    { "id": "S08", "file": "tests/test_vbtm_spell_1000.ps1", "type": "benchmark+cli", "passed": 6, "failed": 0, "status": "PASS", "notes": "1000-sentence corpus TP=400/400 FP=0/600 + 4 DOCX CLI cmds + batch 100 docs (2019ms)" },
+    { "id": "S08", "file": "tests/test_vbtm_spell_1000.ps1", "type": "benchmark+cli", "passed": 6, "failed": 0, "status": "PASS" },
     { "id": "S09", "file": "tests/test_vbtm_v4_suite.ps1", "type": "verification", "passed": 7, "failed": 0, "status": "PASS" },
     { "id": "S10", "file": "tests/test_vbtm_spell_benchmark.ps1", "type": "regression", "passed": 27, "failed": 0, "status": "PASS" },
     { "id": "S11", "file": "tests/test_docx_vietnamese_font.ps1", "type": "regression", "passed": 3, "failed": 0, "status": "PASS" },
     { "id": "S12", "file": "tests/run_tests.ps1", "type": "e2e-regression", "passed": 14, "failed": 0, "status": "PASS" },
-    { "id": "S13", "file": "tests/test_rc7_unified_integration.js", "type": "cross-platform-unified-integration", "passed": 27, "failed": 0, "status": "PASS", "notes": "Shared SQLite SSOT, Web+VBTM.Backend shared security policy enforcement, Outlook->SQLite tasks, atomic idempotent migration + rollback, SHA-256 backup/restore, Knowledge RAG API, Unified Web UI & 4 Office Add-ins" }
+    { "id": "S13", "file": "tests/test_rc7_unified_integration.js", "type": "cross-platform-unified-integration", "passed": 27, "failed": 0, "status": "PASS" },
+    { "id": "S14", "file": "tests/test_rc8_desktop_package_security.js", "type": "standalone-package+local-api-security", "passed": 18, "failed": 0, "status": "PASS" }
   ],
-  "chromeCdpVerification": {
-    "url": "http://127.0.0.1:8080/products/vbtm-pro.html",
-    "viewport": "1366x768",
-    "hasDetachedWorkspaceRoot": false,
-    "navInsideStudio": true,
-    "hostInsideStudio": true,
-    "groupCount": 5,
-    "runtimeBadge": "🟢 Web Local · SQLite Cục bộ",
-    "consoleErrorsCount": 0,
-    "externalRequestsCount": 0
+  "desktopGuiVerification": {
+    "executable": "downloads/VBTM-Pro-Setup-4.0.0-rc.8.exe",
+    "fileVersion": "4.0.0.8",
+    "resolution": "1366x768",
+    "liveSqliteSyncVerified": true,
+    "lightAndDarkModeVerified": true,
+    "screenshots": [
+      "rc8_desktop_overview_1366x768.png",
+      "rc8_desktop_docs_sqlite_1366x768.png",
+      "rc8_desktop_knowledge_rag_1366x768.png",
+      "rc8_desktop_security_policy_1366x768.png",
+      "rc8_desktop_overview_light_1366x768.png"
+    ]
   },
   "totals": {
-    "automatedSuitesExecuted": 14,
-    "automatedSuitesPassed": 14,
+    "automatedSuitesExecuted": 15,
+    "automatedSuitesPassed": 15,
     "automatedSuitesFailed": 0,
-    "automatedCasesPassed": 132,
+    "automatedCasesPassed": 150,
     "automatedCasesFailed": 0,
     "manualGatesRemaining": [
       "GATE D: Legal compliance sign-off on Word (NOT RUN)",
       "GATE E: Live Office Host Sideload 46 actions (NOT RUN)",
-      "GATE K: Clean Windows 10/11 VM installer verification (NOT RUN)",
+      "GATE K: Clean Windows 10/11 VM without Node/Python (NOT RUN)",
       "GATE M: Owner acceptance sign-off (NOT RUN)"
     ]
   },

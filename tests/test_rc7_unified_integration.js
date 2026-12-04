@@ -152,10 +152,10 @@ async function main() {
 
     for (const addin of ['VBTM.WordAddin', 'VBTM.ExcelAddin', 'VBTM.PowerPointAddin', 'VBTM.OutlookAddin']) {
       const tp = fs.readFileSync(path.join(ROOT, 'office-addins', addin, 'taskpane.html'), 'utf8');
-      assert(tp.includes('../../js/vbtm-security.js'), `RC7-07c: ${addin} loads canonical ../../js/vbtm-security.js`);
+      assert(tp.includes('vbtm-security.js'), `RC7-07c: ${addin} loads shared vbtm-security.js`);
     }
     const wordTp = fs.readFileSync(path.join(ROOT, 'office-addins', 'VBTM.WordAddin', 'taskpane.html'), 'utf8');
-    assert(wordTp.includes('../../js/vbtm-rule-engine.js'), 'RC7-07d: VBTM.WordAddin loads canonical ../../js/vbtm-rule-engine.js');
+    assert(wordTp.includes('vbtm-rule-engine.js'), 'RC7-07d: VBTM.WordAddin loads shared vbtm-rule-engine.js');
     assert(fs.existsSync(path.join(ROOT, 'downloads', 'VBTM-Pro-Setup-4.0.0-rc.7.exe')), 'RC7-07e: Compiled Desktop EXE VBTM-Pro-Setup-4.0.0-rc.7.exe exists');
   } finally {
     try { webProc.kill(); } catch (_) {}

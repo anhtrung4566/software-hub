@@ -25,17 +25,20 @@ function isAllowedHostHeader(hostHeader) {
   const hostname = h.startsWith('[') ? h.slice(0, h.indexOf(']') + 1) : h.split(':')[0];
   return ALLOWED_HOSTS.has(hostname);
 }
+function isStrictLoopbackOrigin(origin) {
+  if (!origin) return true;
+  return /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i.test(String(origin).trim());
+}
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
+  return isStrictLoopbackOrigin(origin);
 }
 const ALLOWED_ORIGINS = new Set([
   `http://127.0.0.1:${PORT}`,
   `http://localhost:${PORT}`,
   'http://127.0.0.1:8080',
-  'http://localhost:8080',
-  'https://anhtrung4566.github.io'
+  'http://localhost:8080'
 ]);
 const aiRateLimitMap = new Map();
 const ROOT_DIR = __dirname;
@@ -122,10 +125,21 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname.startsWith('/api/v4/')) {
-    if (origin && !isAllowedOrigin(origin)) {
+    const secFetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
+    const referer = String(req.headers.referer || '');
+    const badReferer = referer && !/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/i.test(referer);
+    if ((origin && !isStrictLoopbackOrigin(origin)) || secFetchSite === 'cross-site' || badReferer) {
       res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: { code: 403, message: 'Origin không nằm trong danh sách cho phép.' } }));
+      res.end(JSON.stringify({ error: { code: 403, message: 'Truy cập trái phép từ website công khai/cross-site vào Local API bị chặn.' } }));
       return;
+    }
+    if (['POST', 'PUT', 'DELETE'].includes(req.method) && origin) {
+      const ct = String(req.headers['content-type'] || '').toLowerCase();
+      if (ct && !ct.includes('application/json')) {
+        res.writeHead(415, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: { code: 415, message: 'Chống CSRF: yêu cầu Content-Type: application/json.' } }));
+        return;
+      }
     }
     handleApiV4(req, res, parsedUrl, pathname);
     return;
@@ -133,7 +147,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.7', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
+    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.8', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
     return;
   }
 
