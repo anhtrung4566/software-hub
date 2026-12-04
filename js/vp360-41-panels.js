@@ -97,7 +97,13 @@
       <div id="vp41PanelKpi" class="v4-unified-panel vp41-panel" style="display:none;padding:16px;border-radius:14px;background:rgba(15,23,42,0.94);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <h3 style="margin:0;color:#38bdf8;">📈 VP360 KPI — Thống Kê Nghiệp Vụ Xác Định Từ SQLite</h3>
-          <button type="button" id="vp41KpiRefBtn" class="btn-tool primary">↻ Tính lại KPI thực</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="vp41KpiRefBtn" class="btn-tool primary">↻ Tính lại KPI thực</button>
+            <a href="/api/v4/kpi/export?format=docx" download="vp360-kpi-report.docx" class="btn-tool" style="text-decoration:none;">⬇ .DOCX</a>
+            <a href="/api/v4/kpi/export?format=xlsx" download="vp360-kpi-report.xlsx" class="btn-tool" style="text-decoration:none;">⬇ .XLSX</a>
+            <a href="/api/v4/kpi/export?format=pdf" download="vp360-kpi-report.pdf" class="btn-tool" style="text-decoration:none;">⬇ .PDF</a>
+            <a href="/api/v4/kpi/export?format=csv" download="vp360-kpi-report.csv" class="btn-tool" style="text-decoration:none;">⬇ .CSV</a>
+          </div>
         </div>
         <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:10px;">Lưu ý: Tỷ lệ hiển thị <code>N/A</code> khi mẫu số = 0; không tự xếp loại cán bộ chính thức bằng AI.</div>
         <div id="vp41KpiCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:12px;"></div>

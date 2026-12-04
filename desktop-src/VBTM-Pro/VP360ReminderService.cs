@@ -89,6 +89,12 @@ namespace VBTMProSuite
 
         public void ShowReminderPopup(string reminderId, string taskId, string displayMsg)
         {
+            var popup = CreateReminderPopupForm(reminderId, taskId, displayMsg);
+            popup.Show();
+        }
+
+        public Form CreateReminderPopupForm(string reminderId, string taskId, string displayMsg)
+        {
             var popup = new Form
             {
                 Text = "🔔 VP360 Reminder — Nhắc việc cục bộ",
@@ -133,7 +139,7 @@ namespace VBTMProSuite
             };
 
             popup.Controls.AddRange(new Control[] { btnOpen, btnDone, btnClose, cboSnooze, btnSnooze });
-            popup.Show();
+            return popup;
         }
 
         public void Dispose()

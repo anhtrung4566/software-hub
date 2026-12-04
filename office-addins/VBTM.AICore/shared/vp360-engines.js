@@ -145,18 +145,42 @@
   }
 
   // =========================================================================
-  // 2. AI TEXT CLEANER (TOOL-02) — Deterministic, XSS-Safe, 100% Idempotent
+  // 2. AI TEXT CLEANER (TOOL-02) — Plain-Text Output Guarantee, Anti-Bypass XSS, 100% Idempotent
   // =========================================================================
+  function decodeHtmlEntitiesIterative(str) {
+    let s = String(str || '');
+    for (let pass = 0; pass < 4; pass++) {
+      const prev = s;
+      s = s
+        .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => {
+          const cp = parseInt(hex, 16);
+          return (cp >= 32 && cp <= 0x10FFFF) ? String.fromCodePoint(cp) : '';
+        })
+        .replace(/&#(\d+);?/g, (_, dec) => {
+          const cp = parseInt(dec, 10);
+          return (cp >= 32 && cp <= 0x10FFFF) ? String.fromCodePoint(cp) : '';
+        })
+        .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"')
+        .replace(/&apos;/gi, "'").replace(/&amp;/gi, '&');
+      if (s === prev) break;
+    }
+    return s;
+  }
+
   function stripUnsafeHtml(input) {
-    let s = String(input || '');
-    // Remove dangerous elements and their contents
-    s = s.replace(/<(script|style|iframe|object|embed|svg|math)[^>]*>[\s\S]*?<\/\1>/gi, '');
-    s = s.replace(/<(script|iframe|object|embed)[^>]*\/?>/gi, '');
-    // Strip event handlers & javascript: URIs
-    s = s.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-    s = s.replace(/javascript\s*:/gi, '');
-    // Strip remaining HTML tags safely
-    s = s.replace(/<\/?([a-z][a-z0-9]*)(\s[^>]*)?>/gi, '');
+    // Plain-text extraction with iterative fixed-point removal of dangerous blocks,
+    // nested/malformed tags, SVG/MathML, iframe/srcdoc, event handlers & dangerous URI schemes.
+    let s = decodeHtmlEntitiesIterative(input);
+    for (let pass = 0; pass < 6; pass++) {
+      const prev = s;
+      s = s.replace(/<(script|style|iframe|object|embed|svg|math|noscript|template)[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+      s = s.replace(/<[^>]*>/g, '');
+      s = s.replace(/(?:java\s*script|vb\s*script)\s*:|data\s*:\s*text\/html\s*[,;:]?/gi, '');
+      s = s.replace(/\b(?:on[a-z]{2,20}|srcdoc|formaction)\s*=/gi, '');
+      if (s === prev) break;
+    }
+    // Strip any stray unclosed '<' tag fragments like "<img src=x onerror=alert(1)"
+    s = s.replace(/<[a-z!/][^>\n]*/gi, '');
     return s;
   }
 

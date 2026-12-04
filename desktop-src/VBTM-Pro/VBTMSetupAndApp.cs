@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.1)")]
-[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.1: Kanban, Desktop Reminder, Recurrence, KPI, Excel Spell, Signature Guard, VN Lunar Calendar, Money-to-Words, AI Text Cleaner, WPS Adapter")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.2)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.2: Real KPI DOCX/XLSX/PDF/CSV Export, Hardened Anti-XSS AI Cleaner, Verified Desktop Reminder Pop-up, SQLite v2")]
 [assembly: AssemblyCompany("VP360 Smart Office")]
-[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.1")]
-[assembly: AssemblyVersion("4.1.0.1")]
-[assembly: AssemblyFileVersion("4.1.0.1")]
-[assembly: AssemblyInformationalVersion("4.1.0-rc.1")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.2")]
+[assembly: AssemblyVersion("4.1.0.2")]
+[assembly: AssemblyFileVersion("4.1.0.2")]
+[assembly: AssemblyInformationalVersion("4.1.0-rc.2")]
 
 namespace VBTMProSuite
 {
@@ -74,6 +74,31 @@ namespace VBTMProSuite
                 else if (a.Equals("--bench-desktop-ai", StringComparison.OrdinalIgnoreCase))
                 {
                     RunDesktopBenchmark();
+                    return;
+                }
+                else if (a.Equals("--test-reminder-popup", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string outPng = args[++idx];
+                    var dummyHost = new Form { ShowInTaskbar = false, Opacity = 0, Size = new Size(10, 10) };
+                    var remSvc = new Vp360ReminderService(dummyHost, null);
+                    var pop = remSvc.CreateReminderPopupForm("REM-UAT-LIVE", "TASK-UAT-1", "Bạn có nhiệm vụ cần xử lý. (Privacy Mode · Chế độ bảo mật thông báo VP360)");
+                    pop.Shown += (s, e) =>
+                    {
+                        var t = new System.Windows.Forms.Timer { Interval = 500 };
+                        t.Tick += (ts, te) =>
+                        {
+                            t.Stop();
+                            using (var bmp = new Bitmap(pop.Width, pop.Height))
+                            {
+                                pop.DrawToBitmap(bmp, new Rectangle(0, 0, pop.Width, pop.Height));
+                                bmp.Save(outPng, ImageFormat.Png);
+                            }
+                            pop.Close();
+                            remSvc.Dispose();
+                        };
+                        t.Start();
+                    };
+                    Application.Run(pop);
                     return;
                 }
                 else if (a.Equals("--v4-hub", StringComparison.OrdinalIgnoreCase))

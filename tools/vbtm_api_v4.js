@@ -16,6 +16,7 @@ const http = require('http');
 const { execFile } = require('child_process');
 const { getDb } = require('./vbtm_db.js');
 const vp360 = require('./vp360_engines.js');
+const kpiExport = require('./vp360_kpi_export.js');
 
 const MAX_JSON_BYTES = 2 * 1024 * 1024;
 const PYTHON_EXE = process.env.VBTM_PYTHON || 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
@@ -104,7 +105,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
         ok: true,
         status: 'ok',
         product: 'VP360 Smart Office',
-        version: '4.1.0-rc.1',
+        version: '4.1.0-rc.2',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,
@@ -306,6 +307,24 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
     if (pathname === '/api/v4/kpi' && method === 'GET') {
       const kpi = vp360.computeKpiSummary(db.listKanbanTasks(), db.listDocs({ direction: 'ALL' }));
       return sendJson(res, 200, Object.assign({ ok: true }, kpi));
+    }
+    if (pathname === '/api/v4/kpi/export' && method === 'GET') {
+      const fmt = String(parsedUrl.searchParams.get('format') || 'csv').toLowerCase();
+      const kpi = vp360.computeKpiSummary(db.listKanbanTasks(), db.listDocs({ direction: 'ALL' }));
+      const map = {
+        csv: { buf: kpiExport.exportKpiCsv(kpi), ct: 'text/csv; charset=utf-8', ext: 'csv' },
+        docx: { buf: kpiExport.exportKpiDocx(kpi), ct: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ext: 'docx' },
+        xlsx: { buf: kpiExport.exportKpiXlsx(kpi), ct: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ext: 'xlsx' },
+        pdf: { buf: kpiExport.exportKpiPdf(kpi), ct: 'application/pdf', ext: 'pdf' }
+      };
+      if (!map[fmt]) return sendJson(res, 400, { ok: false, error: 'Định dạng không hỗ trợ (chọn csv|docx|xlsx|pdf).' });
+      res.writeHead(200, {
+        'Content-Type': map[fmt].ct,
+        'Content-Disposition': `attachment; filename="vp360-kpi-report.${map[fmt].ext}"`,
+        'Content-Length': map[fmt].buf.length
+      });
+      res.end(map[fmt].buf);
+      return true;
     }
     if (pathname === '/api/v4/spell/excel' && method === 'POST') {
       const body = await readJsonBody(req);
