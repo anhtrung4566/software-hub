@@ -1739,6 +1739,10 @@ async function runVietnameseOcr(appendTableMode = false) {
 }
 
 async function runCloudNeuralVietnameseOcr(procCanvas) {
+  if (window.VbtmSecurity) {
+    const gate = window.VbtmSecurity.canCallCloud('ocr.space', 'Cloud OCR');
+    if (!gate.allowed) throw new Error(gate.reason);
+  }
   const dataUrl = procCanvas.toDataURL('image/jpeg', 0.90);
   const formData = new FormData();
   formData.append('apikey', 'helloworld');

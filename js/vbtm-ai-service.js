@@ -177,6 +177,10 @@
   }
 
   async function listAvailableModels(apiKey) {
+    if (global.VbtmSecurity) {
+      const gate = global.VbtmSecurity.canCallCloud('Google Gemini API', 'LIST_MODELS');
+      if (!gate.allowed) throw { code: gate.code || 'CLOUD_BLOCKED', retryable: false, userMessage: gate.reason };
+    }
     const key = String(apiKey || getApiKey()).trim();
     if (!key) throw { code: 'INVALID_API_KEY', userMessage: 'Chưa nhập Gemini API Key.' };
 
@@ -350,6 +354,10 @@
   }
 
   async function invokeSingleAttempt(model, payload, apiKey, timeoutMs, signal) {
+    if (global.VbtmSecurity) {
+      const gate = global.VbtmSecurity.canCallCloud('Google Gemini API', 'GENERATE_CONTENT');
+      if (!gate.allowed) throw { code: gate.code || 'CLOUD_BLOCKED', retryable: false, userMessage: gate.reason };
+    }
     const mode = getConnectionMode();
     if (mode === 'proxy') {
       const resp = await fetchWithTimeout(getProxyUrl(), {

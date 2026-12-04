@@ -13,9 +13,29 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
 const PORT = Number(process.env.PORT || 8443);
+const HOST = process.env.HOST || '127.0.0.1';
+const ALLOWED_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+function isAllowedHostHeader(hostHeader) {
+  if (!hostHeader) return true;
+  const h = String(hostHeader).trim().toLowerCase();
+  const hostname = h.startsWith('[') ? h.slice(0, h.indexOf(']') + 1) : h.split(':')[0];
+  return ALLOWED_HOSTS.has(hostname);
+}
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
+}
+const ALLOWED_ORIGINS = new Set([
+  'http://127.0.0.1:8080',
+  'http://localhost:8080',
+  `http://127.0.0.1:${PORT}`,
+  `http://localhost:${PORT}`,
+  `https://localhost:${PORT}`,
+  'https://anhtrung4566.github.io'
+]);
 const MAX_BODY_BYTES = 512 * 1024;
 const RATE_LIMIT_PER_MIN = Number(process.env.VBTM_RATE_LIMIT || 40);
 const rateBuckets = new Map();
@@ -37,14 +57,19 @@ function logTech(stage, model, status, latencyMs, note) {
   console.log(`[VBTM-Gateway] ${new Date().toISOString()} | stage=${stage} | model=${model} | http=${status} | ms=${latencyMs} | ${safeNote}`);
 }
 
-function sendJson(res, status, obj) {
-  res.writeHead(status, {
+function sendJson(res, status, obj, reqOrigin) {
+  const headers = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'X-Content-Type-Options': 'nosniff'
-  });
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-VBTM-Client',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN'
+  };
+  if (reqOrigin && isAllowedOrigin(reqOrigin)) {
+    headers['Access-Control-Allow-Origin'] = reqOrigin;
+    headers['Vary'] = 'Origin';
+  }
+  res.writeHead(status, headers);
   res.end(JSON.stringify(obj));
 }
 
@@ -78,15 +103,34 @@ function callGeminiOnce(apiKey, model, payloadObj, timeoutMs) {
 }
 
 function handleRequest(req, res) {
-  const parsedUrl = url.parse(req.url, true);
+  const reqOrigin = req.headers.origin || '';
+  if (!isAllowedHostHeader(req.headers.host)) {
+    return sendJson(res, 403, { error: { code: 403, message: 'Host header bị từ chối (DNS Rebinding Protection).' } }, '');
+  }
+  if (reqOrigin && !isAllowedOrigin(reqOrigin)) {
+    return sendJson(res, 403, { error: { code: 403, message: 'Origin không nằm trong danh sách cho phép.' } }, '');
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(req.url, 'http://127.0.0.1');
+  } catch (e) {
+    return sendJson(res, 400, { error: { code: 400, message: 'URL không hợp lệ.' } }, reqOrigin);
+  }
   const pathname = parsedUrl.pathname;
+  const offlineLockdown = process.env.VBTM_OFFLINE_LOCKDOWN === '1';
 
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': '*',
+    const optHeaders = {
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-    });
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-VBTM-Client',
+      'X-Content-Type-Options': 'nosniff'
+    };
+    if (reqOrigin && isAllowedOrigin(reqOrigin)) {
+      optHeaders['Access-Control-Allow-Origin'] = reqOrigin;
+      optHeaders['Vary'] = 'Origin';
+    }
+    res.writeHead(204, optHeaders);
     res.end();
     return;
   }
@@ -95,11 +139,13 @@ function handleRequest(req, res) {
     return sendJson(res, 200, {
       status: 'ok',
       service: 'VBTM.Backend AI Gateway',
-      version: '3.0.0',
-      geminiConfigured: Boolean((process.env.GEMINI_API_KEY || '').trim()),
+      version: '4.0.0-rc.2',
+      host: HOST,
+      offlineLockdown,
+      geminiConfigured: !offlineLockdown && Boolean((process.env.GEMINI_API_KEY || '').trim()),
       models: FALLBACK_MODELS,
       timestamp: new Date().toISOString()
-    });
+    }, reqOrigin);
   }
 
   if (pathname === '/api/v1/ai/ollama/status' && req.method === 'GET') {
@@ -123,7 +169,10 @@ function handleRequest(req, res) {
   }
 
   if ((pathname === '/api/v1/ai/generate' || pathname === '/api/ai/gemini') && req.method === 'POST') {
-    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    const apiKey = offlineLockdown ? '' : (process.env.GEMINI_API_KEY || '').trim();
+    if (offlineLockdown && !req.headers['x-vbtm-allow-local-ollama']) {
+      return sendJson(res, 403, { error: { code: 403, message: 'VBTM.Backend đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' } }, reqOrigin);
+    }
     if (!apiKey) {
       // Không chặn hệ thống nếu chưa cấu hình Gemini Key — thử chuyển sang Ollama Local (http://127.0.0.1:11434)
       let rawO = '';
@@ -204,11 +253,16 @@ function handleRequest(req, res) {
           const r = await callGeminiOnce(apiKey, m, parsed.payload, 25000);
           logTech('generate', m, r.status, r.latencyMs, `host=${parsed.host || 'office'}`);
           if (r.status >= 200 && r.status < 300) {
-            res.writeHead(r.status, {
+            const okHeaders = {
               'Content-Type': 'application/json; charset=utf-8',
-              'Access-Control-Allow-Origin': '*',
-              'X-VBTM-Model': m
-            });
+              'X-VBTM-Model': m,
+              'X-Content-Type-Options': 'nosniff'
+            };
+            if (reqOrigin && isAllowedOrigin(reqOrigin)) {
+              okHeaders['Access-Control-Allow-Origin'] = reqOrigin;
+              okHeaders['Vary'] = 'Origin';
+            }
+            res.writeHead(r.status, okHeaders);
             res.end(r.body);
             return;
           }
@@ -219,14 +273,19 @@ function handleRequest(req, res) {
         } catch (err) {
           logTech('generate_err', m, 0, 0, err.message);
           if (err.message === 'TIMEOUT') { lastStatus = 408; continue; }
-          return sendJson(res, 502, { error: { code: 502, message: 'Lỗi mạng từ Gateway tới Gemini: ' + err.message } });
+          return sendJson(res, 502, { error: { code: 502, message: 'Lỗi mạng từ Gateway tới Gemini: ' + err.message } }, reqOrigin);
         }
       }
 
-      res.writeHead(lastStatus, {
+      const errHeaders = {
         'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*'
-      });
+        'X-Content-Type-Options': 'nosniff'
+      };
+      if (reqOrigin && isAllowedOrigin(reqOrigin)) {
+        errHeaders['Access-Control-Allow-Origin'] = reqOrigin;
+        errHeaders['Vary'] = 'Origin';
+      }
+      res.writeHead(lastStatus, errHeaders);
       res.end(lastBody);
     });
     return;

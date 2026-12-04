@@ -1,0 +1,43 @@
+{
+  "version": "4.0.0-rc.5",
+  "executedAt": "2026-12-04T10:01:24+07:00",
+  "environment": {
+    "os": "Windows 64-bit",
+    "node": "v26.13.1",
+    "python": "3.11.9",
+    "sqlite": "3.45.1 (FTS5)",
+    "dotnetCompiler": ".NET Framework 4.x csc.exe",
+    "gitInstalled": false
+  },
+  "automatedSuites": [
+    { "id": "S00", "file": "tests/test_rc5_security_hotfix.js", "type": "security-hotfix", "passed": 4, "failed": 0, "status": "PASS" },
+    { "id": "S01", "file": "tests/test_rc3_redteam_node.js", "type": "security+unit+perf", "passed": 5, "failed": 0, "status": "PASS" },
+    { "id": "S02", "file": "tests/test_vbtm_v4_node.js", "type": "integration+security", "passed": 9, "failed": 0, "status": "PASS" },
+    { "id": "S03", "file": "tests/verify_v30.js", "type": "regression", "passed": 6, "failed": 0, "status": "PASS" },
+    { "id": "S04", "file": "office-addins/tests/verify_office_addins.js", "type": "unit+http", "passed": 10, "failed": 0, "status": "PASS" },
+    { "id": "S05", "file": "tools/vbtm_knowledge_sqlite.py (self-test)", "type": "integration", "passed": 7, "failed": 0, "status": "PASS" },
+    { "id": "S06", "file": "tools/vbtm_meeting_engine.py (self-test)", "type": "unit", "passed": 4, "failed": 0, "status": "PASS" },
+    { "id": "S07", "file": "tools/vbtm_pdf_tools.py (self-test)", "type": "unit", "passed": 3, "failed": 0, "status": "PASS" },
+    { "id": "S08", "file": "tests/test_vbtm_spell_1000.ps1", "type": "benchmark+cli", "passed": 6, "failed": 0, "status": "PASS", "notes": "1000-sentence corpus TP=400/400 FP=0/600 (3093ms) + 4 DOCX CLI cmds + batch 100 docs (2021ms)" },
+    { "id": "S09", "file": "tests/test_vbtm_v4_suite.ps1", "type": "verification", "passed": 7, "failed": 0, "status": "PASS" },
+    { "id": "S10", "file": "tests/test_vbtm_spell_benchmark.ps1", "type": "regression", "passed": 27, "failed": 0, "status": "PASS" },
+    { "id": "S11", "file": "tests/test_docx_vietnamese_font.ps1", "type": "regression", "passed": 3, "failed": 0, "status": "PASS" },
+    { "id": "S12", "file": "tests/run_tests.ps1", "type": "e2e-regression", "passed": 14, "failed": 0, "status": "PASS" }
+  ],
+  "totals": {
+    "automatedSuitesExecuted": 13,
+    "automatedSuitesPassed": 13,
+    "automatedSuitesFailed": 0,
+    "automatedCasesPassed": 105,
+    "automatedCasesFailed": 0,
+    "manualAndEnvironmentBlocked": [
+      "Clean Windows 10/11 VM install/upgrade/uninstall (NOT RUN)",
+      "Live Office Host Sideload 46 actions: Word/Excel/PowerPoint/Outlook (NOT RUN)",
+      "Real Vietnamese audio transcription with Whisper model weights (BLOCKED)",
+      "Legal domain officer sign-off on 84 templates (NOT RUN)",
+      "Authenticode Code Signing & Defender SmartScreen (BLOCKED)",
+      "Git commit/branch history (BLOCKED — git.exe not installed on host)"
+    ]
+  },
+  "recommendedDecision": "READY_FOR_UAT"
+}

@@ -12,9 +12,29 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
 const PORT = process.env.PORT || 8080;
+const HOST = process.env.HOST || '127.0.0.1';
+const OFFLINE_LOCKDOWN = process.env.VBTM_OFFLINE_LOCKDOWN === '1';
+const ALLOWED_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+function isAllowedHostHeader(hostHeader) {
+  if (!hostHeader) return true;
+  const h = String(hostHeader).trim().toLowerCase();
+  const hostname = h.startsWith('[') ? h.slice(0, h.indexOf(']') + 1) : h.split(':')[0];
+  return ALLOWED_HOSTS.has(hostname);
+}
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(origin);
+}
+const ALLOWED_ORIGINS = new Set([
+  `http://127.0.0.1:${PORT}`,
+  `http://localhost:${PORT}`,
+  'http://127.0.0.1:8080',
+  'http://localhost:8080',
+  'https://anhtrung4566.github.io'
+]);
 const aiRateLimitMap = new Map();
 const ROOT_DIR = __dirname;
 const PRODUCTS_FILE = path.join(ROOT_DIR, 'data', 'products.json');
@@ -24,6 +44,7 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -60,16 +81,39 @@ function writeStats(stats) {
 }
 
 const server = http.createServer((req, res) => {
-  const parsedUrl = url.parse(req.url, true);
+  // Chống DNS Rebinding: chỉ chấp nhận Host loopback
+  if (!isAllowedHostHeader(req.headers.host)) {
+    res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ error: { code: 403, message: 'Host header bị từ chối (DNS Rebinding Protection).' } }));
+    return;
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(req.url, 'http://127.0.0.1');
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
   const pathname = decodeURIComponent(parsedUrl.pathname);
 
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  const origin = req.headers.origin || '';
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-VBTM-Client');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
 
   if (req.method === 'OPTIONS') {
+    if (origin && !isAllowedOrigin(origin)) {
+      res.writeHead(403);
+      res.end();
+      return;
+    }
     res.writeHead(204);
     res.end();
     return;
@@ -77,12 +121,22 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ status: 'ok', service: 'SieuAppVanPhong-Backend', version: '3.0.0', aiProxyEnabled: Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
+    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.6', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
     return;
   }
 
-  // Backend Proxy bảo vệ Gemini API Key (chỉ bật khi quản trị viên cấu hình biến môi trường GEMINI_API_KEY)
+  // Backend Proxy bảo vệ Gemini API Key (bị chặn hoàn toàn khi bật VBTM_OFFLINE_LOCKDOWN=1)
   if (pathname === '/api/ai/gemini' && req.method === 'POST') {
+    if (OFFLINE_LOCKDOWN) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: { code: 403, message: 'Server đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' } }));
+      return;
+    }
+    if (origin && !isAllowedOrigin(origin)) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: { code: 403, message: 'Origin không nằm trong danh sách cho phép.' } }));
+      return;
+    }
     const serverKey = (process.env.GEMINI_API_KEY || '').trim();
     if (!serverKey) {
       res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -137,7 +191,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/stats' || pathname === '/api/stats.php') {
     const stats = readStats();
-    const action = parsedUrl.query.action || 'visit';
+    const action = parsedUrl.searchParams.get('action') || 'visit';
     if (action === 'download' || req.method === 'POST') {
       stats.today_downloads += 1;
       stats.month_downloads += 1;
@@ -222,8 +276,8 @@ const server = http.createServer((req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => {
-    console.log(`Siêu App Văn Phòng Server running at http://localhost:${PORT}/`);
+  server.listen(PORT, HOST, () => {
+    console.log(`VBTM Pro 4.0 Local Server running at http://${HOST}:${PORT}/ (OfflineLockdown=${OFFLINE_LOCKDOWN})`);
   });
 }
 

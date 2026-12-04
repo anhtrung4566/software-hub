@@ -7,12 +7,14 @@
   <meta name="description" content="Phần mềm & Add-in Microsoft Word chuẩn hóa thể thức văn bản của Đảng ủy và Ủy ban nhân dân phường theo Nghị định 30/2020/NĐ-CP và Hướng dẫn số 05-HD/VPTW, tạo mã QR thật (ISO 18004) và soát lỗi chính tả AI.">
   <link rel="icon" type="image/png" href="../desktop-src/VBTM-Pro/VBTM-Pro-logo.png">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Thư viện đọc trực tiếp file Word .docx thực tế (Mammoth.js) & file PDF đa trang (PDF.js) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-  <!-- Thư viện tạo mã QR chuẩn quốc tế ISO/IEC 18004 quét được bằng mọi điện thoại/Zalo -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <!-- Thư viện đọc trực tiếp Word .docx (Mammoth 1.13.0), PDF (PDF.js 6.5.438 ESM) & QR (1.4.4) — Nạp 100% cục bộ từ assets/vendor/, KHÔNG gọi CDN ngoài -->
+  <script src="../assets/vendor/mammoth.browser.min.js"></script>
+  <script type="module">
+    import * as pdfjsLib from '../assets/vendor/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.mjs';
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="../assets/vendor/qrcode.min.js"></script>
 </head>
 <body>
 
@@ -537,7 +539,7 @@
             <li>Mở Microsoft Word: Tab <strong>"VBTM Pro 3.6 (05-HD &amp; NĐ30)"</strong> sẽ xuất hiện ngay trên thanh Ribbon.</li>
           </ol>
           <div style="font-size: 0.80rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7; word-break: break-all;">
-            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VBTM-Setup-3.6.0.zip</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">1b3a2ef46cf98f7ac2969a4fd2899bcc90e621f3afa39f9968d0e45ed2e2d128</code><br/>
+            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VBTM-Setup-3.6.0.zip</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054</code><br/>
             <strong>Bộ cài thống nhất Office Add-ins v3.6.0:</strong> <code>VBTM-Pro-Unified-Setup.exe</code> — SHA256: <code>4965ea35dfb3babdc79fa74bf62a5ef1448831758d43247cd3b08aba154bc234</code>
           </div>
 
@@ -684,6 +686,11 @@
   </div>
 
   <script src="../js/main.js"></script>
+  <script src="../js/vbtm-security.js?v=405"></script>
+  <script src="../js/vbtm-rule-engine.js?v=405"></script>
+  <script src="../js/vbtm-document-pro.js?v=405"></script>
+  <script src="../js/vbtm-report-admin.js?v=405"></script>
+  <script src="../js/vbtm-v4-workspace.js?v=405"></script>
   <script src="../js/vietnamese-dictionary.js"></script>
   <script src="../js/vbtm-ai-service.js"></script>
   <script src="../js/vbtm-spell-engine.js"></script>

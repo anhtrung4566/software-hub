@@ -1,0 +1,74 @@
+﻿{
+    "product":  "VBTM Pro",
+    "version":  "4.0.0-rc.6",
+    "baselineVersion":  "3.6.0",
+    "status":  "UAT_CLOSURE_INTERNAL_ONLY",
+    "approvedForProduction":  false,
+    "codeSigning":  "UNSIGNED (Internal UAT only; NOT approved for public distribution)",
+    "deferredTo41":  [
+                         "VBTM Meeting Offline Audio Transcription (Experimental/Optional)"
+                     ],
+    "builtAt":  "2026-12-04T10:29:32+07:00",
+    "artifacts":  [
+                      {
+                          "path":  "downloads/VBTM-Pro-Setup-4.0.0-rc.6.exe",
+                          "sizeBytes":  627200,
+                          "sha256":  "32512b3a64fd2177924839018a415f3776aced1eea180224b92f39eb816472a0"
+                      },
+                      {
+                          "path":  "downloads/VBTM-Pro-Setup-4.0.0-rc.6.zip",
+                          "sizeBytes":  199342,
+                          "sha256":  "6ff1c92d8e9b93c5d174d25b312b7b6eda3516770b7f653ae8dc373281863e04"
+                      },
+                      {
+                          "path":  "downloads/VBTM-Pro-Portable-4.0.0-rc.6.zip",
+                          "sizeBytes":  212539,
+                          "sha256":  "9893bcba82b9dede5a89940182ad00650d0d51f3f9b4b77716cbd29028c7184a"
+                      },
+                      {
+                          "path":  "downloads/VBTM-Pro-Office-Addins-4.0.0-rc.6.zip",
+                          "sizeBytes":  86726,
+                          "sha256":  "1a1d3db720c888d1ce4f802540185b8b37765610eb3c33edf3ec57a12f537e56"
+                      },
+                      {
+                          "path":  "downloads/VBTM-Setup-3.6.0.exe",
+                          "sizeBytes":  595968,
+                          "sha256":  "f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054"
+                      },
+                      {
+                          "path":  "downloads/VBTM-Setup-3.6.0.zip",
+                          "sizeBytes":  188052,
+                          "sha256":  "92d9d8275b51a5e476191a7db6e3f2ddc2d22c23c9620e813ad8634b5ca0741b"
+                      },
+                      {
+                          "path":  "css/style.css",
+                          "sizeBytes":  36390,
+                          "sha256":  "65ad0e8d6ad70fbff8e68ebd7dfe1ceb6278a8d890d7580512aff3224a5fbfb1"
+                      },
+                      {
+                          "path":  "assets/vendor/mammoth.browser.min.js",
+                          "sizeBytes":  405060,
+                          "sha256":  "92914a3708cfdf1e62cb553d1856a7fedab21da83d8ee82845de2f897b368cab"
+                      },
+                      {
+                          "path":  "assets/vendor/pdf.min.mjs",
+                          "sizeBytes":  537769,
+                          "sha256":  "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42"
+                      },
+                      {
+                          "path":  "assets/vendor/pdf.worker.min.mjs",
+                          "sizeBytes":  1327591,
+                          "sha256":  "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31"
+                      },
+                      {
+                          "path":  "assets/vendor/qrcode.min.js",
+                          "sizeBytes":  20387,
+                          "sha256":  "164fc2c1c9eaf0a03aa8dfdb855e82e41a5c6922fbad8bb3238116207e26bef7"
+                      },
+                      {
+                          "path":  "data/legal-rules-v4.json",
+                          "sizeBytes":  14573,
+                          "sha256":  "cc6391772f66cc112a8a9d22d5ed6836a7a3a587b2408be345b29b8f5227cfab"
+                      }
+                  ]
+}

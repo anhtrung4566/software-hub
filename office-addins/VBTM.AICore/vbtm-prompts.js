@@ -1,5 +1,5 @@
 /**
- * VBTM.AICore — Shared Prompt Templates for Word (18), Excel (11), PowerPoint (8), Outlook (8)
+ * VBTM.AICore — Shared Prompt Templates for Word (19: gồm 4a 05-HD/VPTW & 4b NĐ 30), Excel (11), PowerPoint (8), Outlook (8)
  * Tuân thủ chuẩn thể thức văn bản Đảng (Hướng dẫn 05-HD/VPTW) và Hành chính (Nghị định 30/2020/NĐ-CP).
  */
 (function (global) {

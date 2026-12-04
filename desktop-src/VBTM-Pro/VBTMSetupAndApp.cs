@@ -15,12 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VBTM Pro 3.6.0 - Chuan Hoa Van Ban Dang Uy, UBND & CAND (Offline Edition)")]
-[assembly: AssemblyDescription("Bo cong cu Chuan Hoa The Thuc Van Ban Nghi dinh 30, Huong dan 05-HD/VPTW, Quy chuan CAND, Tao QR & Soat Loi Chinh Ta AI Offline cho Microsoft Word")]
+[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.6 - He Sinh Thai Van Phong Thong Minh Dang Uy & UBND (UAT Closure)")]
+[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.6: Zero-Leakage Offline CSS, Deterministic DOCX Auto-Normalizer (05-HD/VPTW & ND 30/2020), PDF.js 6.5.438, Mammoth 1.13.0")]
 [assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VBTM Pro 3.6.0")]
-[assembly: AssemblyVersion("3.6.0.0")]
-[assembly: AssemblyFileVersion("3.6.0.0")]
+[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.6")]
+[assembly: AssemblyVersion("4.0.0.6")]
+[assembly: AssemblyFileVersion("4.0.0.6")]
+[assembly: AssemblyInformationalVersion("4.0.0-rc.6")]
 
 namespace VBTMProSuite
 {
@@ -170,6 +171,73 @@ namespace VBTMProSuite
                     sbTest.AppendLine(string.Format("ELAPSED_MS={0} | SEGMENTS={1} | COUNT={2}", sw.ElapsedMilliseconds, segs.Count, found.Count));
                     foreach (var it in found) sbTest.AppendLine(string.Format("[{0}] {1} -> {2} [{3}] ({4})", it.Location, it.Wrong, it.Suggest, it.Badge, it.Reason));
                     File.WriteAllText(outPath, sbTest.ToString(), new UTF8Encoding(false));
+                    return;
+                }
+                else if (a.Equals("--audit-docx", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string docxFile = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_audit_docx.json");
+                    VbtmDocxStructuralAuditor.AuditDocxToJson(docxFile, outJson);
+                    return;
+                }
+                else if (a.Equals("--batch-audit-dir", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string targetDir = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_batch_audit.json");
+                    VbtmDocxStructuralAuditor.BatchAuditDirectoryToJson(targetDir, outJson);
+                    return;
+                }
+                else if (a.Equals("--normalize-docx", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string inDocx = args[++idx];
+                    string outDocx = args[++idx];
+                    bool dryRun = false;
+                    string backupDir = null;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_normalize_docx.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--backup-dir", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) backupDir = args[++k];
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.NormalizeDocx(inDocx, outDocx, dryRun, backupDir), outJson);
+                    return;
+                }
+                else if (a.Equals("--batch-normalize-dir", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string inDir = args[++idx];
+                    string outDir = args[++idx];
+                    bool dryRun = false;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_batch_normalize.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.BatchNormalizeDirectory(inDir, outDir, dryRun), outJson);
+                    return;
+                }
+                else if (a.Equals("--compare-docx", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string docA = args[++idx];
+                    string docB = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_compare_docx.json");
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.CompareDocx(docA, docB), outJson);
+                    return;
+                }
+                else if (a.Equals("--mailmerge", StringComparison.OrdinalIgnoreCase) && idx + 3 < args.Length)
+                {
+                    string tplDocx = args[++idx];
+                    string csvFile = args[++idx];
+                    string outDir = args[++idx];
+                    bool dryRun = false;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_mailmerge.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.MailMergeDocxCsv(tplDocx, csvFile, outDir, dryRun), outJson);
                     return;
                 }
                 else if (a.Equals("--insert-tpl", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)

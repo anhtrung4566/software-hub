@@ -413,14 +413,20 @@ function bindVbtmEvents() {
 // ĐỌC TRỰC TIẾP FILE WORD (.DOCX / .DOC) & PDF (.PDF) TỪ MÁY TÍNH ĐỂ CHUẨN HÓA
 // ============================================================================
 if (window.pdfjsLib) {
-  try {
-    const workerCode = 'importScripts("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js");';
-    const blob = new Blob([workerCode], { type: 'application/javascript' });
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob);
-  } catch (e) {
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  }
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.mjs';
 }
+
+function sanitizeUntrustedDocHtml(dirtyHtml) {
+  let s = String(dirtyHtml || '');
+  // Loại bỏ hoàn toàn thẻ thực thi & nhúng ngoài trước khi đưa vào DOM
+  s = s.replace(/<\s*(script|iframe|object|embed|applet|form|svg|math|meta|base|link)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
+  s = s.replace(/<\s*(script|iframe|object|embed|applet|meta|base|link)\b[^>]*\/?>/gi, '');
+  // Loại bỏ mọi thuộc tính sự kiện on* (onerror, onload, onclick...) và giao thức nguy hiểm
+  s = s.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  s = s.replace(/(href|src|xlink:href)\s*=\s*(["'])\s*(?:javascript|vbscript|data\s*:\s*text\/html)[^"']*\2/gi, '$1="#"');
+  return s;
+}
+window.sanitizeUntrustedDocHtml = sanitizeUntrustedDocHtml;
 
 let preservedUploadedWordHtml = '';
 let preservedUploadedFileName = '';
@@ -1048,13 +1054,17 @@ async function extractTextFromPdfInVbtm(file) {
   try {
     pdfDoc = await window.pdfjsLib.getDocument({
       data: new Uint8Array(arrayBuffer),
-      cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
-      cMapPacked: true
+      isEvalSupported: false,
+      enableScripting: false,
+      useSystemFonts: false
     }).promise;
   } catch (e) {
     pdfDoc = await window.pdfjsLib.getDocument({
       data: new Uint8Array(await file.arrayBuffer()),
-      disableWorker: true
+      disableWorker: true,
+      isEvalSupported: false,
+      enableScripting: false,
+      useSystemFonts: false
     }).promise;
   }
 
@@ -1079,6 +1089,12 @@ async function extractTextFromPdfInVbtm(file) {
       allPagesHtml.push(pageHtml);
       allPagesText.push(pagePlainText);
     } else {
+      const cloudGate = window.VbtmSecurity ? window.VbtmSecurity.canCallCloud('OCR.Space Cloud', 'PDF_SCAN_OCR') : { allowed: false, reason: 'Chưa sẵn sàng VbtmSecurity — chặn Cloud mặc định.' };
+      if (!cloudGate.allowed) {
+        allPagesText.push(`[CHẶN OCR CLOUD — ${cloudGate.reason}]`);
+        allPagesHtml.push(`<p style="color:#b91c1c;">[Trang ${p}: Đã chặn gửi ảnh lên OCR.Space Cloud theo chế độ bảo mật hiện tại. Hãy dùng VietNamOCR Pro cục bộ (Tesseract Offline).]</p>`);
+        continue;
+      }
       const b64 = canvas.toDataURL('image/jpeg', 0.92);
       const fd = new FormData();
       fd.append('apikey', 'helloworld');
@@ -1119,7 +1135,7 @@ function setupWordFileUpload() {
         parseUploadedDocumentAndStandardize(rawText, file.name, true);
         const previewEl = document.getElementById('a4PreviewPaper');
         if (previewEl && preservedUploadedWordHtml) {
-          previewEl.innerHTML = preservedUploadedWordHtml;
+          previewEl.innerHTML = sanitizeUntrustedDocHtml(preservedUploadedWordHtml);
         }
         if (window.showToast) {
           window.showToast(`Đã tải tệp PDF "${file.name}" chuẩn thể thức Hướng dẫn 05-HD/VPTW & Nghị định 30! Bấm "Xuất File Word" để tải về.`);
@@ -1127,14 +1143,18 @@ function setupWordFileUpload() {
         return;
       } else if (ext === 'docx' && window.mammoth) {
         const arrayBuffer = await file.arrayBuffer();
-        const textResult = await window.mammoth.extractRawText({ arrayBuffer });
+        const textResult = await window.mammoth.extractRawText({ arrayBuffer, externalFileAccess: false });
         rawText = textResult.value || '';
       } else {
         const textContent = await file.text();
         if (/<html|<body|<p|<div|<w:/i.test(textContent)) {
-          const tmp = document.createElement('div');
-          tmp.innerHTML = textContent.replace(/<\/p>|<\/div>|<\/tr>|<br\s*\/?>/gi, '\n');
-          rawText = tmp.innerText || tmp.textContent || '';
+          const cleanHtml = sanitizeUntrustedDocHtml(textContent).replace(/<\/p>|<\/div>|<\/tr>|<br\s*\/?>/gi, '\n');
+          if (typeof DOMParser !== 'undefined') {
+            const parsedDoc = new DOMParser().parseFromString(cleanHtml, 'text/html');
+            rawText = (parsedDoc.body && parsedDoc.body.textContent) || '';
+          } else {
+            rawText = cleanHtml.replace(/<[^>]+>/g, '');
+          }
         } else {
           rawText = textContent;
         }
@@ -1855,9 +1875,16 @@ async function aiDraftDocumentFromPrompt() {
   const stdVal = isParty ? 'hd05' : 'nd30';
 
   if (apiKey) {
+    const cloudGate = window.VbtmSecurity ? window.VbtmSecurity.canCallCloud('Google Gemini API', 'AI_DRAFT_PROMPT') : { allowed: false, reason: 'Chưa sẵn sàng VbtmSecurity.' };
+    if (!cloudGate.allowed) {
+      if (window.showToast) window.showToast('🛡️ Đã chặn Gemini Cloud: ' + cloudGate.reason);
+      return;
+    }
     try {
       if (window.showToast) window.showToast('Đang kết nối Gemini AI để soạn thảo văn bản...');
-      const sysPrompt = `Bạn là chuyên gia văn thư Việt Nam. Hãy soạn thảo văn bản từ yêu cầu: "${promptText}". Trả về JSON thuần (không markdown) với các khóa: standard ("hd05" hoặc "nd30"), docType (in hoa, để rỗng nếu là công văn), docSubject, docBody (phân tách đoạn bằng \\n\\n, kết thúc bằng ./.), recipients (mỗi dòng 1 nơi nhận), signerTitle, signerName.`;
+      const sysPrompt = window.VbtmSecurity
+        ? window.VbtmSecurity.wrapUntrustedDocumentForAi(promptText, 'Bạn là chuyên gia văn thư Việt Nam. Soạn văn bản chuẩn 05-HD/VPTW hoặc NĐ 30/2020 trả về JSON thuần với khóa: standard, docType, docSubject, docBody, recipients, signerTitle, signerName.')
+        : `Bạn là chuyên gia văn thư Việt Nam. Hãy soạn thảo văn bản từ yêu cầu: "${promptText}". Trả về JSON thuần (không markdown) với các khóa: standard ("hd05" hoặc "nd30"), docType (in hoa, để rỗng nếu là công văn), docSubject, docBody (phân tách đoạn bằng \\n\\n, kết thúc bằng ./.), recipients (mỗi dòng 1 nơi nhận), signerTitle, signerName.`;
       const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
