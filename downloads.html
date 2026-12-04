@@ -7,8 +7,8 @@
   <meta name="description" content="Trung tâm tải xuống chính thức của Software Hub: VP360 Smart Office (RC 4.1.0-rc.4 & Stable Legacy 3.6.0) và VietNamOCR Pro 3.5.1 kèm SHA-256 kiểm chứng toàn vẹn.">
   <link rel="icon" type="image/svg+xml" href="./assets/software-hub-logo.svg">
   <link rel="icon" type="image/png" href="./assets/software-hub-logo.png">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/vp360-theme.css">
+  <link rel="stylesheet" href="./css/style.css?v=414">
+  <link rel="stylesheet" href="./css/vp360-theme.css?v=414">
 </head>
 <body class="red-gold-theme">
   <header class="site-header">
@@ -65,7 +65,7 @@
     </div>
   </footer>
 
-  <script src="./js/main.js"></script>
+  <script src="./js/main.js?v=414"></script>
   <script>
     (async function () {
       const root = document.getElementById('downloadCenterRoot');
@@ -101,7 +101,7 @@
       }
 
       try {
-        const res = await fetch('./data/software-hub-manifest.json', { cache: 'no-store' });
+        const res = await fetch('./data/software-hub-manifest.json?v=414', { cache: 'no-store' });
         const m = await res.json();
         root.innerHTML = (m.products || []).map(p => `
           <section class="features-box" style="margin:0;border-left:5px solid ${esc(p.accentColor || '#D4A017')};">

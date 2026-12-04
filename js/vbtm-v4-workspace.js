@@ -24,7 +24,7 @@
     isLocal: isLocalOrigin(),
     backendOnline: false,
     dbPath: '',
-    version: '4.0.0-rc.7',
+    version: '4.1.0-rc.4',
     activeGroup: 'doc',
     activeView: 'editor',
     lastDocs: [],
@@ -86,10 +86,27 @@
     if (msgEl && msg) msgEl.textContent = msg;
   }
 
+  async function syncVersionFromManifest() {
+    try {
+      const res = await fetch('../data/software-hub-manifest.json?v=414', { cache: 'no-store' });
+      if (!res.ok) return;
+      const m = await res.json();
+      const vp = (m.products || []).find(p => p.id === 'vp360');
+      const v = vp?.latestPreview?.version || vp?.channels?.rc?.version;
+      if (v) {
+        runtime.version = v;
+        const badge = document.getElementById('vp360UnifiedVersionBadge');
+        if (badge) badge.textContent = `VP360 SMART OFFICE ${String(v).toUpperCase()} · UNIFIED STUDIO`;
+      }
+    } catch (_) {}
+  }
+
   function updateRuntimeBadge() {
     const badge = document.getElementById('vbtmRuntimeModeBadge');
+    const pubNotice = document.getElementById('vbtmWebPublicNotice');
     if (!badge) return;
     if (runtime.isLocal) {
+      if (pubNotice) pubNotice.style.display = 'none';
       if (runtime.backendOnline) {
         badge.textContent = '🟢 Web Local · SQLite Cục bộ';
         badge.style.color = '#86efac';
@@ -102,14 +119,16 @@
         setBackendBanner(true, '⚠️ Mất kết nối Local Backend (SQLite). Các thao tác ghi dữ liệu nghiệp vụ tạm khóa để tránh lệch dữ liệu cục bộ.');
       }
     } else {
-      badge.textContent = '🌐 Web Public · Chỉ lưu tạm trình duyệt';
-      badge.style.color = '#fde68a';
-      badge.style.borderColor = '#d97706';
+      badge.textContent = '🌐 Chế độ Web Public (Trình duyệt công khai)';
+      badge.style.color = '#FFD700';
+      badge.style.borderColor = '#D4A017';
+      if (pubNotice) pubNotice.style.display = 'flex';
       setBackendBanner(false);
     }
   }
 
   async function checkBackend() {
+    syncVersionFromManifest();
     if (!runtime.isLocal) {
       runtime.backendOnline = false;
       updateRuntimeBadge();

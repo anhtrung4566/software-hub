@@ -5,32 +5,34 @@
 
 const DEFAULT_PRODUCTS = [
   {
-    id: "vbtm-pro",
-    name: "VBTM Pro 3.6.0",
-    version: "3.6.0",
-    category: "ai",
-    setupFile: "VBTM-Setup-3.6.0.zip",
-    pageUrl: "./products/vbtm-pro.html",
-    badge: "Đảng Ủy & UBND Phường",
-    platform: "Windows 10/11 & Word",
-    tagline: "Chuẩn Hóa Văn Bản 05-HD/VPTW & NĐ 30, Kho 84 Mẫu Chuẩn & Chính Tả AI Offline (ProtonX / Ollama)",
-    shortDesc: "Chuẩn hóa 100% thể thức văn bản Đảng ủy phường theo Hướng dẫn 05-HD/VPTW, UBND phường theo Nghị định 30/2020/NĐ-CP và CAND. Tích hợp kiểm tra chính tả AI 3 tầng Offline (CTranslate2 ProtonX + 147.000 từ điển + Ollama), kho 84 mẫu văn bản chuẩn và tạo mã QR ISO 18004.",
-    iconColor: "linear-gradient(145deg, #dc2626 0%, #b91c1c 55%, #7f1d1d 100%)",
-    iconSvg: `<img src="./desktop-src/VBTM-Pro/VBTM-Pro-logo.png" alt="VBTM Pro 3.6.0" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;">`
+    id: "vp360",
+    name: "VP360 Smart Office",
+    version: "4.1.0-rc.4",
+    channel: "rc",
+    category: "office-suite",
+    setupFile: "VP360-Setup-4.1.0-rc.4.exe",
+    pageUrl: "./products/vp360.html",
+    badge: "Kế thừa VBTM Pro · 4.1.0-rc.4",
+    platform: "Windows 10/11 · Web · 3 Office Add-ins",
+    tagline: "Một nền tảng – Toàn diện nghiệp vụ văn phòng: Soạn thảo 05-HD/VPTW & NĐ 30, Sổ công văn, Kanban, Lịch âm dương, KPI & AI Offline",
+    shortDesc: "VP360 Smart Office kế thừa toàn bộ lõi VBTM Pro: chuẩn hóa thể thức 05-HD/VPTW & Nghị định 30/2020/NĐ-CP, 84 mẫu văn bản, chính tả AI 6 tầng Offline, SQLite dùng chung, Kanban, Lịch âm dương, KPI (DOCX/XLSX/PDF/CSV), tích hợp 3 Office Add-ins (Word, Excel, PowerPoint) và kết nối trực tiếp VietNamOCR Pro.",
+    iconColor: "linear-gradient(145deg, #B91C1C 0%, #8B0000 55%, #650B0B 100%)",
+    iconSvg: `<img src="./assets/vp360-logo.png" alt="VP360 Smart Office" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;">`
   },
   {
     id: "vietnam-ocr",
-    name: "VietNamOCR 3.5 Pro",
-    version: "3.5.0",
-    category: "ai",
-    setupFile: "VietNamOCR-Setup-3.5.0-x64.exe",
+    name: "VietNamOCR Pro",
+    version: "3.5.1",
+    channel: "stable",
+    category: "ocr",
+    setupFile: "VietNamOCR-Setup-3.5.1-x64.zip",
     pageUrl: "./products/vietnam-ocr.html",
-    badge: "Giữ Nguyên Thể Thức 1:1",
-    platform: "Windows 10/11 x64",
-    tagline: "Chuyển PDF & Ảnh Scan Sang Word / Excel Giữ Nguyên Thể Thức Hướng Dẫn 05 & Nghị Định 30",
-    shortDesc: "Nhận diện chữ Tiếng Việt từ ảnh và tài liệu PDF nhiều trang, tự động nối dòng đoạn văn và tái tạo chuẩn bảng 2 cột đầu/cuối trang theo Hướng dẫn 05-HD/VPTW & Nghị định 30/2020/NĐ-CP sang Word (.doc) và Excel (.xls).",
-    iconColor: "linear-gradient(145deg, #b91c1c 0%, #991b1b 55%, #450a0a 100%)",
-    iconSvg: `<svg viewBox="10 16 108 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M37 25 h36 l20 20 v56 a6 6 0 0 1 -6 6 H37 a6 6 0 0 1 -6 -6 V31 a6 6 0 0 1 6 -6 z" fill="#fffbeb"/><path d="M73 25 v16 a4 4 0 0 0 4 4 h16 z" fill="#fde047"/><rect x="41" y="37" width="24" height="4" rx="2" fill="#b91c1c"/><rect x="41" y="46" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><rect x="41" y="54" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><rect x="41" y="62" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><line x1="15" y1="65" x2="113" y2="65" stroke="#facc15" stroke-width="5" stroke-linecap="round"/></svg>`
+    badge: "Stable 3.5.1 · Giữ Thể Thức 1:1",
+    platform: "Windows 10/11 x64 · Web Studio",
+    tagline: "Số hóa PDF & Ảnh Scan Tiếng Việt sang Word / Excel / PDF 2 lớp giữ nguyên thể thức 1:1 & chuyển thẳng sang VP360",
+    shortDesc: "Nhận diện chữ Tiếng Việt từ ảnh và tài liệu PDF nhiều trang bằng AI Neural OCR, tự động nối dòng đoạn văn, bóc tách bảng biểu đa trang, xuất Word (.doc), Excel (.xls), PDF 2 lớp chuẩn Unicode và gửi kết quả trực tiếp sang VP360 Smart Office qua Document Exchange v1.0.",
+    iconColor: "linear-gradient(145deg, #B91C1C 0%, #8B0000 55%, #650B0B 100%)",
+    iconSvg: `<img src="./assets/vietnamocr-logo.png" alt="VietNamOCR Pro" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;">`
   }
 ];
 
@@ -98,26 +100,23 @@ async function loadProductsGrid() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
 
-  const customSaved = localStorage.getItem('moniter_custom_products');
-  if (customSaved) {
-    try {
-      const parsed = JSON.parse(customSaved).filter(p => !REMOVED_APP_IDS.has(p.id));
-      localStorage.setItem('moniter_custom_products', JSON.stringify(parsed));
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        allProductsCatalog = parsed;
+  // Clear stale legacy localStorage product cache (e.g. VBTM Pro 3.6.0 / VietNamOCR 3.5 Pro)
+  try {
+    const customSaved = localStorage.getItem('moniter_custom_products');
+    if (customSaved && /VBTM Pro 3\.6|VietNamOCR 3\.5 Pro|"id"\s*:\s*"vbtm-pro"/i.test(customSaved)) {
+      localStorage.removeItem('moniter_custom_products');
+    }
+  } catch (e) {}
+
+  try {
+    const res = await fetch('./data/products.json?v=414', { cache: 'no-store' });
+    if (res.ok) {
+      const data = (await res.json()).filter(p => !REMOVED_APP_IDS.has(p.id));
+      if (Array.isArray(data) && data.length > 0) {
+        allProductsCatalog = data;
       }
-    } catch (e) {}
-  } else {
-    try {
-      const res = await fetch('./data/products.json');
-      if (res.ok) {
-        const data = (await res.json()).filter(p => !REMOVED_APP_IDS.has(p.id));
-        if (Array.isArray(data) && data.length > 0) {
-          allProductsCatalog = data;
-        }
-      }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   renderFilteredProducts();
 }
