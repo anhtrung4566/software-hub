@@ -251,6 +251,14 @@
             body: JSON.stringify({ model: model, payload: payload, host: opts.host || 'office' })
           }, timeoutMs, outerSignal);
         } else {
+          if (typeof global.VbtmSecurity !== 'undefined' && typeof global.VbtmSecurity.canCallCloud === 'function') {
+            const gate = global.VbtmSecurity.canCallCloud('Gemini Cloud Office Add-in');
+            if (!gate.allowed) {
+              const secErr = new Error('Chính sách bảo mật VBTM Pro đã chặn gọi AI Cloud: ' + gate.reason);
+              secErr.info = { code: 'CLOUD_BLOCKED_BY_POLICY', retryable: false, failover: false, message: secErr.message };
+              throw secErr;
+            }
+          }
           const key = getApiKey();
           if (!key) {
             const noKeyErr = new Error('Gemini API chưa được cấu hình Key bổ sung (hệ thống ưu tiên dùng Ollama Local không cần API Key).');

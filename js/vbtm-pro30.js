@@ -166,8 +166,12 @@
     if (typeof global.updateVbtmLiveStats === 'function') global.updateVbtmLiveStats();
   }
 
-  // --- 1. ĐIỀU HƯỚNG 11 PHÂN HỆ (PHẦN 9) ---
+  // --- 1. ĐIỀU HƯỚNG PHÂN HỆ (TƯƠNG THÍCH UNIFIED NAV 4.0) ---
   function switchModule(modId) {
+    const coreShell = $('vbtmCoreEditorShell');
+    const unifiedHost = $('vbtmUnifiedPanelHost');
+    if (coreShell) coreShell.style.display = '';
+    if (unifiedHost) unifiedHost.style.display = 'none';
     document.querySelectorAll('.v3-nav-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-mod') === modId);
     });

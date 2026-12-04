@@ -12,6 +12,8 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const { getDb } = require('./tools/vbtm_db.js');
+const { handleApiV4 } = require('./tools/vbtm_api_v4.js');
 
 const PORT = process.env.PORT || 8080;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -103,7 +105,7 @@ const server = http.createServer((req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-VBTM-Client');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -119,17 +121,28 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.6', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
+  if (pathname.startsWith('/api/v4/')) {
+    if (origin && !isAllowedOrigin(origin)) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: { code: 403, message: 'Origin không nằm trong danh sách cho phép.' } }));
+      return;
+    }
+    handleApiV4(req, res, parsedUrl, pathname);
     return;
   }
 
-  // Backend Proxy bảo vệ Gemini API Key (bị chặn hoàn toàn khi bật VBTM_OFFLINE_LOCKDOWN=1)
+  if (pathname === '/api/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.7', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
+    return;
+  }
+
+  // Backend Proxy bảo vệ Gemini API Key (cưỡng chế Shared Security Policy từ SQLite + VBTM_OFFLINE_LOCKDOWN=1)
   if (pathname === '/api/ai/gemini' && req.method === 'POST') {
-    if (OFFLINE_LOCKDOWN) {
+    const dbGate = (() => { try { return getDb().canCallCloud('Google Gemini API'); } catch { return { allowed: false, reason: 'Không đọc được chính sách bảo mật — chặn Cloud mặc định.' }; } })();
+    if (OFFLINE_LOCKDOWN || !dbGate.allowed) {
       res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: { code: 403, message: 'Server đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' } }));
+      res.end(JSON.stringify({ error: { code: 403, message: dbGate.reason || 'Server đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' } }));
       return;
     }
     if (origin && !isAllowedOrigin(origin)) {

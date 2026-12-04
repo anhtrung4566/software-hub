@@ -13,6 +13,8 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+let sharedVbtmDb = null;
+try { sharedVbtmDb = require(path.resolve(__dirname, '..', '..', 'tools', 'vbtm_db.js')); } catch (e) {}
 
 const PORT = Number(process.env.PORT || 8443);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -169,7 +171,16 @@ function handleRequest(req, res) {
   }
 
   if ((pathname === '/api/v1/ai/generate' || pathname === '/api/ai/gemini') && req.method === 'POST') {
-    const apiKey = offlineLockdown ? '' : (process.env.GEMINI_API_KEY || '').trim();
+    const sharedCloudGate = (() => {
+      if (!sharedVbtmDb) return { allowed: false, reason: 'Không đọc được Shared Security Policy — chặn Cloud mặc định.' };
+      try { return sharedVbtmDb.getDb().canCallCloud('VBTM.Backend Cloud AI'); }
+      catch { return { allowed: false, reason: 'Lỗi đọc chính sách bảo mật SQLite — chặn Cloud mặc định.' }; }
+    })();
+    const rawEnvKey = (process.env.GEMINI_API_KEY || '').trim();
+    if ((offlineLockdown || !sharedCloudGate.allowed) && rawEnvKey && !req.headers['x-vbtm-allow-local-ollama']) {
+      return sendJson(res, 403, { error: { code: 403, message: offlineLockdown ? 'VBTM.Backend đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' : ('Chính sách bảo mật SQLite chặn gọi Cloud AI: ' + sharedCloudGate.reason) } }, reqOrigin);
+    }
+    const apiKey = (offlineLockdown || !sharedCloudGate.allowed) ? '' : rawEnvKey;
     if (offlineLockdown && !req.headers['x-vbtm-allow-local-ollama']) {
       return sendJson(res, 403, { error: { code: 403, message: 'VBTM.Backend đang bật VBTM_OFFLINE_LOCKDOWN=1 — chặn gọi Cloud AI.' } }, reqOrigin);
     }

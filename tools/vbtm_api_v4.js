@@ -1,0 +1,268 @@
+/**
+ * VBTM Pro 4.0.0-rc.7 — Unified Local REST API Router (/api/v4/*)
+ * Single local business backend shared by Web Local, Desktop EXE, and Office Add-ins.
+ * Backed by SQLite3 (`tools/vbtm_db.js`) & Hybrid Knowledge RAG (`tools/vbtm_knowledge_sqlite.py`).
+ * Security:
+ *  - Parameterized SQLite queries, origin/host checked by caller server
+ *  - NO arbitrary filesystem read/write endpoints (Knowledge ingests into controlled sandbox dir only)
+ *  - Fail-closed Security Policy enforced server-side
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const http = require('http');
+const { execFile } = require('child_process');
+const { getDb } = require('./vbtm_db.js');
+
+const MAX_JSON_BYTES = 2 * 1024 * 1024;
+const PYTHON_EXE = process.env.VBTM_PYTHON || 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe';
+const KB_SCRIPT = path.resolve(__dirname, 'vbtm_knowledge_sqlite.py');
+
+function getKnowledgePaths() {
+  const baseDir = process.env.VBTM_DB_PATH
+    ? path.dirname(path.resolve(process.env.VBTM_DB_PATH))
+    : path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'VBTMPro');
+  const docsDir = path.join(baseDir, 'knowledge-docs');
+  const kbDb = path.join(baseDir, 'vbtm_knowledge.sqlite3');
+  fs.mkdirSync(docsDir, { recursive: true });
+  return { docsDir, kbDb };
+}
+
+function sendJson(res, status, obj) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(obj));
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    let tooLarge = false;
+    req.on('data', chunk => {
+      raw += chunk;
+      if (Buffer.byteLength(raw) > MAX_JSON_BYTES) {
+        tooLarge = true;
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      if (tooLarge) return reject({ status: 413, message: 'Payload vượt giới hạn 2MB.' });
+      try {
+        resolve(raw.trim() ? JSON.parse(raw) : {});
+      } catch (e) {
+        reject({ status: 400, message: 'JSON đầu vào không hợp lệ.' });
+      }
+    });
+    req.on('error', err => reject({ status: 400, message: err.message }));
+  });
+}
+
+function runPythonKb(args, timeoutMs = 25000) {
+  return new Promise((resolve, reject) => {
+    const pyBin = fs.existsSync(PYTHON_EXE) ? PYTHON_EXE : 'python';
+    execFile(pyBin, [KB_SCRIPT, ...args], { timeout: timeoutMs, windowsHide: true, maxBuffer: 4 * 1024 * 1024 }, (err, stdout, stderr) => {
+      if (err) return reject(new Error(stderr || err.message));
+      try { resolve(JSON.parse(stdout || '{}')); }
+      catch (e) { reject(new Error('Invalid Knowledge JSON output: ' + (stdout || stderr).slice(0, 200))); }
+    });
+  });
+}
+
+function probeOllamaQuick() {
+  return new Promise(resolve => {
+    const req = http.request({ hostname: '127.0.0.1', port: 11434, path: '/api/tags', method: 'GET', timeout: 1200 }, res => {
+      let d = '';
+      res.on('data', c => { d += c; });
+      res.on('end', () => {
+        try {
+          const j = JSON.parse(d || '{}');
+          resolve({ running: true, models: (j.models || []).map(m => m.name) });
+        } catch { resolve({ running: false, models: [] }); }
+      });
+    });
+    req.on('error', () => resolve({ running: false, models: [] }));
+    req.on('timeout', () => { req.destroy(); resolve({ running: false, models: [] }); });
+    req.end();
+  });
+}
+
+async function handleApiV4(req, res, parsedUrl, pathname) {
+  if (!pathname.startsWith('/api/v4/')) return false;
+
+  const db = getDb();
+  const method = req.method.toUpperCase();
+
+  try {
+    // 1. Health & Live Dashboard Stats
+    if (pathname === '/api/v4/health' && method === 'GET') {
+      const ollama = await probeOllamaQuick();
+      const sqliteOk = db.checkIntegrity();
+      const secPol = db.getSecurityPolicy();
+      return sendJson(res, 200, {
+        ok: true,
+        status: 'ok',
+        version: '4.0.0-rc.7',
+        storage: 'sqlite3',
+        sqliteOk,
+        dbPath: db.dbPath,
+        stats: db.getDashboardStats(),
+        security: secPol,
+        securityPolicy: secPol,
+        ollama,
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    // 2. Shared Security Policy
+    if (pathname === '/api/v4/security') {
+      if (method === 'GET') {
+        return sendJson(res, 200, { ok: true, policy: db.getSecurityPolicy(), cloudGate: db.canCallCloud('Cloud AI') });
+      }
+      if (method === 'PUT' || method === 'POST') {
+        const body = await readJsonBody(req);
+        const updated = db.setSecurityPolicy(body);
+        return sendJson(res, 200, { ok: true, policy: updated, cloudGate: db.canCallCloud('Cloud AI') });
+      }
+    }
+
+    // 3. Administration: Incoming / Outgoing Docs
+    if (pathname === '/api/v4/admin/docs') {
+      if (method === 'GET') {
+        const direction = parsedUrl.searchParams.get('direction') || 'ALL';
+        const keyword = parsedUrl.searchParams.get('keyword') || '';
+        const status = parsedUrl.searchParams.get('status') || 'ALL';
+        return sendJson(res, 200, { ok: true, docs: db.listDocs({ direction, keyword, status }) });
+      }
+      if (method === 'POST') {
+        const body = await readJsonBody(req);
+        const created = db.addDoc(body);
+        return sendJson(res, 201, { ok: true, doc: created });
+      }
+      if (method === 'PUT') {
+        const body = await readJsonBody(req);
+        if (!body.id) return sendJson(res, 400, { error: 'Thiếu trường id.' });
+        const updated = db.updateDoc(body.id, body);
+        return updated ? sendJson(res, 200, { ok: true, doc: updated }) : sendJson(res, 404, { error: 'Không tìm thấy công văn.' });
+      }
+      if (method === 'DELETE') {
+        const id = parsedUrl.searchParams.get('id') || '';
+        if (!id) return sendJson(res, 400, { error: 'Thiếu tham số id.' });
+        return sendJson(res, 200, { ok: true, deleted: db.deleteDoc(id) });
+      }
+    }
+
+    // 4. Administration: Tasks
+    if (pathname === '/api/v4/admin/tasks') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, tasks: db.listTasks() });
+      if (method === 'POST') return sendJson(res, 201, { ok: true, task: db.addTask(await readJsonBody(req)) });
+      if (method === 'PUT') {
+        const body = await readJsonBody(req);
+        if (!body.id) return sendJson(res, 400, { error: 'Thiếu id nhiệm vụ.' });
+        const u = db.updateTask(body.id, body);
+        return u ? sendJson(res, 200, { ok: true, task: u }) : sendJson(res, 404, { error: 'Không tìm thấy nhiệm vụ.' });
+      }
+      if (method === 'DELETE') {
+        const id = parsedUrl.searchParams.get('id') || '';
+        return sendJson(res, 200, { ok: true, deleted: db.deleteTask(id) });
+      }
+    }
+
+    // 5. Administration: Calendar Events
+    if (pathname === '/api/v4/admin/events') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, events: db.listEvents() });
+      if (method === 'POST') return sendJson(res, 201, { ok: true, event: db.addEvent(await readJsonBody(req)) });
+      if (method === 'DELETE') {
+        const id = parsedUrl.searchParams.get('id') || '';
+        return sendJson(res, 200, { ok: true, deleted: db.deleteEvent(id) });
+      }
+    }
+
+    // 6. Administration: Document Records (Hồ sơ)
+    if (pathname === '/api/v4/admin/records') {
+      if (method === 'GET') return sendJson(res, 200, { ok: true, records: db.listRecords() });
+      if (method === 'POST') return sendJson(res, 201, { ok: true, record: db.addRecord(await readJsonBody(req)) });
+    }
+
+    // 7. Controlled Atomic Migration (localStorage -> SQLite)
+    if (pathname === '/api/v4/admin/migrate' && method === 'POST') {
+      const body = await readJsonBody(req);
+      try {
+        const result = db.migrateFromLocalStorage(body);
+        return sendJson(res, 200, result);
+      } catch (e) {
+        return sendJson(res, 400, { ok: false, error: e.message || 'Dữ liệu migration không hợp lệ.' });
+      }
+    }
+
+    // 8. Backup & Restore (SHA-256 verified, excludes secrets)
+    if (pathname === '/api/v4/backup/export' && method === 'GET') {
+      return sendJson(res, 200, db.exportBackup());
+    }
+    if (pathname === '/api/v4/backup/restore' && method === 'POST') {
+      const body = await readJsonBody(req);
+      try {
+        return sendJson(res, 200, db.restoreBackup(body));
+      } catch (e) {
+        return sendJson(res, 400, { ok: false, error: e.message || 'Bản sao lưu không hợp lệ hoặc sai SHA-256.' });
+      }
+    }
+
+    // 9. Knowledge Hybrid RAG (SQLite FTS5 + Vector Cosine RRF + Ollama Local)
+    if (pathname === '/api/v4/knowledge/docs') {
+      const { docsDir, kbDb } = getKnowledgePaths();
+      if (method === 'GET') {
+        const list = await runPythonKb(['list', '--db', kbDb]);
+        return sendJson(res, 200, Object.assign({ ok: true }, list));
+      }
+      if (method === 'POST') {
+        const body = await readJsonBody(req);
+        let rawName = String(body.fileName || body.title || 'TaiLieu.txt').trim();
+        if (!path.extname(rawName)) rawName += '.txt';
+        const safeName = path.basename(rawName).replace(/[^0-9A-Za-zÀ-ỹĐđ._-]/g, '_');
+        const ext = path.extname(safeName).toLowerCase();
+        if (!['.txt', '.md', '.csv', '.json'].includes(ext)) {
+          return sendJson(res, 400, { error: 'Chỉ cho phép nạp trực tiếp nội dung văn bản (.txt, .md, .csv, .json) qua API; với .docx/.xlsx/.pdf hãy gửi nội dung đã trích xuất.' });
+        }
+        const target = path.join(docsDir, safeName);
+        fs.writeFileSync(target, String(body.content || ''), 'utf8');
+        const resIng = await runPythonKb(['ingest', '--db', kbDb, '--file', target, '--classification', String(body.classification || 'internal')]);
+        return sendJson(res, 201, Object.assign({ ok: true }, resIng));
+      }
+      if (method === 'DELETE') {
+        const safeName = path.basename(String(parsedUrl.searchParams.get('fileName') || ''));
+        if (!safeName) return sendJson(res, 400, { error: 'Thiếu fileName.' });
+        const target = path.join(docsDir, safeName);
+        const resDel = await runPythonKb(['delete', '--db', kbDb, '--file', target]);
+        try { if (fs.existsSync(target)) fs.unlinkSync(target); } catch {}
+        return sendJson(res, 200, Object.assign({ ok: true }, resDel));
+      }
+    }
+
+    if (pathname === '/api/v4/knowledge/search' && method === 'POST') {
+      const { kbDb } = getKnowledgePaths();
+      const body = await readJsonBody(req);
+      const q = String(body.query || '').trim();
+      if (!q) return sendJson(res, 400, { error: 'Thiếu từ khóa tìm kiếm.' });
+      const resSearch = await runPythonKb(['search', '--db', kbDb, '--query', q, '--limit', String(Number(body.limit || 8))]);
+      return sendJson(res, 200, Object.assign({ ok: true }, resSearch));
+    }
+
+    if (pathname === '/api/v4/knowledge/ask' && method === 'POST') {
+      const { kbDb } = getKnowledgePaths();
+      const body = await readJsonBody(req);
+      const q = String(body.question || '').trim();
+      if (!q) return sendJson(res, 400, { error: 'Thiếu câu hỏi.' });
+      const model = String(body.model || 'qwen2.5:3b').replace(/[^a-zA-Z0-9._:-]/g, '');
+      const resAsk = await runPythonKb(['ask', '--db', kbDb, '--question', q, '--model', model], 30000);
+      return sendJson(res, 200, resAsk);
+    }
+
+    return sendJson(res, 404, { error: 'Endpoint /api/v4 không tồn tại.' });
+  } catch (err) {
+    const code = (err && err.status) || 500;
+    return sendJson(res, code, { ok: false, error: err.message || String(err) });
+  }
+}
+
+module.exports = { handleApiV4 };

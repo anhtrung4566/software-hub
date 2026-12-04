@@ -1,17 +1,22 @@
-# SESSION HANDOFF — VBTM PRO `4.0.0-rc.5` (SECURITY HOTFIX · FEATURE FREEZE · READY FOR UAT)
+# SESSION HANDOFF — VBTM PRO `4.0.0-rc.7` (UNIFIED PRODUCT INTEGRATION · FEATURE FREEZE · READY FOR OWNER UAT)
 
 - **Thời điểm bàn giao**: `2026-12-04`
-- **Phiên bản hiện tại**: `4.0.0-rc.5` (`FileVer=4.0.0.5`, Local Staging — bảo toàn 100% `3.6.0`, `4.0.0-rc.4` và `VietNamOCR Pro`).
-- **Security Hotfix đã đóng 100%**:
-  - `pdfjs-dist` `3.11.174 → 6.5.438` (Legacy ESM cục bộ): vá `GHSA-wgrm-67xf-hhpq` & `GHSA-hq66-cqwq-w95j`, tắt `isEvalSupported: false`, `enableScripting: false`, xóa sạch file `3.11.174` cũ.
-  - `mammoth` `1.6.0 → 1.13.0` (cục bộ): vá `GHSA-rmjr-87wv-gf87` & `GHSA-89qm-22qm-xf5h`, bật `externalFileAccess: false`, thêm bộ lọc XSS `sanitizeUntrustedDocHtml()` + `DOMParser`.
-  - `qrcode-generator` `1.4.4`: 0 CVE công bố.
-  - `13/13` bộ tự động (**105/105 ca PASS, 0 FAIL**) + Chrome air-gapped verification PASS (`0` CDN ngoài).
-- **Quyết định đề xuất**: **`READY FOR UAT`** (chuyển sang nghiệm thu thực tế của Chủ sở hữu trước khi quyết định `GO`).
+- **Phiên bản hiện tại**: `4.0.0-rc.7` (`FileVer=4.0.0.7`, nhánh cục bộ `release/vbtm-pro-4.0.0` — bảo toàn 100% `3.6.0`, `4.0.0-rc.6` và `VietNamOCR Pro`).
+- **Quyết định hiện tại**: **`NO-GO` đối với Stable / `READY FOR OWNER UAT`** (chưa merge `main`, chưa push GitHub production; chờ Chủ sở hữu & Cán bộ văn thư hoàn tất 4 Gate bắt buộc `D, E, K, M`).
 
-## Đã đóng hoàn toàn trong `4.0.0-rc.4`
-1. **P0 Production Integrity (`docs/audit/PRODUCTION_INTEGRITY_REPORT.md`)**: xác minh `VBTM-Setup-3.6.0.exe` & `VietNamOCR-Setup-3.5.0-x64.exe` nguyên vẹn 100%; làm rõ nguyên nhân trùng SHA-256 ở bản sao RC.1 cũ.
-2. **P1 `RT-004` Offline Vendor Packaging**: đã tải 4 thư viện chính thức cố định phiên bản vào `assets/vendor/` kèm `VENDOR_MANIFEST.json`, gỡ bỏ 100% CDN `cdnjs.cloudflare.com` khỏi `products/vbtm-pro.html` & `js/vbtm-app.js`; xác minh bằng Chrome thật trong sandbox cắt mạng (`hasExternalCdn=False`).
-3. **P1 `RT-011` Workspace Mounting**: đặt `#vbtmV4WorkspaceRoot` bên trong `<main>` với `position: relative; z-index: 10`.
-4. **Build `4.0.0-rc.4` + 12/12 bộ test tự động (101/101 ca PASS, 0 FAIL)** ghi chuẩn hóa tại `FINAL_TEST_RESULTS.json`.
-5. **Hoàn thiện đầy đủ bộ tài liệu bàn giao**: `OFFLINE_CAPABILITY_MATRIX.md`, `RC4_NETWORK_SECURITY_REPORT.md`, `FINAL_TEST_REPORT.md`, `OFFICE_46_ACTIONS_UAT_MATRIX.md`, `FINAL_LEGAL_COMPLIANCE_REPORT.md`, `FINAL_INSTALLER_VERIFICATION.md`, `FINAL_USER_ACCEPTANCE_TEST.md`, `FINAL_RELEASE_CHECKLIST.md`, `FINAL_KNOWN_LIMITATIONS.md`, `DEPLOYMENT_PLAN.md`, `ROLLBACK_PLAN.md`, `OWNER_APPROVAL_FORM.md`.
+## Bảng Đối Chiếu Trước / Sau Hợp Nhất (`4.0.0-rc.6` → `4.0.0-rc.7`)
+
+| Hạng mục hợp nhất | Trước (`4.0.0-rc.6`) | Sau (`4.0.0-rc.7`) | Trạng thái |
+| :--- | :--- | :--- | :---: |
+| **Giao diện Web Studio** | Khối `#vbtmV4WorkspaceRoot` tách rời dưới chân trang `<main>` | Hợp nhất 100% bên trong `#vbtmStudioApp` với **5 nhóm điều hướng** + vùng làm việc toàn không gian `#vbtmUnifiedPanelHost`; gỡ hoàn toàn `#vbtmV4WorkspaceRoot` | **VERIFIED** (Chrome CDP `1366×768`, `0` console error, `0` external request) |
+| **Phân biệt Web Local vs Web Public** | Lưu chung `localStorage`, dễ nhầm lẫn khi Backend tắt | Tự nhận diện `🟢 Web Local · SQLite Cục bộ` vs `🌐 Web Public`; hiện banner cảnh báo mất kết nối Local Backend, **tuyệt đối không fallback âm thầm sang `localStorage`** | **VERIFIED** (Chrome CDP + `test_rc7_unified_integration.js`) |
+| **CSDL SQLite cục bộ & Migration** | Dữ liệu nghiệp vụ nằm rời trên `localStorage` | `tools/vbtm_db.js` (`node:sqlite`, WAL, `%LOCALAPPDATA%\VBTMPro\vbtm_v4.sqlite3`) + `/api/v4/*` + Wizard di chuyển có kiểm soát (`localStorage → SQLite`, atomic, idempotent, rollback khi lỗi) + Backup/Restore SHA-256 | **VERIFIED** (`27/27` ca `test_rc7_unified_integration.js`) |
+| **Kho Tri thức RAG trên giao diện** | Phải chạy dòng lệnh Python | Màn hình trực tiếp **Kho Tri thức & Hỏi đáp RAG** trong nhóm *4. Công cụ thông minh* gọi `/api/v4/knowledge/*` (không cần terminal) | **VERIFIED** (API + Chrome CDP) |
+| **Desktop EXE GUI (`VBTM-Pro-Setup-4.0.0-rc.7.exe`)** | Tính năng DOCX Pro chỉ gọi qua CLI | Tích hợp trực tiếp nút **🚀 Trung Tâm 4.0 (DOCX Pro · RAG)** trên `MainStudioForm` + `VbtmDocxProHubForm` (5 tab GUI: Kiểm toán, Chuẩn hóa + Dry-Run + Backup, Hàng loạt, So sánh 2 DOCX, Mail Merge + probe live Local Backend) | **IMPLEMENTED & COMPILED** (`FileVer=4.0.0.7`, `640,512 B`; chờ Owner mở nghiệm thu GUI trực tiếp) |
+| **Đồng bộ 4 Office Add-ins** | Dùng cấu hình cục bộ riêng, chưa đọc Shared Security Policy | Cả 4 `taskpane.html` nạp trực tiếp `../../js/vbtm-security.js` (Word nạp thêm `../../js/vbtm-rule-engine.js`, không nhân bản); `VBTM.Backend` & `server.js` cùng cưỡng chế Shared Security Policy SQLite; Outlook thêm nút **Xác nhận lưu nhiệm vụ vào VBTM SQLite** (`/api/v4/admin/tasks`) | **VERIFIED** (Backend + Add-in contract + `10/10` `verify_office_addins.js`; live sideload Office chờ **GATE E**) |
+| **Bảo mật & Regression** | `13/13` bộ (`105/105` ca) | **`14/14` bộ (`132/132` ca PASS, `0` FAIL)**; giữ nguyên `pdfjs-dist 6.5.438`, `mammoth 1.13.0`, `vbtmExternalRequestsCount=0`, `VBTM-Setup-3.6.0.exe` nguyên vẹn 100% | **VERIFIED** |
+
+## Dịch vụ cục bộ đang chạy sẵn cho Chủ sở hữu nghiệm thu
+- Web Local Unified Studio: `http://127.0.0.1:8080/products/vbtm-pro.html`
+- Office AI Gateway (`VBTM.Backend`): `http://127.0.0.1:8443/api/v1/health`
+- Ollama Local: `http://127.0.0.1:11434/` (`qwen2.5:3b`, `qwen2.5:7b`)

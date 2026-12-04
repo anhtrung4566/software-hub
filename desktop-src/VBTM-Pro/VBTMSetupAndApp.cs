@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.6 - He Sinh Thai Van Phong Thong Minh Dang Uy & UBND (UAT Closure)")]
-[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.6: Zero-Leakage Offline CSS, Deterministic DOCX Auto-Normalizer (05-HD/VPTW & ND 30/2020), PDF.js 6.5.438, Mammoth 1.13.0")]
+[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.7 - He Sinh Thai Van Phong Thong Minh Hop Nhat (Unified Integration)")]
+[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.7: Unified Web Studio, Full Desktop DOCX Pro GUI, Shared SQLite Local DB, Synced 4 Office Add-ins")]
 [assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.6")]
-[assembly: AssemblyVersion("4.0.0.6")]
-[assembly: AssemblyFileVersion("4.0.0.6")]
-[assembly: AssemblyInformationalVersion("4.0.0-rc.6")]
+[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.7")]
+[assembly: AssemblyVersion("4.0.0.7")]
+[assembly: AssemblyFileVersion("4.0.0.7")]
+[assembly: AssemblyInformationalVersion("4.0.0-rc.7")]
 
 namespace VBTMProSuite
 {
@@ -70,6 +70,11 @@ namespace VBTMProSuite
                 else if (a.Equals("--bench-desktop-ai", StringComparison.OrdinalIgnoreCase))
                 {
                     RunDesktopBenchmark();
+                    return;
+                }
+                else if (a.Equals("--v4-hub", StringComparison.OrdinalIgnoreCase))
+                {
+                    Application.Run(new VbtmDocxProHubForm());
                     return;
                 }
                 else if (a.Equals("--page-setup-word", StringComparison.OrdinalIgnoreCase))
@@ -6155,6 +6160,10 @@ namespace VBTMProSuite
             Button btnAiMgr = CreateToolChip("⚙ Quản lý AI", "Chọn nhà cung cấp AI (Ollama Local / Gemini) và model", Color.FromArgb(51, 65, 85));
             btnAiMgr.Click += (s, e) => { if (pnlAiDock != null) pnlAiDock.Visible = true; RefreshDesktopOllamaModelsAsync(); };
             aiRibbonBar.Controls.Add(btnAiMgr);
+
+            Button btnV4Hub = CreateToolChip("🚀 Trung Tâm 4.0 (DOCX Pro · RAG)", "Mở Trung Tâm Nghiệp Vụ VBTM Pro 4.0: Kiểm toán/Chuẩn hóa/So sánh/Mail Merge DOCX & SQLite RAG", Color.FromArgb(2, 132, 199));
+            btnV4Hub.Click += (s, e) => { using (var hub = new VbtmDocxProHubForm()) hub.ShowDialog(this); };
+            aiRibbonBar.Controls.Add(btnV4Hub);
 
             // THANH CÔNG CỤ THỂ THỨC VĂN BẢN (THAO TÁC THỰC TẾ + 05-HD/VPTW & NĐ 30 + HOÀN TÁC)
             FlowLayoutPanel formatRibbonBar = new FlowLayoutPanel

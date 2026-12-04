@@ -1,0 +1,31 @@
+﻿{
+    "product":  "VBTM Pro",
+    "version":  "4.0.0-rc.7",
+    "channel":  "staging-unified-integration",
+    "status":  "READY_FOR_OWNER_UAT",
+    "productionBaselinePreserved":  "3.6.0",
+    "previousRcPreserved":  "4.0.0-rc.6",
+    "generatedAt":  "2026-12-04T13:46:13.2908517+07:00",
+    "artifacts":  [
+                      {
+                          "file":  "VBTM-Pro-Setup-4.0.0-rc.7.exe",
+                          "sizeBytes":  640512,
+                          "sha256":  "30cf00ffd53636de7c843108795f86db07b5ab01c0d770a546da8fa5e6d816e7"
+                      },
+                      {
+                          "file":  "VBTM-Pro-Setup-4.0.0-rc.7.zip",
+                          "sizeBytes":  203029,
+                          "sha256":  "3514d90038c087428a3cf644abb32267bc618a9dc5db966612f7f3b80622e89d"
+                      },
+                      {
+                          "file":  "VBTM-Pro-Portable-4.0.0-rc.7.zip",
+                          "sizeBytes":  237720,
+                          "sha256":  "f7f58b3490a0b9fc42f1ef54928c0e7d19624cae78bc6dcde759d079944b0d98"
+                      },
+                      {
+                          "file":  "VBTM-Pro-Office-Addins-4.0.0-rc.7.zip",
+                          "sizeBytes":  64123,
+                          "sha256":  "a9576d1b5378a8afd257c19b2e4315f42cee70b35fa4124ae958821ab89a36f4"
+                      }
+                  ]
+}
