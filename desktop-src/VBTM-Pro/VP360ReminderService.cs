@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
@@ -102,7 +102,7 @@ namespace VBTMProSuite
                 FormBorderStyle = FormBorderStyle.FixedToolWindow,
                 StartPosition = FormStartPosition.Manual,
                 TopMost = true,
-                BackColor = Color.FromArgb(15, 23, 42),
+                BackColor = Color.FromArgb(101, 11, 11),
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 9.2f)
             };
@@ -112,7 +112,7 @@ namespace VBTMProSuite
             var lbl = new Label { Text = displayMsg, Left = 14, Top = 14, Width = 388, Height = 58, ForeColor = Color.FromArgb(224, 242, 254), Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             popup.Controls.Add(lbl);
 
-            var btnOpen = new Button { Text = "📂 Mở nhiệm vụ", Left = 14, Top = 82, Width = 120, Height = 30, BackColor = Color.FromArgb(2, 132, 199), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+            var btnOpen = new Button { Text = "📂 Mở nhiệm vụ", Left = 14, Top = 82, Width = 120, Height = 30, BackColor = Color.FromArgb(185, 28, 28), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
             btnOpen.Click += (s, e) => { RestoreWindow(); if (_onOpenTaskView != null) _onOpenTaskView(taskId); popup.Close(); };
 
             var btnDone = new Button { Text = "✅ Hoàn thành", Left = 142, Top = 82, Width = 120, Height = 30, BackColor = Color.FromArgb(5, 150, 105), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };

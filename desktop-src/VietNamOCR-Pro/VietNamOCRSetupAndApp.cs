@@ -13,12 +13,13 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VietNamOCR 3.5 Pro - AI Neural OCR Tieng Viet & Doc PDF Da Trang")]
-[assembly: AssemblyDescription("Ung dung AI Neural OCR nhan dien chu tieng Viet tu hinh anh & PDF scan phuc vu luu tru ho so Dang uy va UBND Phuong")]
+[assembly: AssemblyTitle("VietNamOCR Pro 3.5.0 - AI Neural OCR Tieng Viet & Doc PDF Da Trang")]
+[assembly: AssemblyDescription("Ung dung AI Neural OCR nhan dien chu tieng Viet tu hinh anh & PDF scan giu nguyen the thuc 1:1 (Software Hub Red & Gold)")]
 [assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VietNamOCR 3.5 Pro")]
-[assembly: AssemblyVersion("3.2.0.0")]
-[assembly: AssemblyFileVersion("3.2.0.0")]
+[assembly: AssemblyProduct("VietNamOCR Pro 3.5.0")]
+[assembly: AssemblyVersion("3.5.0.0")]
+[assembly: AssemblyFileVersion("3.5.0.0")]
+[assembly: AssemblyInformationalVersion("3.5.0")]
 
 namespace VietNamOCRSuite
 {

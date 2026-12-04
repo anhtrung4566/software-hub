@@ -1,71 +1,149 @@
-/* VP360 – Smart Office Official Theme (Deep Navy · Tech Blue · Crisp White · Slate Gray) */
+/* ==========================================================================
+   SOFTWARE HUB — RED & GOLD DESIGN SYSTEM (SINGLE SOURCE OF TRUTH)
+   Unified across Software Hub, VP360 Smart Office & VietNamOCR Pro
+   Palette:
+     Primary Dark Red : #8B0000
+     Primary Red      : #B91C1C
+     Dark Burgundy    : #650B0B
+     Gold Accent      : #D4A017
+     Bright Gold      : #FFD700
+     Cream Background : #FFF9EF (Light Mode)
+     White Surface    : #FFFFFF
+     Dark Background  : #241818 (Dark Mode)
+     Success Green    : #16A34A / #22C55E (semantic success preserved)
+   ========================================================================== */
+
 :root,
 html[data-theme="dark"] {
-  --vp360-navy: #0f172a;
-  --vp360-blue-deep: #1e3a8a;
-  --vp360-blue-tech: #0284c7;
-  --vp360-cyan: #38bdf8;
-  --vp360-gray: #64748b;
-  --bg-primary: #0b1220;
-  --bg-secondary: #0f172a;
-  --accent-color: #38bdf8;
-  --accent-secondary: #0284c7;
-  --text-main: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --glass-bg: rgba(15, 23, 42, 0.84);
-  --glass-border: rgba(56, 189, 248, 0.28);
+  --sh-red-dark: #8B0000;
+  --sh-red-primary: #B91C1C;
+  --sh-burgundy: #650B0B;
+  --sh-gold: #D4A017;
+  --sh-gold-bright: #FFD700;
+  --sh-cream: #FFF9EF;
+  --sh-white: #FFFFFF;
+  --sh-dark-bg: #241818;
+  --sh-dark-surface: #331B1B;
+  --sh-success: #22C55E;
+
+  --bg-primary: #241818;
+  --bg-secondary: #331B1B;
+  --accent-color: #FFD700;
+  --accent-secondary: #D4A017;
+  --text-main: #FFF9EF;
+  --text-secondary: #FDE68A;
+  --text-muted: #E5C78A;
+  --glass-bg: rgba(101, 11, 11, 0.78);
+  --glass-bg-hover: rgba(139, 0, 0, 0.86);
+  --glass-border: rgba(212, 160, 23, 0.42);
+  --glass-border-hover: rgba(255, 215, 0, 0.80);
+  --glass-shadow: 0 20px 48px rgba(24, 6, 6, 0.60), inset 0 1px 1px rgba(255, 215, 0, 0.28);
 }
 
 html[data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --accent-color: #0284c7;
-  --accent-secondary: #1e3a8a;
-  --text-main: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(30, 58, 138, 0.22);
+  --bg-primary: #FFF9EF;
+  --bg-secondary: #FFFFFF;
+  --accent-color: #B91C1C;
+  --accent-secondary: #D4A017;
+  --text-main: #241818;
+  --text-secondary: #650B0B;
+  --text-muted: #7C2D12;
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-hover: rgba(255, 249, 239, 0.99);
+  --glass-border: rgba(185, 28, 28, 0.26);
+  --glass-border-hover: rgba(212, 160, 23, 0.72);
+  --glass-shadow: 0 12px 32px rgba(101, 11, 11, 0.10), inset 0 1px 1px #FFFFFF;
 }
 
-body.vp360-theme {
-  background: linear-gradient(145deg, #0b1220 0%, #0f172a 50%, #172554 100%) !important;
+body.vp360-theme,
+body.red-gold-theme {
+  background: linear-gradient(145deg, #241818 0%, #650B0B 52%, #8B0000 100%) !important;
   color: var(--text-main);
 }
 
-html[data-theme="light"] body.vp360-theme {
-  background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%) !important;
-  color: #0f172a;
+html[data-theme="light"] body.vp360-theme,
+html[data-theme="light"] body.red-gold-theme {
+  background: linear-gradient(145deg, #FFF9EF 0%, #FFF3DE 55%, #FCE8D5 100%) !important;
+  color: #241818;
 }
 
-body.vp360-theme .ambient-blob.blob-1 { background: radial-gradient(circle, rgba(2, 132, 199, 0.28), transparent 70%) !important; }
-body.vp360-theme .ambient-blob.blob-2 { background: radial-gradient(circle, rgba(30, 58, 138, 0.32), transparent 70%) !important; }
-body.vp360-theme .ambient-blob.blob-3 { background: radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 70%) !important; }
-body.vp360-theme .ambient-blob.blob-4 { background: radial-gradient(circle, rgba(15, 23, 42, 0.40), transparent 70%) !important; }
+body.vp360-theme .ambient-blob.blob-1,
+body.red-gold-theme .ambient-blob.blob-1 {
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.34), transparent 70%) !important;
+}
+body.vp360-theme .ambient-blob.blob-2,
+body.red-gold-theme .ambient-blob.blob-2 {
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.24), transparent 70%) !important;
+}
+body.vp360-theme .ambient-blob.blob-3,
+body.red-gold-theme .ambient-blob.blob-3 {
+  background: radial-gradient(circle, rgba(139, 0, 0, 0.32), transparent 70%) !important;
+}
+body.vp360-theme .ambient-blob.blob-4,
+body.red-gold-theme .ambient-blob.blob-4 {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.16), transparent 70%) !important;
+}
 
 body.vp360-theme .btn-glass-primary,
-body.vp360-theme .btn-tool.primary {
-  background: linear-gradient(135deg, #1e3a8a, #0284c7) !important;
-  color: #ffffff !important;
-  border-color: #38bdf8 !important;
+body.vp360-theme .btn-tool.primary,
+body.red-gold-theme .btn-glass-primary,
+body.red-gold-theme .btn-tool.primary {
+  background: linear-gradient(135deg, #8B0000 0%, #B91C1C 60%, #D4A017 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FFD700 !important;
+  box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+}
+
+body.vp360-theme .btn-glass-primary:hover,
+body.vp360-theme .btn-tool.primary:hover,
+body.red-gold-theme .btn-glass-primary:hover,
+body.red-gold-theme .btn-tool.primary:hover {
+  background: linear-gradient(135deg, #B91C1C 0%, #8B0000 55%, #FFD700 100%) !important;
+  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.45);
 }
 
 body.vp360-theme .card-version,
-body.vp360-theme .badge-featured {
-  background: rgba(2, 132, 199, 0.20) !important;
-  color: #7dd3fc !important;
-  border-color: rgba(56, 189, 248, 0.45) !important;
+body.vp360-theme .badge-featured,
+body.red-gold-theme .card-version,
+body.red-gold-theme .badge-featured {
+  background: rgba(212, 160, 23, 0.20) !important;
+  color: #FFD700 !important;
+  border: 1px solid rgba(255, 215, 0, 0.55) !important;
 }
 
 html[data-theme="light"] body.vp360-theme .card-version,
-html[data-theme="light"] body.vp360-theme .badge-featured {
-  background: rgba(2, 132, 199, 0.12) !important;
-  color: #1e3a8a !important;
+html[data-theme="light"] body.vp360-theme .badge-featured,
+html[data-theme="light"] body.red-gold-theme .card-version,
+html[data-theme="light"] body.red-gold-theme .badge-featured {
+  background: rgba(185, 28, 28, 0.10) !important;
+  color: #8B0000 !important;
+  border: 1px solid rgba(185, 28, 28, 0.35) !important;
 }
 
 body.vp360-theme .detail-hero-box,
 body.vp360-theme .features-box,
-body.vp360-theme .glass-nav {
-  border-color: rgba(56, 189, 248, 0.30) !important;
+body.vp360-theme .glass-nav,
+body.red-gold-theme .detail-hero-box,
+body.red-gold-theme .features-box,
+body.red-gold-theme .glass-nav {
+  border-color: rgba(212, 160, 23, 0.38) !important;
+}
+
+/* Preserve neutral white A4 document/preview & OCR paper surfaces */
+.a4-preview-page,
+.a4-paper,
+#previewPaper,
+#ocrOutputEditor,
+#ocrPreviewCanvas,
+.doc-preview-surface {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+}
+
+/* Semantic success indicators remain green */
+.status-ok,
+.badge-success,
+.badge-stable,
+.status-indicator-dot {
+  --semantic-success: #16A34A;
 }

@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VP360 – Hệ Sinh Thái Văn Phòng Thông Minh (VP360 Smart Office)</title>
   <meta name="description" content="Phần mềm & Add-in Microsoft Word chuẩn hóa thể thức văn bản của Đảng ủy và Ủy ban nhân dân phường theo Nghị định 30/2020/NĐ-CP và Hướng dẫn số 05-HD/VPTW, tạo mã QR thật (ISO 18004) và soát lỗi chính tả AI.">
-  <link rel="icon" type="image/svg+xml" href="../assets/vp360-logo.svg"><link rel="icon" type="image/png" href="../assets/vp360-logo.png"><link rel="stylesheet" href="../css/vp360-theme.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/vp360-logo.svg">
+  <link rel="icon" type="image/png" href="../assets/vp360-logo.png">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/vp360-theme.css">
   <!-- Thư viện đọc trực tiếp Word .docx (Mammoth 1.13.0), PDF (PDF.js 6.5.438 ESM) & QR (1.4.4) — Nạp 100% cục bộ từ assets/vendor/, KHÔNG gọi CDN ngoài -->
   <script src="../assets/vendor/mammoth.browser.min.js"></script>
   <script type="module">
@@ -30,21 +32,21 @@
   <header class="site-header">
     <nav class="glass-nav">
       <a href="../index.html" class="brand-wrapper">
-        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #facc15;">
-          <img src="../assets/vp360-logo.png" alt="Logo VBTM Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #FFD700;">
+          <img src="../assets/vp360-logo.png" alt="Logo VP360 Smart Office" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="brand-text">
-          <span class="brand-title">Siêu App Văn Phòng</span>
-          <span class="brand-sub"><span class="status-indicator-dot"></span>VBTM Pro v3.6.0</span>
+          <span class="brand-title">VP360 Smart Office</span>
+          <span class="brand-sub"><span class="status-indicator-dot"></span>VP360 4.1.0-rc.3 (RC)</span>
         </div>
       </a>
 
       <div class="nav-center">
-        <a href="../index.html#productsSection" class="nav-link">Kho Phần Mềm</a>
-        <a href="./vbtm-pro.html" class="nav-link active">VBTM Pro v3.6.0</a>
+        <a href="../index.html#productsSection" class="nav-link">Software Hub</a>
+        <a href="./vp360.html" class="nav-link active">VP360 Smart Office</a>
         <a href="#officeIntegrationSection" class="nav-link">Office Add-ins</a>
-        <a href="./vietnam-ocr.html" class="nav-link">VietNamOCR 3.5 Pro</a>
-        <a href="../admin.html" class="nav-link">Quản Trị</a>
+        <a href="./vietnam-ocr.html" class="nav-link">VietNamOCR Pro</a>
+        <a href="../downloads.html" class="nav-link">Tải xuống</a>
       </div>
 
       <div class="nav-actions">
@@ -64,50 +66,50 @@
 
       <div class="detail-header-flex">
         <div class="detail-app-info">
-          <div class="detail-app-icon" style="padding:0;overflow:hidden;border:2px solid #facc15;box-shadow:0 8px 24px rgba(220,38,38,0.45);">
-            <img src="../assets/vp360-logo.png" alt="Logo VBTM Pro 3.6.0" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="detail-app-icon" style="padding:0;overflow:hidden;border:2px solid #FFD700;box-shadow:0 8px 24px rgba(139,0,0,0.55);">
+            <img src="../assets/vp360-logo.png" alt="Logo VP360 Smart Office" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
           <div class="detail-app-titles">
             <h1>VP360 – Hệ sinh thái văn phòng thông minh</h1>
-            <p class="detail-app-tagline">Hệ Sinh Thái Văn Phòng AI Thống Nhất (Ollama Local Mặc Định Không Cần Key · Gemini · OpenAI) — Rà Soát Văn Bản, Tìm &amp; Thay Từ Tiếng Việt, Chuẩn Hóa Chủ Động 05-HD/VPTW &amp; NĐ 30/2020, Tích Hợp Microsoft Office</p>
+            <p class="detail-app-tagline">Một nền tảng – Toàn diện nghiệp vụ văn phòng (kế thừa VBTM Pro): Chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, 84 mẫu, Chính tả AI 6 tầng Offline, SQLite dùng chung, Kanban, Lịch âm dương, KPI &amp; 3 Office Add-ins (Word, Excel, PowerPoint)</p>
             <div class="detail-badges-row">
-              <span class="card-version" data-vbtm-version>v3.6.0</span>
-              <span class="badge-tag badge-platform">Windows 10/11 &amp; Microsoft Word</span>
+              <span class="card-version">v4.1.0-rc.3 (RC)</span>
+              <span class="badge-tag badge-platform">Windows 10/11 · Web · 3 Office Add-ins</span>
               <span class="badge-tag badge-featured">Đảng Ủy &amp; UBND Phường</span>
               <span style="font-size: 0.82rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                11/2026
+                12/2026
               </span>
             </div>
           </div>
         </div>
 
         <div class="detail-download-actions">
-          <a href="../downloads/VP360-Setup-4.0.0-rc.9.exe" class="btn-glass-primary" style="padding: 13px 22px; font-size: 0.98rem; border-radius: 999px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Setup-4.0.0-rc.9.exe', 'VP360-Setup-4.0.0-rc.9.exe', 'Bộ cài đặt VBTM Pro 3.6.0 (Bản nén .ZIP chuẩn — Giải nén để cài)')">
+          <a href="../downloads/VP360-Setup-4.1.0-rc.3.exe" class="btn-glass-primary" style="padding: 13px 22px; font-size: 0.98rem; border-radius: 999px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Setup-4.1.0-rc.3.exe', 'VP360-Setup-4.1.0-rc.3.exe', 'Bộ cài đặt VP360 Smart Office 4.1.0-rc.3 (Windows Native EXE · Unsigned)')">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Tải VP360-Setup-4.0.0-rc.9.exe (RC.9)</span>
+            <span>Tải VP360-Setup-4.1.0-rc.3.exe (RC.3)</span>
           </a>
-          <a href="../downloads/VP360-Office-Addins-4.0.0-rc.9.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(250,204,21,0.16); color: #fef08a; border: 1.5px solid #facc15; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Office-Addins-4.0.0-rc.9.zip', 'VP360-Office-Addins-4.0.0-rc.9.zip', 'Bộ cài thống nhất VBTM Pro + 4 Office Add-in (Word/Excel/PowerPoint/Outlook)')">
-            <span>🧩 Tải Bộ Cài Thống Nhất VBTM Pro + Office (v3.6.0)</span>
+          <a href="../downloads/VP360-Office-Addins-4.1.0-rc.3.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(212,160,23,0.18); color: #FFD700; border: 1.5px solid #D4A017; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Office-Addins-4.1.0-rc.3.zip', 'VP360-Office-Addins-4.1.0-rc.3.zip', 'Gói 3 VP360 Office Add-ins (Word, Excel, PowerPoint — 38 tác vụ, 4.1.0-rc.3)')">
+            <span>🧩 Tải 3 VP360 Office Add-ins (Word/Excel/PPT · 4.1.0-rc.3)</span>
           </a>
-          <a href="../downloads/VP360-Portable-4.0.0-rc.9.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(16,185,129,0.16); color: #a7f3d0; border: 1.5px solid #34d399; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Portable-4.0.0-rc.9.zip', 'VP360-Portable-4.0.0-rc.9.zip', 'Bản Portable Ngoại Tuyến 100% Offline (ZIP · Không cần quyền Admin)')">
-            <span>💾 Tải Bản Portable Ngoại Tuyến 100% Offline (ZIP · Không cần Admin)</span>
+          <a href="../downloads/VP360-Portable-4.1.0-rc.3.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(22,163,74,0.16); color: #86efac; border: 1.5px solid #22c55e; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Portable-4.1.0-rc.3.zip', 'VP360-Portable-4.1.0-rc.3.zip', 'Bản Portable VP360 4.1.0-rc.3 Ngoại Tuyến 100% Offline (ZIP · Không cần Admin)')">
+            <span>💾 Tải Bản Portable 4.1.0-rc.3 (ZIP · Không cần Admin)</span>
           </a>
           <div class="detail-dl-meta">
-            Tải dạng tệp nén <strong>.ZIP</strong> (giải nén trước khi chạy) · Có bước xác nhận Điều khoản sử dụng (<a href="#officeIntegrationSection" style="color:#facc15;">Xem 3 Manifest (Word/Excel/PPT)</a>)
+            Đối chiếu mã kiểm tra <strong>SHA-256</strong> tại <a href="../downloads.html" style="color:#FFD700;">Trung tâm Tải xuống</a> · <a href="#officeIntegrationSection" style="color:#FFD700;">Xem 3 Manifest (Word/Excel/PPT)</a>
           </div>
         </div>
       </div>
 
       <!-- Description Block -->
-      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
-        <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--accent-color);">Giới Thiệu Ứng Dụng (Tích Hợp Đọc File .DOCX &amp; Mã QR Thực Tế)</h3>
-        <p style="font-size: 1.02rem; line-height: 1.7; color: var(--text-secondary);">VBTM Pro 3.6.0 cho phép bạn <strong>nạp trực tiếp tệp văn bản Word (<code>.docx</code>, <code>.doc</code>, <code>.txt</code>) hoặc PDF có sẵn từ máy tính</strong> hoặc soạn thảo mới để tự động chuẩn hóa thể thức văn bản hành chính của <strong>Ủy ban nhân dân phường / HĐND - UBND phường</strong> theo <strong>Nghị định 30/2020/NĐ-CP</strong> và văn bản của <strong>Đảng ủy phường</strong> theo <strong>Hướng dẫn số 05-HD/VPTW</strong> của Văn phòng Trung ương Đảng. Phần mềm tích hợp bộ tạo <strong>mã QR chuẩn quốc tế ISO/IEC 18004 (quét được ngay bằng Camera điện thoại và Zalo)</strong>, <strong>kho 84 mẫu văn bản chuẩn</strong> cùng bộ máy rà soát, tự động sửa lỗi chính tả AI 3 tầng Offline (ProtonX CTranslate2 + 147.000 từ điển + Ollama).</p>
+      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,215,0,0.18);">
+        <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--accent-color);">Giới Thiệu VP360 Smart Office (Kế Thừa VBTM Pro · 4.1.0-rc.3)</h3>
+        <p style="font-size: 1.02rem; line-height: 1.7; color: var(--text-secondary);"><strong>VP360 Smart Office 4.1.0-rc.3</strong> cho phép bạn <strong>nạp trực tiếp tệp văn bản Word (<code>.docx</code>, <code>.doc</code>, <code>.txt</code>), PDF hoặc nhận tài liệu từ VietNamOCR Pro</strong> để tự động chuẩn hóa thể thức theo <strong>Nghị định 30/2020/NĐ-CP</strong> và <strong>Hướng dẫn số 05-HD/VPTW</strong>. Phần mềm tích hợp tạo <strong>mã QR ISO/IEC 18004</strong>, <strong>kho 84 mẫu văn bản</strong>, <strong>chính tả AI 6 tầng Offline</strong>, <strong>SQLite dùng chung</strong>, <strong>Kanban, Lịch âm dương, KPI (DOCX/XLSX/PDF/CSV)</strong> và <strong>3 Office Add-ins (Word, Excel, PowerPoint)</strong>.</p>
       </div>
     </div>
 
     <!-- ===================================================================
-         LIVE INTERACTIVE SOFTWARE: VBTM PRO 2.2.4 STUDIO
+         LIVE INTERACTIVE SOFTWARE: VP360 SMART OFFICE 4.1.0-RC.3 STUDIO
          =================================================================== -->
     <section id="liveStudio" class="studio-box" style="scroll-margin-top: 90px;">
       <div class="studio-topbar">
@@ -117,7 +119,7 @@
             <span class="win-dot yellow"></span>
             <span class="win-dot green"></span>
           </div>
-          <span style="font-weight: 800; font-size: 1rem;">VBTM Pro v3.6.0 · Soạn Thảo, Rà Soát, Thay Từ &amp; Chuẩn Hóa Chủ Động (05-HD/VPTW &amp; NĐ 30/2020)</span>
+          <span style="font-weight: 800; font-size: 1rem;">VP360 Smart Office 4.1.0-rc.3 · Soạn Thảo, Rà Soát, Kanban, KPI &amp; Chuẩn Hóa (05-HD/VPTW &amp; NĐ 30/2020)</span>
         </div>
 
         <div class="studio-tabs" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
@@ -487,52 +489,50 @@
       </div>
     </section>
 
-    <!-- Microsoft Office Direct Integration Hub (Word, Excel, PowerPoint, Outlook) -->
+    <!-- Microsoft Office Direct Integration Hub (3 Add-ins: Word, Excel, PowerPoint — 38 actions) -->
     <section class="features-box" id="officeIntegrationSection" style="margin-top: 36px;">
       <div class="section-title-wrap">
         <div>
           <h2 class="section-heading">Tích Hợp Trực Tiếp Microsoft Office (VP360 for Word · Excel · PowerPoint — 38 tác vụ)</h2>
-          <p style="color: var(--text-muted); font-size: 0.90rem;">Dùng trợ lý VBTM PRO AI ngay trên thanh Ribbon bên trong Office (tương thích Office 2016 / 2019 / 2021 / 2024 / Microsoft 365, dùng chung 1 lõi VBTM.AICore)</p>
+          <p style="color: var(--text-muted); font-size: 0.90rem;">Dùng trợ lý VP360 Smart Office AI ngay trên thanh Ribbon bên trong Office (tương thích Office 2016 / 2019 / 2021 / 2024 / Microsoft 365, dùng chung 1 lõi AI &amp; SQLite cục bộ)</p>
         </div>
-        <a href="../downloads/VP360-Office-Addins-4.0.0-rc.9.zip" download="VP360-Office-Addins-4.0.0-rc.9.zip" class="btn-tool" style="background:#b91c1c;color:#fef08a;border:1.5px solid #facc15;font-weight:700;padding:10px 16px;text-decoration:none;border-radius:10px;">
-          ⬇ Tải Bộ Cài Thống Nhất (VP360-Office-Addins-4.0.0-rc.9.zip)
+        <a href="../downloads/VP360-Office-Addins-4.1.0-rc.3.zip" download="VP360-Office-Addins-4.1.0-rc.3.zip" class="btn-tool" style="background:linear-gradient(135deg,#8B0000,#B91C1C);color:#FFD700;border:1.5px solid #FFD700;font-weight:700;padding:10px 16px;text-decoration:none;border-radius:10px;">
+          ⬇ Tải 3 Office Add-ins (VP360-Office-Addins-4.1.0-rc.3.zip)
         </a>
       </div>
 
       <div id="vbtmUnifiedOfficeGrid" class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
-        <div class="feature-glass-card" style="border-left: 4px solid #2563eb;">
+        <div class="feature-glass-card" style="border-left: 4px solid #B91C1C;">
           <h3 class="feature-title">1. VP360 for Word (19 tác vụ)</h3>
-          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">18 nghiệp vụ: soạn thảo, sửa chính tả, chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, quét toàn văn bản giữ nguyên bảng biểu/Header/Footer, Hoàn tác.</p>
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">19 nghiệp vụ: soạn thảo, sửa chính tả, chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, quét toàn văn bản giữ nguyên bảng biểu/Header/Footer, Hoàn tác.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="../office-addins/VBTM.WordAddin/manifest.xml" download="vbtm-word-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Word</a>
+            <a href="../office-addins/VBTM.WordAddin/manifest.xml" download="vp360-word-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Word</a>
             <a href="../office-addins/VBTM.WordAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
 
-        <div class="feature-glass-card" style="border-left: 4px solid #059669;">
+        <div class="feature-glass-card" style="border-left: 4px solid #D4A017;">
           <h3 class="feature-title">2. VP360 for Excel (11 tác vụ)</h3>
-          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">11 nghiệp vụ: phân tích bảng tính, viết/sửa công thức, phát hiện số liệu bất thường, chuyển bảng thành nhận xét hành chính (chỉ ghi khi xác nhận).</p>
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">11 nghiệp vụ: phân tích bảng tính, kiểm tra chính tả ô Excel, viết/sửa công thức, phát hiện số liệu bất thường, chuyển bảng thành nhận xét hành chính.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="../office-addins/VBTM.ExcelAddin/manifest.xml" download="vbtm-excel-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Excel</a>
+            <a href="../office-addins/VBTM.ExcelAddin/manifest.xml" download="vp360-excel-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Excel</a>
             <a href="../office-addins/VBTM.ExcelAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
 
-        <div class="feature-glass-card" style="border-left: 4px solid #ea580c;">
+        <div class="feature-glass-card" style="border-left: 4px solid #8B0000;">
           <h3 class="feature-title">3. VP360 for PowerPoint (8 tác vụ)</h3>
           <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">8 nghiệp vụ: tạo slide từ báo cáo Word/Excel, bài trình chiếu hội nghị, tổng kết, lời thuyết trình Speaker Notes (không tự ý xóa slide cũ).</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="../office-addins/VBTM.PowerPointAddin/manifest.xml" download="vbtm-powerpoint-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest PPT</a>
+            <a href="../office-addins/VBTM.PowerPointAddin/manifest.xml" download="vp360-powerpoint-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest PPT</a>
             <a href="../office-addins/VBTM.PowerPointAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
-
-        
       </div>
 
-      <div class="feature-glass-card" style="margin-top: 12px; border-left: 4px solid #f59e0b; font-size: 0.88rem; color: var(--text-secondary);">
+      <div class="feature-glass-card" style="margin-top: 12px; border-left: 4px solid #D4A017; font-size: 0.88rem; color: var(--text-secondary);">
         <strong>Cách cài nhanh (không cần quyền Admin, không sửa Registry tự động):</strong>
-        Chạy <code>VBTM_Pro_Office_Setup.exe</code> để tự kiểm tra Office 32/64-bit, Build, WebView2 và xuất sẵn 4 tệp Manifest vào <code>%LOCALAPPDATA%\VBTMProOffice\manifests\</code> → mở Word/Excel/PowerPoint/Outlook nạp Manifest cá nhân để hiện nút <strong>VBTM PRO AI</strong> ngay trên thanh Ribbon.
+        Giải nén <code>VP360-Office-Addins-4.1.0-rc.3.zip</code> để nhận đầy đủ <strong>3 tệp Manifest</strong> (Word, Excel, PowerPoint) → mở Word/Excel/PowerPoint nạp Manifest để hiện nút <strong>VP360 Smart Office</strong> ngay trên thanh Ribbon.
       </div>
     </section>
 
@@ -540,23 +540,22 @@
     <section class="features-box" id="guideSection" style="margin-top: 36px; margin-bottom: 36px;">
       <div class="section-title-wrap">
         <div>
-          <h2 class="section-heading">Hướng Dẫn Giải Nén &amp; Cài Đặt VBTM Pro 3.6.0 (.ZIP)</h2>
-          <p style="color: var(--text-muted); font-size: 0.90rem;">Quy trình giải nén và cài đặt tự động an toàn trên Windows 10/11 (không cần quyền Admin)</p>
+          <h2 class="section-heading">Hướng Dẫn Cài Đặt VP360 Smart Office 4.1.0-rc.3</h2>
+          <p style="color: var(--text-muted); font-size: 0.90rem;">Quy trình cài đặt an toàn trên Windows 10/11 (không cần quyền Admin)</p>
         </div>
       </div>
 
       <div class="features-grid" style="grid-template-columns: 1fr;">
-        <div class="feature-glass-card" style="border-left: 4px solid #0284c7;">
-          <h3 class="feature-title">Quy Trình Giải Nén, Cài Đặt &amp; Sử Dụng</h3>
+        <div class="feature-glass-card" style="border-left: 4px solid #B91C1C;">
+          <h3 class="feature-title">Quy Trình Cài Đặt, Kiểm Chứng SHA-256 &amp; Sử Dụng</h3>
           <ol style="margin: 10px 0 0 20px; padding: 0; color: var(--text-secondary); line-height: 1.9; font-size: 0.95rem;">
-            <li>Bấm nút <strong>"Tải VP360-Setup-4.0.0-rc.9.exe"</strong>, đọc kỹ và tích chọn đồng ý <strong>Điều khoản sử dụng</strong> để tải tệp nén về máy.</li>
-            <li>Nhấn chuột phải vào tệp <code>VP360-Setup-4.0.0-rc.9.exe</code> → chọn <strong>Extract All... (Giải nén)</strong> ra thư mục bình thường.</li>
-            <li>Mở thư mục vừa giải nén: Nhấp đúp <code>VBTM-Setup-3.6.0.exe</code> (tích đồng ý điều khoản → nhấn <strong>"★ Cài Đặt &amp; Tích Hợp Word"</strong>) hoặc chạy nhanh <code>Cai_Dat_Ngoai_Tuyen.bat</code> (2 giây).</li>
-            <li>Mở Microsoft Word: Tab <strong>"VBTM Pro 3.6 (05-HD &amp; NĐ30)"</strong> sẽ xuất hiện ngay trên thanh Ribbon.</li>
+            <li>Tải trực tiếp <code>VP360-Setup-4.1.0-rc.3.exe</code> hoặc tải gói Portable <code>VP360-Portable-4.1.0-rc.3.zip</code> tại <a href="../downloads.html" style="color:#FFD700;">Trung tâm Tải xuống</a>.</li>
+            <li>Đối chiếu mã kiểm tra toàn vẹn <strong>SHA-256</strong> từ <code>downloads/SHA256SUMS.txt</code> (đồng bộ từ <code>data/software-hub-manifest.json</code>).</li>
+            <li>Chạy <code>VP360-Setup-4.1.0-rc.3.exe</code> để mở trình cài đặt giao diện Đỏ – Vàng hoặc khởi chạy thẳng ứng dụng Desktop <code>--app</code>.</li>
+            <li>Mở Microsoft Word / Excel / PowerPoint để sử dụng 38 tác vụ trên thanh Ribbon <strong>VP360 Smart Office</strong>.</li>
           </ol>
-          <div style="font-size: 0.80rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7; word-break: break-all;">
-            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VP360-Setup-4.0.0-rc.9.exe</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054</code><br/>
-            <strong>Bộ cài thống nhất Office Add-ins v3.6.0:</strong> <code>VP360-Office-Addins-4.0.0-rc.9.zip</code> — SHA256: <code>4965ea35dfb3babdc79fa74bf62a5ef1448831758d43247cd3b08aba154bc234</code>
+          <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7;">
+            Toàn bộ mã <strong>SHA-256</strong> thực tế của các gói cài đặt được công bố tập trung tại <a href="../downloads.html" style="color:#FFD700;font-weight:700;">Trung tâm Tải xuống Software Hub</a> (nguồn duy nhất <code>data/software-hub-manifest.json</code>).
           </div>
 
           <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
