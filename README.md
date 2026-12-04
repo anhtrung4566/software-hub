@@ -10,7 +10,7 @@ Hệ sinh thái phần mềm văn phòng thông minh & số hóa tài liệu ti�
 
 ## Hai Sản Phẩm Cốt Lõi
 
-### 1. VP360 Smart Office — `4.1.0-rc.3` (Release Candidate, kế thừa VBTM Pro)
+### 1. VP360 Smart Office — `4.1.0-rc.4` (Release Candidate, kế thừa VBTM Pro)
 - **Trang sản phẩm & Web Studio:** [`products/vp360.html`](./products/vp360.html) (giữ tương thích URL cũ [`products/vbtm-pro.html`](./products/vbtm-pro.html))
 - **Bản ổn định lịch sử (Stable Legacy):** `VBTM Pro 3.6.0` (được bảo toàn nguyên vẹn trong `downloads/`)
 - **Tính năng chính:**
@@ -20,7 +20,7 @@ Hệ sinh thái phần mềm văn phòng thông minh & số hóa tài liệu ti�
   - Bảng **Kanban**, **Lịch âm dương UTC+7**, **Tác vụ định kỳ**, **KPI & Xuất báo cáo thật (DOCX / XLSX / PDF / CSV)**, **Kiểm tra chính tả Excel**, **Đọc số tiền tiếng Việt BigInt**, **Bảo vệ chữ ký số**, **Chuyển tài liệu từ VietNamOCR Pro**.
   - **3 Microsoft Office Add-ins (38 tác vụ):** `VP360 for Word` (19 tác vụ), `VP360 for Excel` (11 tác vụ), `VP360 for PowerPoint` (8 tác vụ). Không bao gồm Outlook Add-in trong các bản phát hành VP360 mới.
 
-### 2. VietNamOCR Pro — `3.5.0` (Stable)
+### 2. VietNamOCR Pro — `3.5.1` (Stable)
 - **Trang sản phẩm & Web Studio:** [`products/vietnam-ocr.html`](./products/vietnam-ocr.html)
 - **Tính năng chính:**
   - Chuyển đổi PDF & ảnh scan tiếng Việt (`PNG`, `JPG`, `WEBP`, `BMP`, `TIF`, `PDF`) sang **Word (`.doc`)**, **Excel (`.xls`)** và **PDF 2 lớp (Searchable PDF)** giữ nguyên thể thức **1:1**.
@@ -35,7 +35,7 @@ Hệ sinh thái phần mềm văn phòng thông minh & số hóa tài liệu ti�
 - `downloads.html` — Trung tâm Tải xuống chính thức kèm mã kiểm tra SHA-256
 - `data/software-hub-manifest.json` — Nguồn sự thật duy nhất (Single Source of Truth) về phiên bản & bộ cài
 - `products/vp360.html` — VP360 Smart Office Web Studio
-- `products/vietnam-ocr.html` — VietNamOCR Pro 3.5.0 Web Studio
+- `products/vietnam-ocr.html` — VietNamOCR Pro 3.5.1 Web Studio
 - `css/vp360-theme.css` — Hệ thống thiết kế Đỏ – Vàng thống nhất (Light/Dark Mode)
 - `desktop-src/VBTM-Pro/` — Mã nguồn C# Windows Forms Desktop & Setup cho VP360 Smart Office
 - `desktop-src/VietNamOCR-Pro/` — Mã nguồn C# Windows Forms Desktop & Setup cho VietNamOCR Pro

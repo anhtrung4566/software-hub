@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "ecosystem": "Software Hub",
   "designSystem": "Red & Gold (#8B0000, #B91C1C, #650B0B, #D4A017, #FFD700, #FFF9EF, #FFFFFF, #241818)",
-  "generatedAt": "2026-12-04T15:08:30+07:00",
+  "generatedAt": "2026-12-04T15:20:00+07:00",
   "repository": "https://github.com/anhtrung4566/software-hub",
   "websiteUrl": "https://anhtrung4566.github.io/software-hub/",
   "vercelUrl": "https://software-hub-black.vercel.app/",
@@ -14,112 +14,8 @@
       "legacyName": "VBTM Pro",
       "slogan": "Một nền tảng – Toàn diện nghiệp vụ văn phòng",
       "pageUrl": "./products/vp360.html",
-      "legacyPageUrl": "./products/vbtm-pro.html",
-      "channels": {
-        "stable": {
-          "version": "3.6.0",
-          "legacyBrand": "VBTM Pro 3.6.0",
-          "channel": "stable",
-          "releaseDate": "2026-11-15",
-          "signatureStatus": "UNSIGNED",
-          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Microsoft Word",
-          "artifacts": [
-            {
-              "fileName": "VBTM-Setup-3.6.0.exe",
-              "label": "VBTM Pro 3.6.0 Windows Setup (Stable Legacy)",
-              "type": "installer",
-              "sizeBytes": 595968,
-              "sha256": "f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054",
-              "downloadUrl": "./downloads/VBTM-Setup-3.6.0.exe"
-            },
-            {
-              "fileName": "VBTM-Setup-3.6.0.zip",
-              "label": "VBTM Pro 3.6.0 ZIP Archive (Stable Legacy)",
-              "type": "archive",
-              "sizeBytes": 188052,
-              "sha256": "92d9d8275b51a5e476191a7db6e3f2ddc2d22c23c9620e813ad8634b5ca0741b",
-              "downloadUrl": "./downloads/VBTM-Setup-3.6.0.zip"
-            }
-          ]
-        },
-        "rc": {
-          "version": "4.1.0-rc.3",
-          "channel": "rc",
-          "releaseDate": "2026-12-04",
-          "signatureStatus": "UNSIGNED",
-          "outlookIncluded": false,
-          "officeAddins": [
-            "VP360 for Word",
-            "VP360 for Excel",
-            "VP360 for PowerPoint"
-          ],
-          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Node.js 20+ (Local SQLite) · Microsoft Office 2016+/365",
-          "knownLimitations": [
-            "Bản phát hành thử nghiệm (Release Candidate) — chưa phát hành Stable chính thức.",
-            "Các tệp .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
-            "WPS Office Adapter chỉ được kiểm chứng ở tầng hợp đồng tích hợp trên máy chưa cài WPS Office."
-          ],
-          "artifacts": [
-            {
-              "fileName": "VP360-Setup-4.1.0-rc.3.exe",
-              "label": "VP360 Smart Office 4.1.0-rc.3 Windows Setup (Red & Gold)",
-              "type": "installer",
-              "sizeBytes": 776704,
-              "sha256": "3974de77e7b5cd86601bdffe4c02baa0192a4a802d8f626130da5732ae5c084b",
-              "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.3.exe"
-            },
-            {
-              "fileName": "VP360-Setup-4.1.0-rc.3.zip",
-              "label": "VP360 Smart Office 4.1.0-rc.3 Setup ZIP",
-              "type": "archive",
-              "sizeBytes": 302966,
-              "sha256": "713a4612a73a2a8943d1eddd9c22d8b711dc9eb18d2c27de54be777fa45910a8",
-              "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.3.zip"
-            },
-            {
-              "fileName": "VP360-Portable-4.1.0-rc.3.zip",
-              "label": "VP360 Smart Office 4.1.0-rc.3 Portable Offline ZIP",
-              "type": "portable",
-              "sizeBytes": 1471696,
-              "sha256": "3a42c63c7c0996d5e76494cf8ab52c3f67dc978bd317e424f4244c06f31f8ff1",
-              "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.3.zip"
-            },
-            {
-              "fileName": "VP360-Office-Addins-4.1.0-rc.3.zip",
-              "label": "VP360 3 Office Add-ins (Word, Excel, PowerPoint — 38 actions)",
-              "type": "office-addins",
-              "sizeBytes": 132281,
-              "sha256": "460e15f81329527909fa7f7010bb6c75bc296372ab656bcd84c595c381029d6d",
-              "downloadUrl": "./downloads/VP360-Office-Addins-4.1.0-rc.3.zip"
-            },
-            {
-              "fileName": "VP360-Word-Addin-4.1.0-rc.3.zip",
-              "label": "VP360 for Word Add-in (4.1.0-rc.3)",
-              "type": "office-word",
-              "sizeBytes": 114246,
-              "sha256": "400bac733f05b640f5cdb22fba5b2ebcdf15d5fb51098aea29bfbcd8589ef365",
-              "downloadUrl": "./downloads/VP360-Word-Addin-4.1.0-rc.3.zip"
-            },
-            {
-              "fileName": "VP360-Excel-Addin-4.1.0-rc.3.zip",
-              "label": "VP360 for Excel Add-in (4.1.0-rc.3)",
-              "type": "office-excel",
-              "sizeBytes": 112774,
-              "sha256": "9dd8aa1c02bef49dddf404b31c38671f63925204fee19db51cf21676e3bf8c31",
-              "downloadUrl": "./downloads/VP360-Excel-Addin-4.1.0-rc.3.zip"
-            },
-            {
-              "fileName": "VP360-PowerPoint-Addin-4.1.0-rc.3.zip",
-              "label": "VP360 for PowerPoint Add-in (4.1.0-rc.3)",
-              "type": "office-powerpoint",
-              "sizeBytes": 111725,
-              "sha256": "dd0b12b4619cc9d1bfd9e22552f59228799a6d8665bc55f91f31017defa52c71",
-              "downloadUrl": "./downloads/VP360-PowerPoint-Addin-4.1.0-rc.3.zip"
-            }
-          ]
-        }
-      },
       "productPage": "./products/vp360.html",
+      "legacyPageUrl": "./products/vbtm-pro.html",
       "accentColor": "#FFD700",
       "latestStable": {
         "version": "3.6.0",
@@ -148,7 +44,7 @@
         ]
       },
       "latestPreview": {
-        "version": "4.1.0-rc.3",
+        "version": "4.1.0-rc.4",
         "channel": "rc",
         "releaseDate": "2026-12-04",
         "signatureStatus": "UNSIGNED",
@@ -158,70 +54,226 @@
           "VP360 for Excel",
           "VP360 for PowerPoint"
         ],
-        "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Node.js 20+ (Local SQLite) · Microsoft Office 2016+/365",
+        "runtimeRequirements": {
+          "os": "Windows 10/11 (x64)",
+          "dotnet": ".NET Framework 4.x",
+          "nodejs": "Node.js 22.5+ (khuyến nghị Node.js 22 LTS hoặc 24+ cho node:sqlite)",
+          "webview2": "Microsoft Edge WebView2 Runtime",
+          "office": "Microsoft Office 2016 / 2019 / 2021 / 2024 / 365 (cho 3 Office Add-ins)",
+          "python": "Python 3.11+ (tùy chọn cho Knowledge RAG)",
+          "ollama": "Ollama Local 127.0.0.1:11434 (tùy chọn cho AI nội bộ)"
+        },
+        "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Node.js 22.5+ (khuyến nghị 22 LTS/24+ cho node:sqlite) · WebView2 · Microsoft Office 2016+/365 · Tùy chọn: Python 3.11+ (RAG), Ollama (AI nội bộ)",
         "knownLimitations": [
           "Bản phát hành thử nghiệm (Release Candidate) — chưa phát hành Stable chính thức.",
           "Các tệp .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
-          "WPS Office Adapter chỉ được kiểm chứng ở tầng hợp đồng tích hợp trên máy chưa cài WPS Office."
+          "Gói Portable ZIP chứa mã nguồn/assets đầy đủ nhưng máy trạm vẫn cần cài sẵn Node.js 22.5+ để chạy Local SQLite (/api/v4/*).",
+          "WPS Office Integration mới được kiểm chứng ở tầng hợp đồng & adapter cục bộ trên máy chưa cài WPS Office."
         ],
         "artifacts": [
           {
-            "fileName": "VP360-Setup-4.1.0-rc.3.exe",
-            "label": "VP360 Smart Office 4.1.0-rc.3 Windows Setup (Red & Gold)",
+            "fileName": "VP360-Setup-4.1.0-rc.4.exe",
+            "label": "VP360 Smart Office 4.1.0-rc.4 Windows Setup (Red & Gold)",
             "type": "installer",
             "sizeBytes": 776704,
-            "sha256": "3974de77e7b5cd86601bdffe4c02baa0192a4a802d8f626130da5732ae5c084b",
-            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.3.exe"
+            "sha256": "8006c1673f52db649e95c1980c7f1d492293e130e7b7132f8993efbb5b267234",
+            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.4.exe"
           },
           {
-            "fileName": "VP360-Setup-4.1.0-rc.3.zip",
-            "label": "VP360 Smart Office 4.1.0-rc.3 Setup ZIP",
+            "fileName": "VP360-Setup-4.1.0-rc.4.zip",
+            "label": "VP360 Smart Office 4.1.0-rc.4 Setup ZIP",
             "type": "archive",
-            "sizeBytes": 302966,
-            "sha256": "713a4612a73a2a8943d1eddd9c22d8b711dc9eb18d2c27de54be777fa45910a8",
-            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.3.zip"
+            "sizeBytes": 302981,
+            "sha256": "89b4662d87a879b148c142d2e1c0c7f85d27ad4340ad7091273b4d20d8689450",
+            "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.4.zip"
           },
           {
-            "fileName": "VP360-Portable-4.1.0-rc.3.zip",
-            "label": "VP360 Smart Office 4.1.0-rc.3 Portable Offline ZIP",
+            "fileName": "VP360-Portable-4.1.0-rc.4.zip",
+            "label": "VP360 Smart Office 4.1.0-rc.4 Portable ZIP (Yêu cầu Node.js 22.5+ cho Local SQLite)",
             "type": "portable",
-            "sizeBytes": 1471696,
-            "sha256": "3a42c63c7c0996d5e76494cf8ab52c3f67dc978bd317e424f4244c06f31f8ff1",
-            "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.3.zip"
+            "sizeBytes": 1471685,
+            "sha256": "aa08bf9049c82a240ba2e5be5f12be9d88c6988950605d9fbdbf949783b9f7e7",
+            "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.4.zip"
           },
           {
-            "fileName": "VP360-Office-Addins-4.1.0-rc.3.zip",
-            "label": "VP360 3 Office Add-ins (Word, Excel, PowerPoint — 38 actions)",
+            "fileName": "VP360-Office-Addins-4.1.0-rc.4.zip",
+            "label": "VP360 3 Office Add-ins (Word, Excel, PowerPoint — 38 tác vụ)",
             "type": "office-addins",
             "sizeBytes": 132281,
             "sha256": "460e15f81329527909fa7f7010bb6c75bc296372ab656bcd84c595c381029d6d",
-            "downloadUrl": "./downloads/VP360-Office-Addins-4.1.0-rc.3.zip"
+            "downloadUrl": "./downloads/VP360-Office-Addins-4.1.0-rc.4.zip"
           },
           {
-            "fileName": "VP360-Word-Addin-4.1.0-rc.3.zip",
-            "label": "VP360 for Word Add-in (4.1.0-rc.3)",
+            "fileName": "VP360-Word-Addin-4.1.0-rc.4.zip",
+            "label": "VP360 for Word Add-in (4.1.0-rc.4)",
             "type": "office-word",
             "sizeBytes": 114246,
             "sha256": "400bac733f05b640f5cdb22fba5b2ebcdf15d5fb51098aea29bfbcd8589ef365",
-            "downloadUrl": "./downloads/VP360-Word-Addin-4.1.0-rc.3.zip"
+            "downloadUrl": "./downloads/VP360-Word-Addin-4.1.0-rc.4.zip"
           },
           {
-            "fileName": "VP360-Excel-Addin-4.1.0-rc.3.zip",
-            "label": "VP360 for Excel Add-in (4.1.0-rc.3)",
+            "fileName": "VP360-Excel-Addin-4.1.0-rc.4.zip",
+            "label": "VP360 for Excel Add-in (4.1.0-rc.4)",
             "type": "office-excel",
             "sizeBytes": 112774,
             "sha256": "9dd8aa1c02bef49dddf404b31c38671f63925204fee19db51cf21676e3bf8c31",
-            "downloadUrl": "./downloads/VP360-Excel-Addin-4.1.0-rc.3.zip"
+            "downloadUrl": "./downloads/VP360-Excel-Addin-4.1.0-rc.4.zip"
           },
           {
-            "fileName": "VP360-PowerPoint-Addin-4.1.0-rc.3.zip",
-            "label": "VP360 for PowerPoint Add-in (4.1.0-rc.3)",
+            "fileName": "VP360-PowerPoint-Addin-4.1.0-rc.4.zip",
+            "label": "VP360 for PowerPoint Add-in (4.1.0-rc.4)",
             "type": "office-powerpoint",
             "sizeBytes": 111725,
             "sha256": "dd0b12b4619cc9d1bfd9e22552f59228799a6d8665bc55f91f31017defa52c71",
-            "downloadUrl": "./downloads/VP360-PowerPoint-Addin-4.1.0-rc.3.zip"
+            "downloadUrl": "./downloads/VP360-PowerPoint-Addin-4.1.0-rc.4.zip"
+          },
+          {
+            "fileName": "VP360-WPS-Integration-4.1.0-rc.4.zip",
+            "label": "VP360 WPS Office Integration Pack (4.1.0-rc.4)",
+            "type": "wps-integration",
+            "sizeBytes": 116662,
+            "sha256": "927c504af7c9d8f4ae0dd5677c51a03ad35da732e92b8b45b8a9272e24196f73",
+            "downloadUrl": "./downloads/VP360-WPS-Integration-4.1.0-rc.4.zip"
+          },
+          {
+            "fileName": "VP360-Offline-Dependencies-4.1.0-rc.4.zip",
+            "label": "VP360 Offline Dependencies Pack (Vendor JS/ESM & Dictionaries · 4.1.0-rc.4)",
+            "type": "offline-deps",
+            "sizeBytes": 661640,
+            "sha256": "aabae54c2c39abc1546a3a8b78a2029361b9d1edf99f17f721b389debb922d96",
+            "downloadUrl": "./downloads/VP360-Offline-Dependencies-4.1.0-rc.4.zip"
           }
         ]
+      },
+      "channels": {
+        "stable": {
+          "version": "3.6.0",
+          "legacyBrand": "VBTM Pro 3.6.0",
+          "channel": "stable",
+          "releaseDate": "2026-11-15",
+          "signatureStatus": "UNSIGNED",
+          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Microsoft Word",
+          "artifacts": [
+            {
+              "fileName": "VBTM-Setup-3.6.0.exe",
+              "label": "VBTM Pro 3.6.0 Windows Setup (Stable Legacy)",
+              "type": "installer",
+              "sizeBytes": 595968,
+              "sha256": "f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054",
+              "downloadUrl": "./downloads/VBTM-Setup-3.6.0.exe"
+            },
+            {
+              "fileName": "VBTM-Setup-3.6.0.zip",
+              "label": "VBTM Pro 3.6.0 ZIP Archive (Stable Legacy)",
+              "type": "archive",
+              "sizeBytes": 188052,
+              "sha256": "92d9d8275b51a5e476191a7db6e3f2ddc2d22c23c9620e813ad8634b5ca0741b",
+              "downloadUrl": "./downloads/VBTM-Setup-3.6.0.zip"
+            }
+          ]
+        },
+        "rc": {
+          "version": "4.1.0-rc.4",
+          "channel": "rc",
+          "releaseDate": "2026-12-04",
+          "signatureStatus": "UNSIGNED",
+          "outlookIncluded": false,
+          "officeAddins": [
+            "VP360 for Word",
+            "VP360 for Excel",
+            "VP360 for PowerPoint"
+          ],
+          "runtimeRequirements": {
+            "os": "Windows 10/11 (x64)",
+            "dotnet": ".NET Framework 4.x",
+            "nodejs": "Node.js 22.5+ (khuyến nghị Node.js 22 LTS hoặc 24+ cho node:sqlite)",
+            "webview2": "Microsoft Edge WebView2 Runtime",
+            "office": "Microsoft Office 2016 / 2019 / 2021 / 2024 / 365 (cho 3 Office Add-ins)",
+            "python": "Python 3.11+ (tùy chọn cho Knowledge RAG)",
+            "ollama": "Ollama Local 127.0.0.1:11434 (tùy chọn cho AI nội bộ)"
+          },
+          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Node.js 22.5+ (khuyến nghị 22 LTS/24+ cho node:sqlite) · WebView2 · Microsoft Office 2016+/365 · Tùy chọn: Python 3.11+ (RAG), Ollama (AI nội bộ)",
+          "knownLimitations": [
+            "Bản phát hành thử nghiệm (Release Candidate) — chưa phát hành Stable chính thức.",
+            "Các tệp .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
+            "Gói Portable ZIP chứa mã nguồn/assets đầy đủ nhưng máy trạm vẫn cần cài sẵn Node.js 22.5+ để chạy Local SQLite (/api/v4/*).",
+            "WPS Office Integration mới được kiểm chứng ở tầng hợp đồng & adapter cục bộ trên máy chưa cài WPS Office."
+          ],
+          "artifacts": [
+            {
+              "fileName": "VP360-Setup-4.1.0-rc.4.exe",
+              "label": "VP360 Smart Office 4.1.0-rc.4 Windows Setup (Red & Gold)",
+              "type": "installer",
+              "sizeBytes": 776704,
+              "sha256": "8006c1673f52db649e95c1980c7f1d492293e130e7b7132f8993efbb5b267234",
+              "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.4.exe"
+            },
+            {
+              "fileName": "VP360-Setup-4.1.0-rc.4.zip",
+              "label": "VP360 Smart Office 4.1.0-rc.4 Setup ZIP",
+              "type": "archive",
+              "sizeBytes": 302981,
+              "sha256": "89b4662d87a879b148c142d2e1c0c7f85d27ad4340ad7091273b4d20d8689450",
+              "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-Portable-4.1.0-rc.4.zip",
+              "label": "VP360 Smart Office 4.1.0-rc.4 Portable ZIP (Yêu cầu Node.js 22.5+ cho Local SQLite)",
+              "type": "portable",
+              "sizeBytes": 1471685,
+              "sha256": "aa08bf9049c82a240ba2e5be5f12be9d88c6988950605d9fbdbf949783b9f7e7",
+              "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-Office-Addins-4.1.0-rc.4.zip",
+              "label": "VP360 3 Office Add-ins (Word, Excel, PowerPoint — 38 tác vụ)",
+              "type": "office-addins",
+              "sizeBytes": 132281,
+              "sha256": "460e15f81329527909fa7f7010bb6c75bc296372ab656bcd84c595c381029d6d",
+              "downloadUrl": "./downloads/VP360-Office-Addins-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-Word-Addin-4.1.0-rc.4.zip",
+              "label": "VP360 for Word Add-in (4.1.0-rc.4)",
+              "type": "office-word",
+              "sizeBytes": 114246,
+              "sha256": "400bac733f05b640f5cdb22fba5b2ebcdf15d5fb51098aea29bfbcd8589ef365",
+              "downloadUrl": "./downloads/VP360-Word-Addin-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-Excel-Addin-4.1.0-rc.4.zip",
+              "label": "VP360 for Excel Add-in (4.1.0-rc.4)",
+              "type": "office-excel",
+              "sizeBytes": 112774,
+              "sha256": "9dd8aa1c02bef49dddf404b31c38671f63925204fee19db51cf21676e3bf8c31",
+              "downloadUrl": "./downloads/VP360-Excel-Addin-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-PowerPoint-Addin-4.1.0-rc.4.zip",
+              "label": "VP360 for PowerPoint Add-in (4.1.0-rc.4)",
+              "type": "office-powerpoint",
+              "sizeBytes": 111725,
+              "sha256": "dd0b12b4619cc9d1bfd9e22552f59228799a6d8665bc55f91f31017defa52c71",
+              "downloadUrl": "./downloads/VP360-PowerPoint-Addin-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-WPS-Integration-4.1.0-rc.4.zip",
+              "label": "VP360 WPS Office Integration Pack (4.1.0-rc.4)",
+              "type": "wps-integration",
+              "sizeBytes": 116662,
+              "sha256": "927c504af7c9d8f4ae0dd5677c51a03ad35da732e92b8b45b8a9272e24196f73",
+              "downloadUrl": "./downloads/VP360-WPS-Integration-4.1.0-rc.4.zip"
+            },
+            {
+              "fileName": "VP360-Offline-Dependencies-4.1.0-rc.4.zip",
+              "label": "VP360 Offline Dependencies Pack (Vendor JS/ESM & Dictionaries · 4.1.0-rc.4)",
+              "type": "offline-deps",
+              "sizeBytes": 661640,
+              "sha256": "aabae54c2c39abc1546a3a8b78a2029361b9d1edf99f17f721b389debb922d96",
+              "downloadUrl": "./downloads/VP360-Offline-Dependencies-4.1.0-rc.4.zip"
+            }
+          ]
+        }
       }
     },
     {
@@ -230,67 +282,69 @@
       "fullName": "VietNamOCR Pro – Số hóa & Nhận dạng tài liệu tiếng Việt 1:1",
       "slogan": "Chuyển PDF & Ảnh Scan Tiếng Việt sang Word/Excel giữ nguyên thể thức 1:1",
       "pageUrl": "./products/vietnam-ocr.html",
-      "channels": {
-        "stable": {
-          "version": "3.5.0",
-          "channel": "stable",
-          "releaseDate": "2026-12-04",
-          "signatureStatus": "UNSIGNED",
-          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Trình duyệt hiện đại cho Web Studio",
-          "knownLimitations": [
-            "Tệp cài đặt .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
-            "Nhận dạng ảnh scan độ phân giải thấp (<150 DPI) nên bật chế độ tăng tương phản trước khi xuất Word."
-          ],
-          "artifacts": [
-            {
-              "fileName": "VietNamOCR-Setup-3.5.0-x64.exe",
-              "label": "VietNamOCR Pro 3.5.0 Windows x64 Setup (Red & Gold)",
-              "type": "installer",
-              "sizeBytes": 105984,
-              "sha256": "3fde6fbebb454f885aea541faf996d1db45791354f87dc5e279e244552a3593b",
-              "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.exe"
-            },
-            {
-              "fileName": "VietNamOCR-Setup-3.5.0-x64.zip",
-              "label": "VietNamOCR Pro 3.5.0 Windows x64 ZIP",
-              "type": "archive",
-              "sizeBytes": 63455,
-              "sha256": "516bd1bcf0c0158eb1b9e61ec833331d6df1f239d4e8a77e75309a89a0c54394",
-              "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.zip"
-            }
-          ]
-        }
-      },
       "productPage": "./products/vietnam-ocr.html",
       "accentColor": "#FFD700",
       "latestStable": {
-        "version": "3.5.0",
+        "version": "3.5.1",
         "channel": "stable",
         "releaseDate": "2026-12-04",
         "signatureStatus": "UNSIGNED",
         "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Trình duyệt hiện đại cho Web Studio",
         "knownLimitations": [
+          "Bản bảo trì 3.5.1 đồng bộ giao diện Đỏ – Vàng & FileVersion 3.5.1.0; giữ nguyên 100% lõi OCR (bản gốc 3.5.0 được bảo toàn nguyên vẹn).",
           "Tệp cài đặt .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
-          "Nhận dạng ảnh scan độ phân giải thấp (<150 DPI) nên bật chế độ tăng tương phản trước khi xuất Word."
+          "Ảnh scan độ phân giải thấp (<150 DPI) nên bật chế độ tăng tương phản trước khi xuất Word."
         ],
         "artifacts": [
           {
-            "fileName": "VietNamOCR-Setup-3.5.0-x64.exe",
-            "label": "VietNamOCR Pro 3.5.0 Windows x64 Setup (Red & Gold)",
+            "fileName": "VietNamOCR-Setup-3.5.1-x64.exe",
+            "label": "VietNamOCR Pro 3.5.1 Windows x64 Setup (Red & Gold)",
             "type": "installer",
             "sizeBytes": 105984,
-            "sha256": "3fde6fbebb454f885aea541faf996d1db45791354f87dc5e279e244552a3593b",
-            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.exe"
+            "sha256": "fe81cba2f3a7783758c830bb6cdaa3a16803077280b9038ea2c3c37d08902211",
+            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.1-x64.exe"
           },
           {
-            "fileName": "VietNamOCR-Setup-3.5.0-x64.zip",
-            "label": "VietNamOCR Pro 3.5.0 Windows x64 ZIP",
+            "fileName": "VietNamOCR-Setup-3.5.1-x64.zip",
+            "label": "VietNamOCR Pro 3.5.1 Windows x64 ZIP",
             "type": "archive",
-            "sizeBytes": 63455,
-            "sha256": "516bd1bcf0c0158eb1b9e61ec833331d6df1f239d4e8a77e75309a89a0c54394",
-            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.0-x64.zip"
+            "sizeBytes": 63495,
+            "sha256": "80702dbb16b4f27d6dc68779a28047dbed277fbd3c026f087809b6a599e7bbb2",
+            "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.1-x64.zip"
           }
         ]
+      },
+      "channels": {
+        "stable": {
+          "version": "3.5.1",
+          "channel": "stable",
+          "releaseDate": "2026-12-04",
+          "signatureStatus": "UNSIGNED",
+          "systemRequirements": "Windows 10/11 (x64) · .NET Framework 4.x · Trình duyệt hiện đại cho Web Studio",
+          "knownLimitations": [
+            "Bản bảo trì 3.5.1 đồng bộ giao diện Đỏ – Vàng & FileVersion 3.5.1.0; giữ nguyên 100% lõi OCR (bản gốc 3.5.0 được bảo toàn nguyên vẹn).",
+            "Tệp cài đặt .exe ở trạng thái UNSIGNED (đối chiếu toàn vẹn bằng mã SHA-256).",
+            "Ảnh scan độ phân giải thấp (<150 DPI) nên bật chế độ tăng tương phản trước khi xuất Word."
+          ],
+          "artifacts": [
+            {
+              "fileName": "VietNamOCR-Setup-3.5.1-x64.exe",
+              "label": "VietNamOCR Pro 3.5.1 Windows x64 Setup (Red & Gold)",
+              "type": "installer",
+              "sizeBytes": 105984,
+              "sha256": "fe81cba2f3a7783758c830bb6cdaa3a16803077280b9038ea2c3c37d08902211",
+              "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.1-x64.exe"
+            },
+            {
+              "fileName": "VietNamOCR-Setup-3.5.1-x64.zip",
+              "label": "VietNamOCR Pro 3.5.1 Windows x64 ZIP",
+              "type": "archive",
+              "sizeBytes": 63495,
+              "sha256": "80702dbb16b4f27d6dc68779a28047dbed277fbd3c026f087809b6a599e7bbb2",
+              "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.1-x64.zip"
+            }
+          ]
+        }
       }
     }
   ]

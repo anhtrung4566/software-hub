@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.3)")]
-[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.3: Red & Gold Unified Design System, Real KPI DOCX/XLSX/PDF/CSV Export, Anti-XSS AI Cleaner, Desktop Reminder, SQLite v2")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.4)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.4: Red & Gold Design System, CI Secret Scan Clean, Node 22.5+ Runtime Sync, WPS & Offline Bundles, SQLite v2")]
 [assembly: AssemblyCompany("Software Hub · VP360 Smart Office")]
-[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.3")]
-[assembly: AssemblyVersion("4.1.0.3")]
-[assembly: AssemblyFileVersion("4.1.0.3")]
-[assembly: AssemblyInformationalVersion("4.1.0-rc.3")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.4")]
+[assembly: AssemblyVersion("4.1.0.4")]
+[assembly: AssemblyFileVersion("4.1.0.4")]
+[assembly: AssemblyInformationalVersion("4.1.0-rc.4")]
 
 namespace VBTMProSuite
 {
@@ -543,7 +543,7 @@ namespace VBTMProSuite
                 // T7: Invalid API key
                 try
                 {
-                    AiWordAssistantForm.CallOnlineAiDirect(0, "gemini-2.5-flash", "AIzaInvalidTestKey0000000000000000000", "Trả lời OK", "test", false);
+                    AiWordAssistantForm.CallOnlineAiDirect(0, "gemini-2.5-flash", "INVALID_TEST_KEY_NOT_A_SECRET", "Trả lời OK", "test", false);
                     report.AppendLine("[FAIL] T07-InvalidKey: unexpectedly succeeded");
                 }
                 catch (Exception ex7)
@@ -6304,8 +6304,8 @@ namespace VBTMProSuite
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
 
-            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.3)
-            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.3)";
+            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.4)
+            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.4)";
             try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
                 this,

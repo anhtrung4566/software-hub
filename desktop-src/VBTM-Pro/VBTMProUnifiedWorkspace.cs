@@ -319,7 +319,7 @@ namespace VBTMProSuite
         private Panel BuildOverviewPanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.1.0-RC.3)", 16, 12));
+            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.1.0-RC.4)", 16, 12));
 
             _lblStatDocs = MakeStatCard(p, "Công văn Đến / Đi (SQLite)", "—", 16, 52, Color.FromArgb(255, 215, 0));
             _lblStatTasks = MakeStatCard(p, "Nhiệm vụ (Tổng / Quá hạn)", "—", 242, 52, Color.FromArgb(74, 222, 128));

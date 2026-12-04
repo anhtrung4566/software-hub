@@ -40,11 +40,12 @@ const vpRc = mVp?.channels?.rc;
 const vpStable = mVp?.channels?.stable;
 const ocrStable = mOcr?.channels?.stable;
 
-check('GATE-01: Manifest has VP360 RC 4.1.0-rc.3 & Stable Legacy 3.6.0',
-  vpRc?.version === '4.1.0-rc.3' && vpStable?.version === '3.6.0' && vpRc?.outlookIncluded === false);
+check('GATE-01: Manifest has VP360 RC 4.1.0-rc.4 & Stable Legacy 3.6.0 & Node 22.5+',
+  vpRc?.version === '4.1.0-rc.4' && vpStable?.version === '3.6.0' && vpRc?.outlookIncluded === false &&
+  String(vpRc?.systemRequirements || '').includes('Node.js 22.5+'));
 
-check('GATE-02: Manifest has VietNamOCR Pro Stable 3.5.0',
-  ocrStable?.version === '3.5.0' && ocrStable?.channel === 'stable');
+check('GATE-02: Manifest has VietNamOCR Pro Stable 3.5.1',
+  ocrStable?.version === '3.5.1' && ocrStable?.channel === 'stable');
 
 // 2. Verify data/products.json sync
 const products = JSON.parse(readUtf8('data/products.json'));
@@ -96,18 +97,18 @@ const ocrHtml = readUtf8('products/vietnam-ocr.html');
 const dlHtml = readUtf8('downloads.html');
 const readmeMd = readUtf8('README.md');
 
-check('GATE-06: index.html synced to VP360 4.1.0-rc.3 & VietNamOCR 3.5.0 (no v3.6.0/rc.9/Outlook)',
-  indexHtml.includes('4.1.0-rc.3') && indexHtml.includes('3.5.0') &&
+check('GATE-06: index.html synced to VP360 4.1.0-rc.4 & VietNamOCR 3.5.1 (no v3.6.0/rc.9/Outlook)',
+  indexHtml.includes('4.1.0-rc.4') && indexHtml.includes('3.5.1') &&
   !/data-vbtm-version>v3\.6\.0|4\.0\.0-rc\.9|Outlook/i.test(indexHtml));
 
-check('GATE-07: products/vp360.html synced to 4.1.0-rc.3 (zero rc.9 / Outlook)',
-  vpHtml.includes('4.1.0-rc.3') && !/4\.0\.0-rc\.9|Outlook/i.test(vpHtml));
+check('GATE-07: products/vp360.html synced to 4.1.0-rc.4 (zero rc.9 / Outlook)',
+  vpHtml.includes('4.1.0-rc.4') && !/4\.0\.0-rc\.9|Outlook/i.test(vpHtml));
 
-check('GATE-08: products/vietnam-ocr.html synced to 3.5.0 (zero v4.0 Pro Ultimate / VBTM Pro 2.5.0)',
-  ocrHtml.includes('3.5.0') && !/v4\.0 Pro Ultimate|VBTM Pro 2\.5\.0|VBTM Pro v3\.6\.0/i.test(ocrHtml));
+check('GATE-08: products/vietnam-ocr.html synced to 3.5.1 (zero v4.0 Pro Ultimate / VBTM Pro 2.5.0)',
+  ocrHtml.includes('3.5.1') && !/v4\.0 Pro Ultimate|VBTM Pro 2\.5\.0|VBTM Pro v3\.6\.0/i.test(ocrHtml));
 
 check('GATE-09: README.md synced (zero 2.2.4 / 3.2 Pro)',
-  readmeMd.includes('4.1.0-rc.3') && readmeMd.includes('3.5.0') && !/2\.2\.4|3\.2 Pro/i.test(readmeMd));
+  readmeMd.includes('4.1.0-rc.4') && readmeMd.includes('3.5.1') && !/2\.2\.4|3\.2 Pro/i.test(readmeMd));
 
 check('GATE-10: downloads.html uses Red & Gold theme & manifest',
   dlHtml.includes('red-gold-theme') && dlHtml.includes('software-hub-manifest.json'));
@@ -127,15 +128,19 @@ const logoFiles = [
 const missingLogos = logoFiles.filter(f => !fs.existsSync(path.join(ROOT, f)));
 check('GATE-12: All 8 Red & Gold logo/icon files exist', missingLogos.length === 0, missingLogos.join(','));
 
-// 7. Historical artifacts preserved untouched
+// 7. Historical artifacts preserved untouched (incl. original VietNamOCR 3.5.0 & VP360 RC.3)
 const historical = [
   'VBTM-Setup-3.6.0.exe',
+  'VietNamOCR-Setup-3.5.0-x64.exe',
+  'VietNamOCR-Setup-3.5.0-x64.zip',
   'VP360-Setup-4.0.0-rc.9.exe',
   'VP360-Setup-4.1.0-rc.1.exe',
-  'VP360-Setup-4.1.0-rc.2.exe'
+  'VP360-Setup-4.1.0-rc.2.exe',
+  'VP360-Setup-4.1.0-rc.3.exe'
 ];
 const missingHist = historical.filter(f => !fs.existsSync(path.join(ROOT, 'downloads', f)));
-check('GATE-13: Historical release artifacts preserved intact', missingHist.length === 0, missingHist.join(','));
+const origOcr350Ok = sha256File(path.join(ROOT, 'downloads', 'VietNamOCR-Setup-3.5.0-x64.exe')) === '918a136c9ebed1d044009a7f9642ed27a9372f67cce7ecb4360978d74af8b61b';
+check('GATE-13: Historical release artifacts preserved intact (incl. original 3.5.0 SHA-256 & RC.3)', missingHist.length === 0 && origOcr350Ok, missingHist.join(','));
 
 console.log(`\n=== VERSION CONSISTENCY GATE: ${passed} PASS, ${failed} FAIL ===`);
 process.exit(failed > 0 ? 1 : 0);
