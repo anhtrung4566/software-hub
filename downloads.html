@@ -1,123 +1,175 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trung Tâm Tải Xuống · Software Hub (VP360 Smart Office &amp; VietNamOCR Pro)</title>
-  <meta name="description" content="Trung tâm tải xuống chính thức của Software Hub: VP360 Smart Office (RC 4.1.0-rc.4 & Stable Legacy 3.6.0) và VietNamOCR Pro 3.5.1 kèm SHA-256 kiểm chứng toàn vẹn.">
+  <title>Trung tâm Tải xuống — Software Hub (VP360 &amp; VietNamOCR Pro)</title>
+  <meta name="description" content="Trung tâm tải xuống chính thức của Software Hub: Bộ cài Windows Inno Setup cho VP360 Smart Office 4.1.0-rc.5 và VietNamOCR Pro 3.5.2 kèm mã kiểm tra SHA-256.">
   <link rel="icon" type="image/svg+xml" href="./assets/software-hub-logo.svg">
   <link rel="icon" type="image/png" href="./assets/software-hub-logo.png">
-  <link rel="stylesheet" href="./css/style.css?v=414">
-  <link rel="stylesheet" href="./css/vp360-theme.css?v=414">
+  <link rel="stylesheet" href="./css/style.css?v=415">
+  <link rel="stylesheet" href="./css/vp360-theme.css?v=415">
 </head>
-<body class="red-gold-theme">
+<body class="fluent-theme red-gold-theme">
+
   <header class="site-header">
-    <nav class="glass-nav">
+    <nav class="glass-nav" aria-label="Điều hướng chính">
       <a href="./index.html" class="brand-wrapper">
-        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #FFD700;">
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #C9A24D;border-radius:8px;">
           <img src="./assets/software-hub-logo.png" alt="Software Hub" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="brand-text">
           <span class="brand-title">Software Hub</span>
-          <span class="brand-sub"><span class="status-indicator-dot"></span>VP360 · VietNamOCR Pro</span>
+          <span class="brand-sub">Trung tâm Tải xuống chính thức</span>
         </div>
       </a>
       <div class="nav-center">
-        <a href="./index.html" class="nav-link">Trang chủ</a>
+        <a href="./index.html" class="nav-link">Tổng quan</a>
         <a href="./products/vp360.html" class="nav-link">VP360 Smart Office</a>
         <a href="./products/vietnam-ocr.html" class="nav-link">VietNamOCR Pro</a>
         <a href="./downloads.html" class="nav-link active">Tải xuống</a>
         <a href="https://github.com/anhtrung4566/software-hub/releases" target="_blank" rel="noopener" class="nav-link">GitHub Releases</a>
       </div>
       <div class="nav-actions">
-        <button id="themeToggleBtn" class="glass-btn-icon" aria-label="Đổi giao diện"></button>
+        <button id="themeToggleBtn" class="glass-btn-icon" aria-label="Chuyển giao diện Sáng / Tối"></button>
       </div>
     </nav>
   </header>
 
-  <main class="app-container" style="padding-top:24px;padding-bottom:48px;">
-    <section class="detail-hero-box" style="margin-bottom:24px;">
-      <h1 style="margin:0 0 8px;font-size:1.7rem;color:#FFD700;">⬇ Trung Tâm Tải Xuống Thống Nhất — Software Hub</h1>
-      <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">
-        Toàn bộ thông tin phiên bản, dung lượng và mã kiểm tra <strong>SHA-256</strong> dưới đây được nạp trực tiếp từ nguồn duy nhất <code>data/software-hub-manifest.json</code>. Phân biệt rõ bản <strong>Stable</strong> và bản thử nghiệm <strong>Release Candidate (RC)</strong>.
+  <main class="app-container" style="padding-top:28px;padding-bottom:52px;">
+    <section class="detail-hero-box" style="margin-bottom:24px;padding:24px 28px;border-left:4px solid #820D16;">
+      <h1 style="margin:0 0 8px;font-size:1.5rem;font-weight:700;">Trung tâm Tải xuống Software Hub</h1>
+      <p style="margin:0;color:var(--sh-text-secondary);font-size:0.94rem;">
+        Tải một tệp cài đặt Windows (<code>.exe</code>) duy nhất cho mỗi sản phẩm — trình hướng dẫn tiếng Việt tự kiểm tra hệ thống và cài đặt đầy đủ. Toàn bộ thông tin phiên bản, dung lượng và <strong>SHA-256</strong> được nạp trực tiếp từ <code>data/software-hub-manifest.json</code>.
       </p>
-      <div style="margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(139,0,0,0.28);border:1px solid rgba(255,215,0,0.45);font-size:0.84rem;color:var(--text-secondary);">
-        <strong>Lưu ý minh bạch:</strong> Các tệp <code>.exe</code> hiện ở trạng thái <strong>UNSIGNED</strong> (phục vụ nghiệm thu nội bộ). Mã <code>SHA-256</code> dùng để kiểm tra toàn vẹn tệp, không thay thế chứng thư số Authenticode. Trên GitHub Pages (Web Public), các tính năng SQLite cục bộ / Knowledge RAG cần chạy bằng bản Desktop / Portable trên Windows.
+      <div style="margin-top:12px;padding:10px 14px;border-radius:6px;background:var(--sh-surface-alt);border:1px solid var(--sh-border);font-size:0.84rem;color:var(--sh-text-secondary);">
+        <strong>Minh bạch kỹ thuật:</strong> Các bộ cài hiện ở trạng thái <strong>UNSIGNED</strong> (chưa ký chứng thư số Authenticode thương mại). Vui lòng đối chiếu mã <code>SHA-256</code> sau khi tải. Bản Portable, 3 Office Add-ins, WPS và bản lịch sử nằm gọn trong mục <em>Tùy chọn nâng cao</em> bên dưới mỗi sản phẩm.
       </div>
     </section>
 
     <div id="downloadCenterRoot" style="display:flex;flex-direction:column;gap:22px;">
-      <div style="color:var(--text-muted);">Đang nạp danh sách gói phát hành từ software-hub-manifest.json...</div>
+      <div style="color:var(--sh-text-secondary);">Đang nạp danh sách bộ cài chính thức từ manifest...</div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="app-container">
-      <div class="footer-inner">
-        <div class="footer-copy">&copy; 2026 Software Hub · VP360 Smart Office &amp; VietNamOCR Pro.</div>
-        <div class="footer-links">
-          <a href="./index.html">Trang chủ</a>
+      <div class="footer-inner" style="padding:18px 0;">
+        <div class="footer-copy" style="font-size:0.82rem;">&copy; 2026 Software Hub · VP360 Smart Office &amp; VietNamOCR Pro.</div>
+        <div class="footer-links" style="font-size:0.86rem;">
+          <a href="./index.html">Tổng quan</a>
           <a href="./products/vp360.html">VP360 Smart Office</a>
-          <a href="./products/vbtm-pro.html">VBTM Pro (URL cũ)</a>
           <a href="./products/vietnam-ocr.html">VietNamOCR Pro</a>
+          <a href="./products/vbtm-pro.html">VBTM Pro (URL cũ)</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="./js/main.js?v=414"></script>
+  <script src="./js/main.js?v=415"></script>
   <script>
     (async function () {
       const root = document.getElementById('downloadCenterRoot');
       const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB';
 
-      function renderChannel(title, badgeText, badgeColor, ch) {
-        if (!ch) return '';
-        const rows = (ch.artifacts || []).map(a => `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:rgba(36,24,24,0.68);border:1px solid rgba(212,160,23,0.35);margin-top:8px;">
-            <div style="min-width:240px;flex:1;">
-              <div style="font-weight:700;font-size:0.92rem;color:#FFF9EF;">${esc(a.label || a.fileName)} <span style="font-size:0.78rem;color:#FDE68A;">(${fmtSize(a.sizeBytes)})</span></div>
-              <div style="font-size:0.74rem;color:#E5C78A;word-break:break-all;margin-top:3px;">SHA-256: <code>${esc(a.sha256)}</code></div>
-            </div>
-            <a href="${esc(a.downloadUrl)}" download="${esc(a.fileName)}" class="btn-tool primary" style="text-decoration:none;white-space:nowrap;">⬇ Tải ${esc(a.fileName)}</a>
-          </div>
-        `).join('');
-        const lims = (ch.knownLimitations || []).length
-          ? `<ul style="margin:8px 0 0 18px;font-size:0.82rem;color:#FDE68A;">${ch.knownLimitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
-          : '';
+      function renderArtifactRow(a) {
         return `
-          <div style="margin-top:14px;padding:14px;border-radius:12px;background:rgba(101,11,11,0.52);border:1px solid rgba(212,160,23,0.40);">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:1rem;color:#FFD700;">${esc(title)} v${esc(ch.version)}</strong>
-              <span style="padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;background:${badgeColor};color:#fff;">${esc(badgeText)}</span>
-              <span style="font-size:0.78rem;color:#E5C78A;">Ngày: ${esc(ch.releaseDate)} · Chữ ký: ${esc(ch.signatureStatus || 'UNSIGNED')}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:6px;background:var(--sh-surface);border:1px solid var(--sh-border);margin-top:8px;">
+            <div style="min-width:240px;flex:1;">
+              <div style="font-weight:600;font-size:0.9rem;color:var(--sh-text);">${esc(a.label || a.fileName)} <span style="font-size:0.78rem;color:var(--sh-text-secondary);">(${fmtSize(a.sizeBytes)})</span></div>
+              <div style="font-size:0.74rem;color:var(--sh-text-secondary);word-break:break-all;margin-top:2px;">SHA-256: <code>${esc(a.sha256)}</code></div>
             </div>
-            ${ch.systemRequirements ? `<div style="font-size:0.82rem;color:#FDE68A;margin-top:6px;"><strong>Yêu cầu hệ thống:</strong> ${esc(ch.systemRequirements)}</div>` : ''}
-            ${rows}
-            ${lims}
+            <a href="${esc(a.downloadUrl)}" download="${esc(a.fileName)}" class="btn-tool" style="padding:7px 12px;font-size:0.84rem;text-decoration:none;white-space:nowrap;">Tải ${esc(a.fileName)}</a>
           </div>
         `;
       }
 
-      try {
-        const res = await fetch('./data/software-hub-manifest.json?v=414', { cache: 'no-store' });
-        const m = await res.json();
-        root.innerHTML = (m.products || []).map(p => `
-          <section class="features-box" style="margin:0;border-left:5px solid ${esc(p.accentColor || '#D4A017')};">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <div>
-                <h2 style="margin:0;font-size:1.35rem;color:${esc(p.accentColor || '#FFD700')};">${esc(p.fullName)}</h2>
-                <div style="font-size:0.88rem;color:var(--text-secondary);margin-top:3px;">${esc(p.slogan)}</div>
+      function renderProductCard(p) {
+        const primaryCh = p.latestPreview || p.latestStable;
+        const isRc = Boolean(p.latestPreview);
+        const badgeBg = isRc ? '#820D16' : '#15803D';
+        const badgeText = isRc ? 'Release Candidate (RC)' : 'Stable';
+        const primaryArt = (primaryCh && primaryCh.artifacts && primaryCh.artifacts[0]) || null;
+        const extraArts = (primaryCh && primaryCh.artifacts ? primaryCh.artifacts.slice(1) : []);
+        const legacyArts = (isRc && p.latestStable && p.latestStable.artifacts) ? p.latestStable.artifacts : [];
+        const logoSrc = p.id === 'vp360' ? './assets/vp360-logo.png' : './assets/vietnamocr-logo.png';
+
+        const lims = (primaryCh && primaryCh.knownLimitations && primaryCh.knownLimitations.length)
+          ? `<ul style="margin:10px 0 0 18px;font-size:0.82rem;color:var(--sh-text-secondary);">${primaryCh.knownLimitations.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+          : '';
+
+        return `
+          <section class="features-box" style="margin:0;padding:24px 28px;border-left:4px solid #820D16;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+              <div style="display:flex;gap:16px;align-items:flex-start;flex:1;min-width:280px;">
+                <img src="${logoSrc}" alt="${esc(p.name)}" style="width:52px;height:52px;border-radius:10px;border:1.5px solid #C9A24D;flex-shrink:0;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h2 style="margin:0;font-size:1.25rem;font-weight:700;">${esc(p.fullName)}</h2>
+                    <span style="padding:2px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;background:${badgeBg};color:#FFFFFF;">v${esc(primaryCh.version)} · ${badgeText}</span>
+                  </div>
+                  <p style="margin:4px 0 8px;font-size:0.9rem;color:var(--sh-text-secondary);">${esc(p.slogan)}</p>
+                  <div style="font-size:0.82rem;color:var(--sh-text-secondary);line-height:1.6;">
+                    <strong>Ngày phát hành:</strong> ${esc(primaryCh.releaseDate)} ·
+                    <strong>Hỗ trợ:</strong> Windows 10/11 (x64) ·
+                    <strong>Chữ ký số:</strong> ${esc(primaryCh.signatureStatus || 'UNSIGNED')}
+                  </div>
+                  ${primaryCh.systemRequirements ? `<div style="font-size:0.82rem;color:var(--sh-text-secondary);margin-top:4px;"><strong>Yêu cầu hệ thống:</strong> ${esc(primaryCh.systemRequirements)}</div>` : ''}
+                </div>
               </div>
-              <a href="${esc(p.productPage || p.pageUrl)}" class="btn-tool primary" style="text-decoration:none;">🚀 Mở trang sản phẩm</a>
+
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:250px;">
+                ${primaryArt ? `
+                  <a href="${esc(primaryArt.downloadUrl)}" download="${esc(primaryArt.fileName)}" class="btn-glass-primary" style="padding:11px 18px;text-align:center;text-decoration:none;font-size:0.94rem;">
+                    Tải bộ cài chuẩn (${fmtSize(primaryArt.sizeBytes)})
+                  </a>
+                  <div style="font-size:0.75rem;color:var(--sh-text-secondary);text-align:center;">
+                    <code>${esc(primaryArt.fileName)}</code>
+                  </div>
+                ` : ''}
+                <a href="${esc(p.productPage || p.pageUrl)}" class="btn-tool" style="padding:8px 14px;text-align:center;text-decoration:none;font-size:0.86rem;">
+                  Mở ứng dụng Web Studio
+                </a>
+              </div>
             </div>
-            ${renderChannel('Phiên bản thử nghiệm (Release Candidate)', 'RC · CHỜ NGHIỆM THU', '#B91C1C', p.latestPreview)}
-            ${renderChannel('Phiên bản ổn định hiện hành (Stable)', 'STABLE', '#16A34A', p.latestStable)}
+
+            ${primaryArt ? `
+              <div style="margin-top:14px;padding:10px 14px;border-radius:6px;background:var(--sh-surface-alt);border:1px solid var(--sh-border);font-size:0.78rem;color:var(--sh-text-secondary);word-break:break-all;">
+                <strong>SHA-256 bộ cài chính:</strong> <code>${esc(primaryArt.sha256)}</code><br/>
+                <strong>Hướng dẫn nhanh:</strong> Tải tệp <code>.exe</code> &rarr; Nhấp đúp để mở trình hướng dẫn cài đặt tiếng Việt &rarr; Nhấn <em>Cài đặt</em> &rarr; Mở ứng dụng từ Start Menu hoặc Desktop.
+              </div>
+            ` : ''}
+
+            ${lims}
+
+            ${(extraArts.length || legacyArts.length) ? `
+              <details class="fluent-disclosure">
+                <summary>
+                  <span>Tùy chọn nâng cao (Portable, 3 Office Add-ins, WPS, Offline Dependencies &amp; Phiên bản lịch sử)</span>
+                  <span style="font-size:0.8rem;color:var(--sh-text-secondary);">Mở rộng &darr;</span>
+                </summary>
+                <div style="margin-top:10px;">
+                  ${extraArts.map(renderArtifactRow).join('')}
+                  ${legacyArts.length ? `
+                    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--sh-border);">
+                      <div style="font-weight:600;font-size:0.85rem;color:var(--sh-text-secondary);margin-bottom:4px;">Phiên bản ổn định lịch sử (v${esc(p.latestStable.version)})</div>
+                      ${legacyArts.map(renderArtifactRow).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </details>
+            ` : ''}
           </section>
-        `).join('');
+        `;
+      }
+
+      try {
+        const res = await fetch('./data/software-hub-manifest.json?v=415', { cache: 'no-store' });
+        const m = await res.json();
+        root.innerHTML = (m.products || []).map(renderProductCard).join('');
       } catch (e) {
-        root.innerHTML = `<div style="color:#fca5a5;">Lỗi tải manifest: ${esc(e.message)}</div>`;
+        root.innerHTML = `<div style="color:#820D16;">Lỗi tải manifest: ${esc(e.message)}</div>`;
       }
     })();
   </script>

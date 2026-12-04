@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.4)")]
-[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.4: Red & Gold Design System, CI Secret Scan Clean, Node 22.5+ Runtime Sync, WPS & Offline Bundles, SQLite v2")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.5)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.5: Red & Gold Design System, CI Secret Scan Clean, Node 22.5+ Runtime Sync, WPS & Offline Bundles, SQLite v2")]
 [assembly: AssemblyCompany("Software Hub · VP360 Smart Office")]
-[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.4")]
-[assembly: AssemblyVersion("4.1.0.4")]
-[assembly: AssemblyFileVersion("4.1.0.4")]
-[assembly: AssemblyInformationalVersion("4.1.0-rc.4")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.5")]
+[assembly: AssemblyVersion("4.1.0.5")]
+[assembly: AssemblyFileVersion("4.1.0.5")]
+[assembly: AssemblyInformationalVersion("4.1.0-rc.5")]
 
 namespace VBTMProSuite
 {
@@ -410,7 +410,7 @@ namespace VBTMProSuite
             }
 
             string exeName = Path.GetFileName(Application.ExecutablePath);
-            if (exeName.Equals("VBTM-Pro.exe", StringComparison.OrdinalIgnoreCase))
+            if ((exeName.Equals("VP360.exe", StringComparison.OrdinalIgnoreCase) || exeName.Equals("VBTM-Pro.exe", StringComparison.OrdinalIgnoreCase)))
             {
                 launchAppDirectly = true;
             }
@@ -6304,8 +6304,8 @@ namespace VBTMProSuite
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
 
-            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.4)
-            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.4)";
+            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.5)
+            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.5)";
             try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
                 this,

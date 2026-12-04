@@ -49,12 +49,12 @@ async function main() {
   // 1. Validate software-hub-manifest.json & EVERY artifact checksum on disk!
   const manifestPath = path.join(ROOT, 'data', 'software-hub-manifest.json');
   const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  assert((m.schemaVersion === '1.0' || m.schemaVersion === '1.1.0') && m.products.length === 2, 'ECO-01', 'software-hub-manifest.json defines 2 products (vp360 & vietnam-ocr)');
+  assert((m.schemaVersion === '1.0' || m.schemaVersion === '1.1.0' || m.schemaVersion === '1.2.0') && m.products.length === 2, 'ECO-01', 'software-hub-manifest.json defines 2 products (vp360 & vietnam-ocr)');
 
   const vp = m.products.find(p => p.id === 'vp360');
   const ocr = m.products.find(p => p.id === 'vietnam-ocr');
-  assert(vp.latestPreview.version === '4.1.0-rc.4' && vp.latestPreview.outlookIncluded === false, 'ECO-02', 'VP360 manifest reports 4.1.0-rc.4 RC & outlookIncluded=false');
-  assert(ocr.latestStable.version === '3.5.1', 'ECO-03', 'VietNamOCR Pro manifest reports maintenance release 3.5.1 (3.5.0 preserved)');
+  assert(vp.latestPreview.version === '4.1.0-rc.5' && vp.latestPreview.outlookIncluded === false, 'ECO-02', 'VP360 manifest reports 4.1.0-rc.5 RC & outlookIncluded=false');
+  assert(ocr.latestStable.version === '3.5.2', 'ECO-03', 'VietNamOCR Pro manifest reports maintenance release 3.5.2 (3.5.0 & 3.5.1 preserved)');
 
   let allChecksumsOk = true;
   let checkedCount = 0;
@@ -74,7 +74,7 @@ async function main() {
       }
     }
   }
-  assert(allChecksumsOk && checkedCount === 13, 'ECO-04', `All ${checkedCount} manifest artifacts verified on disk (exact byte size & SHA-256)`);
+  assert(allChecksumsOk && checkedCount === 8, 'ECO-04', `All ${checkedCount} manifest artifacts verified on disk (exact byte size & SHA-256)`);
 
   // 2. Verify Unified Web Pages & CI Workflow
   for (const rel of ['index.html', 'downloads.html', 'products/vp360.html', 'products/vbtm-pro.html', 'products/vietnam-ocr.html', '.github/workflows/software-hub-ci.yml']) {

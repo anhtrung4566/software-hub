@@ -13,13 +13,13 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VietNamOCR Pro 3.5.1 - AI Neural OCR Tieng Viet & Doc PDF Da Trang")]
-[assembly: AssemblyDescription("Ung dung AI Neural OCR nhan dien chu tieng Viet tu hinh anh & PDF scan giu nguyen the thuc 1:1 (Software Hub Red & Gold · Maintenance 3.5.1)")]
+[assembly: AssemblyTitle("VietNamOCR Pro 3.5.2 - AI Neural OCR Tieng Viet & Doc PDF Da Trang")]
+[assembly: AssemblyDescription("Ung dung AI Neural OCR nhan dien chu tieng Viet tu hinh anh & PDF scan giu nguyen the thuc 1:1 (Software Hub Red & Gold · Maintenance 3.5.2)")]
 [assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VietNamOCR Pro 3.5.1")]
-[assembly: AssemblyVersion("3.5.1.0")]
-[assembly: AssemblyFileVersion("3.5.1.0")]
-[assembly: AssemblyInformationalVersion("3.5.1")]
+[assembly: AssemblyProduct("VietNamOCR Pro 3.5.2")]
+[assembly: AssemblyVersion("3.5.2.0")]
+[assembly: AssemblyFileVersion("3.5.2.0")]
+[assembly: AssemblyInformationalVersion("3.5.2")]
 
 namespace VietNamOCRSuite
 {
@@ -104,12 +104,12 @@ namespace VietNamOCRSuite
 
         public OcrSetupForm()
         {
-            this.Text = "★ Trình Cài Đặt VietNamOCR Pro 3.5.1 (x64 Setup · Software Hub Đỏ – Vàng)";
+            this.Text = "★ Trình Cài Đặt VietNamOCR Pro 3.5.2 (x64 Setup · Software Hub Đỏ – Vàng)";
             this.Size = new Size(650, 450);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.FromArgb(95, 10, 14);
+            this.BackColor = Color.FromArgb(130, 13, 22);
             this.ForeColor = Color.White;
             this.Font = new Font("Segoe UI", 9.5f);
 
@@ -455,7 +455,7 @@ namespace VietNamOCRSuite
 
         private void BuildMainUI()
         {
-            this.BackColor = Color.FromArgb(95, 10, 14);
+            this.BackColor = Color.FromArgb(130, 13, 22);
             Panel topBar = new Panel
             {
                 Dock = DockStyle.Top,
@@ -522,7 +522,7 @@ namespace VietNamOCRSuite
             {
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
-                BackColor = Color.FromArgb(95, 10, 14)
+                BackColor = Color.FromArgb(130, 13, 22)
             };
 
             this.Controls.Add(mainArea);

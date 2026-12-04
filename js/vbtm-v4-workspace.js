@@ -24,7 +24,7 @@
     isLocal: isLocalOrigin(),
     backendOnline: false,
     dbPath: '',
-    version: '4.1.0-rc.4',
+    version: '4.1.0-rc.5',
     activeGroup: 'doc',
     activeView: 'editor',
     lastDocs: [],
@@ -88,7 +88,7 @@
 
   async function syncVersionFromManifest() {
     try {
-      const res = await fetch('../data/software-hub-manifest.json?v=414', { cache: 'no-store' });
+      const res = await fetch('../data/software-hub-manifest.json?v=415', { cache: 'no-store' });
       if (!res.ok) return;
       const m = await res.json();
       const vp = (m.products || []).find(p => p.id === 'vp360');

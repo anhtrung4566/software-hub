@@ -107,7 +107,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
         ok: true,
         status: 'ok',
         product: 'VP360 Smart Office',
-        version: '4.1.0-rc.4',
+        version: '4.1.0-rc.5',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,
