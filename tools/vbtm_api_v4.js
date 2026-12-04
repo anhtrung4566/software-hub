@@ -64,7 +64,8 @@ function readJsonBody(req) {
 function runPythonKb(args, timeoutMs = 25000) {
   return new Promise((resolve, reject) => {
     const pyBin = fs.existsSync(PYTHON_EXE) ? PYTHON_EXE : 'python';
-    execFile(pyBin, [KB_SCRIPT, ...args], { timeout: timeoutMs, windowsHide: true, maxBuffer: 4 * 1024 * 1024 }, (err, stdout, stderr) => {
+    const pyEnv = Object.assign({}, process.env, { PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' });
+    execFile(pyBin, ['-X', 'utf8', KB_SCRIPT, ...args], { timeout: timeoutMs, windowsHide: true, maxBuffer: 4 * 1024 * 1024, env: pyEnv }, (err, stdout, stderr) => {
       if (err) return reject(new Error(stderr || err.message));
       try { resolve(JSON.parse(stdout || '{}')); }
       catch (e) { reject(new Error('Invalid Knowledge JSON output: ' + (stdout || stderr).slice(0, 200))); }
@@ -106,7 +107,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
         ok: true,
         status: 'ok',
         product: 'VP360 Smart Office',
-        version: '4.1.0-rc.2',
+        version: '4.1.0-rc.4',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,
