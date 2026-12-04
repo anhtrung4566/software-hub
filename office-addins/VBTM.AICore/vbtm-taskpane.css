@@ -1,15 +1,17 @@
-/* VBTM Pro AI Office Add-in — Compact Modern Task Pane Styles */
+/* VP360 Smart Office AI Office Add-in — Red & Gold Unified Task Pane Styles */
 :root {
-  --vbtm-red: #991b1b;
-  --vbtm-red-dark: #7f1d1d;
-  --vbtm-gold: #f59e0b;
-  --vbtm-bg: #f8fafc;
-  --vbtm-card: #ffffff;
-  --vbtm-border: #e2e8f0;
-  --vbtm-text: #0f172a;
-  --vbtm-muted: #64748b;
-  --vbtm-green: #059669;
-  --vbtm-blue: #1d4ed8;
+  --vbtm-red: #B91C1C;
+  --vbtm-red-dark: #8B0000;
+  --vbtm-burgundy: #650B0B;
+  --vbtm-gold: #D4A017;
+  --vbtm-gold-bright: #FFD700;
+  --vbtm-bg: #FFF9EF;
+  --vbtm-card: #FFFFFF;
+  --vbtm-border: #E5C78A;
+  --vbtm-text: #241818;
+  --vbtm-muted: #650B0B;
+  --vbtm-green: #16A34A;
+  --vbtm-blue: #8B0000;
 }
 
 * { box-sizing: border-box; }

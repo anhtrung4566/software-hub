@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VietNamOCR 3.5 Pro · Chuyển PDF Sang Word Giữ Nguyên Thể Thức 100% &amp; AI Neural OCR</title>
-  <meta name="description" content="VietNamOCR 3.5 Pro: Chuyển đổi PDF sang Word (.doc) giữ nguyên thể thức 100% không sửa đổi nội dung, nhận diện chữ tiếng Việt AI Neural OCR đa tầng từ ảnh & PDF scan, bóc tách bảng biểu xuất sang Word/Excel.">
+  <title>VietNamOCR Pro 3.5.1 · Chuyển PDF Sang Word Giữ Nguyên Thể Thức 100% &amp; AI Neural OCR</title>
+  <meta name="description" content="VietNamOCR Pro 3.5.1: Chuyển đổi PDF sang Word (.doc) giữ nguyên thể thức 100% không sửa đổi nội dung, nhận diện chữ tiếng Việt AI Neural OCR đa tầng từ ảnh & PDF scan, bóc tách bảng biểu xuất sang Word/Excel.">
+  <link rel="icon" type="image/svg+xml" href="../assets/vietnamocr-logo.svg">
+  <link rel="icon" type="image/png" href="../assets/vietnamocr-logo.png">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/vp360-theme.css">
   <!-- Tích hợp PDF.js v3.11 để đọc trực tiếp tọa độ, phông chữ và bố cục gốc của mọi tệp PDF nhiều trang -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -15,7 +18,7 @@
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
 </head>
-<body>
+<body class="red-gold-theme">
 
   <!-- Dynamic Ambient Mesh Background -->
   <div class="ambient-mesh" aria-hidden="true">
@@ -29,22 +32,20 @@
   <header class="site-header">
     <nav class="glass-nav">
       <a href="../index.html" class="brand-wrapper">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="#facc15">
-            <polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/>
-          </svg>
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #FFD700;">
+          <img src="../assets/vietnamocr-logo.png" alt="Logo VietNamOCR Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="brand-text">
-          <span class="brand-title">Siêu App Văn Phòng</span>
-          <span class="brand-sub"><span class="status-indicator-dot"></span>VietNamOCR 3.5 Pro Ultimate</span>
+          <span class="brand-title">Software Hub</span>
+          <span class="brand-sub"><span class="status-indicator-dot"></span>VietNamOCR Pro 3.5.1 (Stable)</span>
         </div>
       </a>
 
       <div class="nav-center">
-        <a href="../index.html#productsSection" class="nav-link">Kho Phần Mềm</a>
-        <a href="./vbtm-pro.html" class="nav-link">VBTM Pro 2.5.0</a>
-        <a href="./vietnam-ocr.html" class="nav-link active">VietNamOCR 3.5 Pro</a>
-        <a href="../admin.html" class="nav-link">Quản Trị</a>
+        <a href="../index.html#productsSection" class="nav-link">Software Hub</a>
+        <a href="./vp360.html" class="nav-link">VP360 Smart Office</a>
+        <a href="./vietnam-ocr.html" class="nav-link active">VietNamOCR Pro</a>
+        <a href="../downloads.html" class="nav-link">Tải xuống</a>
       </div>
 
       <div class="nav-actions">
@@ -64,28 +65,28 @@
 
       <div class="detail-header-flex">
         <div class="detail-app-info">
-          <div class="detail-app-icon" style="background: linear-gradient(145deg, #b91c1c 0%, #991b1b 55%, #450a0a 100%); border: 2px solid #facc15;">
-            <svg viewBox="10 16 108 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M37 25 h36 l20 20 v56 a6 6 0 0 1 -6 6 H37 a6 6 0 0 1 -6 -6 V31 a6 6 0 0 1 6 -6 z" fill="#fffbeb"/><path d="M73 25 v16 a4 4 0 0 0 4 4 h16 z" fill="#fde047"/><rect x="41" y="37" width="24" height="4" rx="2" fill="#b91c1c"/><rect x="41" y="46" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><rect x="41" y="54" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><rect x="41" y="62" width="45" height="3.5" rx="1.75" fill="#7f1d1d"/><line x1="15" y1="65" x2="113" y2="65" stroke="#facc15" stroke-width="5" stroke-linecap="round"/></svg>
+          <div class="detail-app-icon" style="padding:0;overflow:hidden;border:2px solid #FFD700;box-shadow:0 8px 24px rgba(139,0,0,0.55);">
+            <img src="../assets/vietnamocr-logo.png" alt="Logo VietNamOCR Pro 3.5.1" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
           <div class="detail-app-titles">
-            <h1>VietNamOCR 3.5 Pro</h1>
-            <p class="detail-app-tagline">Chuyển đổi PDF sang Word (.doc) giữ nguyên thể thức 100% không tự ý sửa đổi câu chữ, tích hợp AI Neural OCR nhận diện tiếng Việt từ ảnh &amp; PDF scan</p>
+            <h1>VietNamOCR Pro 3.5.1</h1>
+            <p class="detail-app-tagline">Chuyển đổi PDF sang Word (.doc) giữ nguyên thể thức 100% không tự ý sửa đổi câu chữ, tích hợp AI Neural OCR nhận diện tiếng Việt từ ảnh &amp; PDF scan và gửi trực tiếp sang VP360 Smart Office</p>
             <div class="detail-badges-row">
-              <span class="card-version">v4.0 Pro Ultimate (Bản Cao Nhất)</span>
+              <span class="card-version">v3.5.1 (Stable)</span>
               <span class="badge-tag badge-platform">Windows 10/11 x64</span>
               <span class="badge-tag badge-featured">PDF Sang Word Giữ Nguyên Thể Thức 1:1</span>
               <span style="font-size: 0.82rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                11/2026
+                12/2026
               </span>
             </div>
           </div>
         </div>
 
         <div class="detail-download-actions">
-          <a href="../downloads/VietNamOCR-Setup-3.5.0-x64.zip" class="btn-glass-primary" style="padding: 15px 26px; font-size: 1.02rem; border-radius: 999px;" onclick="return openOcrDownloadTerms(event, '../downloads/VietNamOCR-Setup-3.5.0-x64.zip', 'VietNamOCR-Setup-3.5.0-x64.zip', 'VietNamOCR 3.5 Pro (Bản nén .ZIP chuẩn — Giải nén để cài đặt)')">
+          <a href="../downloads/VietNamOCR-Setup-3.5.1-x64.zip" class="btn-glass-primary" style="padding: 15px 26px; font-size: 1.02rem; border-radius: 999px;" onclick="return openOcrDownloadTerms(event, '../downloads/VietNamOCR-Setup-3.5.1-x64.zip', 'VietNamOCR-Setup-3.5.1-x64.zip', 'VietNamOCR 3.5 Pro (Bản nén .ZIP chuẩn — Giải nén để cài đặt)')">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Tải VietNamOCR-Setup-3.5.0-x64.zip</span>
+            <span>Tải VietNamOCR-Setup-3.5.1-x64.zip</span>
           </a>
           <div class="detail-dl-meta">
             Tải dạng tệp nén <strong>.ZIP</strong> (giải nén bình thường) · Hỗ trợ PDF 2 Lớp &amp; Word 1:1
@@ -100,7 +101,7 @@
     </div>
 
     <!-- ===================================================================
-         LIVE INTERACTIVE SOFTWARE: VIETNAMOCR 4.0 PRO ULTIMATE STUDIO
+         LIVE INTERACTIVE SOFTWARE: VIETNAMOCR PRO 3.5.0 STUDIO
          =================================================================== -->
     <section id="liveStudio" class="studio-box" style="scroll-margin-top: 90px;">
       <div class="studio-topbar">
@@ -110,7 +111,7 @@
             <span class="win-dot yellow"></span>
             <span class="win-dot green"></span>
           </div>
-          <span style="font-weight: 800; font-size: 1rem;">VietNamOCR 3.5 Pro · Chuyển PDF Sang Word Giữ Nguyên Thể Thức 1:1</span>
+          <span style="font-weight: 800; font-size: 1rem;">VietNamOCR Pro 3.5.1 · Chuyển PDF Sang Word Giữ Nguyên Thể Thức 1:1</span>
         </div>
 
         <div class="studio-tabs" style="align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -497,8 +498,8 @@
         <div class="feature-glass-card" style="border-left: 4px solid #6443ff;">
           <h3 class="feature-title">Quy Trình Giải Nén, Cài Đặt &amp; Chuyển PDF Sang Word / PDF 2 Lớp</h3>
           <ol style="margin: 10px 0 0 20px; padding: 0; color: var(--text-secondary); line-height: 1.9; font-size: 0.95rem;">
-            <li>Bấm nút <strong>"Tải VietNamOCR-Setup-3.5.0-x64.zip"</strong>, đọc và tích chọn đồng ý <strong>Điều khoản sử dụng</strong> để tải tệp nén về máy.</li>
-            <li>Nhấn chuột phải vào tệp <code>VietNamOCR-Setup-3.5.0-x64.zip</code> → chọn <strong>Extract All... (Giải nén)</strong> ra thư mục bình thường.</li>
+            <li>Bấm nút <strong>"Tải VietNamOCR-Setup-3.5.1-x64.zip"</strong>, đọc và tích chọn đồng ý <strong>Điều khoản sử dụng</strong> để tải tệp nén về máy.</li>
+            <li>Nhấn chuột phải vào tệp <code>VietNamOCR-Setup-3.5.1-x64.zip</code> → chọn <strong>Extract All... (Giải nén)</strong> ra thư mục bình thường.</li>
             <li>Nhấp đúp tệp <code>VietNamOCR-Setup-3.5.0-x64.exe</code> vừa giải nén và nhấn <strong>"Cài Đặt Ngay"</strong>.</li>
             <li>Trong phần mềm: Chọn Ảnh / PDF để nhận diện Tiếng Việt (Tesseract v5 LSTM), giữ nguyên thể thức 2 cột NĐ 30 / 05-HD/VPTW và xuất <strong>Word (.doc)</strong> hoặc <strong>PDF 2 Lớp (Searchable PDF)</strong>.</li>
           </ol>
@@ -509,7 +510,32 @@
       </div>
     </section>
 
+    <!-- KẾT NỐI AN TOÀN SANG VP360 SMART OFFICE (DOCUMENT EXCHANGE CONTRACT v1.0) -->
+    <section class="features-box" id="ocrToVp360Bridge" style="margin-top:20px;border-left:4px solid #0284c7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h3 style="margin:0 0 4px;color:#38bdf8;font-size:1.05rem;">🔗 Kết Nối Hệ Sinh Thái Software Hub: VietNamOCR Pro → VP360 Smart Office</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Chuyển nội dung văn bản OCR hiện tại sang <strong>VP360 Smart Office</strong> để kiểm tra chính tả, rà soát thể thức 05-HD/VPTW &amp; NĐ 30/2020 hoặc lưu sổ công văn (có bước xác nhận trước khi áp dụng).</p>
+        </div>
+        <button type="button" id="btnSendOcrToVp360" class="btn-tool primary" style="background:#0284c7;color:#fff;border:none;padding:9px 16px;font-weight:700;">🚀 Chuyển kết quả OCR sang VP360</button>
+      </div>
+    </section>
+
   </main>
+  <script src="../js/vp360-exchange.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btnSendOcrToVp360');
+      if (!btn || !window.SoftwareHubExchange) return;
+      btn.addEventListener('click', async () => {
+        const textEl = document.getElementById('ocrResultText') || document.querySelector('textarea');
+        const txt = textEl ? (textEl.value || textEl.textContent || '').trim() : '';
+        if (!txt) { alert('Chưa có văn bản OCR để chuyển sang VP360. Hãy nhận dạng tài liệu trước.'); return; }
+        await window.SoftwareHubExchange.sendToVp360({ sourceProduct: 'vietnam-ocr', sourceFile: 'ocr-output.txt', ocrText: txt, confidence: null });
+        window.location.href = './vp360.html?from=vietnam-ocr';
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="app-container">
@@ -525,7 +551,7 @@
         <div class="footer-links">
           <a href="../index.html">Trang chủ</a>
           <a href="../index.html#productsSection">Phần mềm</a>
-          <a href="./vbtm-pro.html">VBTM Pro v3.6.0</a>
+          <a href="./vp360.html">VP360 Smart Office</a>
         </div>
       </div>
     </div>
@@ -613,6 +639,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/vbtm-security.js?v=400"></script>
   <script src="../js/vietnamese-dictionary.js"></script>
   <script src="../js/ocr-docx-exporter.js?v=380"></script>
   <script src="../js/ocr-table-grid.js?v=380"></script>

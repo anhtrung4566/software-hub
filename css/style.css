@@ -4,7 +4,7 @@
    Theme: High-Tech Cyber & Intelligence Portal + Integrated Web Studios
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Local-first system fonts (removed external Google Fonts @import for zero-leakage offline security) */
 
 :root {
   /* Party Flag Red & Gold Theme (Giao Diện Đỏ - Vàng Cờ Đảng Trang Trọng) */

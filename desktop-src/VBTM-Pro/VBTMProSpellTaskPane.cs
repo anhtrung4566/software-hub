@@ -1204,8 +1204,19 @@ namespace VBTMProSuite
         {
             List<DocumentTextSegment> segs = new List<DocumentTextSegment>();
             if (string.IsNullOrEmpty(docxPath) || !File.Exists(docxPath)) return segs;
+            const int MaxZipEntries = 2000;
+            const long MaxTotalUncompressedBytes = 100L * 1024L * 1024L;
             using (System.IO.Compression.ZipArchive zip = System.IO.Compression.ZipFile.OpenRead(docxPath))
             {
+                if (zip.Entries.Count > MaxZipEntries)
+                    throw new InvalidDataException("DOCX bị từ chối: số tệp nén (" + zip.Entries.Count + ") vượt giới hạn an toàn " + MaxZipEntries + " (Zip Bomb Guard).");
+                long totalUncompressed = 0;
+                foreach (System.IO.Compression.ZipArchiveEntry e in zip.Entries)
+                {
+                    if (e.Length < 0 || totalUncompressed > MaxTotalUncompressedBytes - e.Length)
+                        throw new InvalidDataException("DOCX bị từ chối: tổng dung lượng giải nén vượt 100MB (Zip Bomb Guard).");
+                    totalUncompressed += e.Length;
+                }
                 foreach (System.IO.Compression.ZipArchiveEntry entry in zip.Entries)
                 {
                     string name = entry.FullName.Replace('\\', '/').ToLowerInvariant();
@@ -1217,7 +1228,18 @@ namespace VBTMProSuite
                     if (!isDoc && !isHdr && !isFtr && !isFtn) continue;
 
                     System.Xml.XmlDocument xdoc = new System.Xml.XmlDocument();
-                    using (Stream s = entry.Open()) xdoc.Load(s);
+                    xdoc.XmlResolver = null;
+                    System.Xml.XmlReaderSettings xrs = new System.Xml.XmlReaderSettings
+                    {
+                        DtdProcessing = System.Xml.DtdProcessing.Prohibit,
+                        XmlResolver = null,
+                        MaxCharactersInDocument = 15 * 1024 * 1024
+                    };
+                    using (Stream s = entry.Open())
+                    using (System.Xml.XmlReader xr = System.Xml.XmlReader.Create(s, xrs))
+                    {
+                        xdoc.Load(xr);
+                    }
                     System.Xml.XmlNamespaceManager ns = new System.Xml.XmlNamespaceManager(xdoc.NameTable);
                     ns.AddNamespace("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
 

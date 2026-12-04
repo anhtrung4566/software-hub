@@ -1,0 +1,50 @@
+﻿{
+    "product":  "VP360 – Hệ sinh thái văn phòng thông minh",
+    "version":  "4.1.0-rc.2",
+    "branch":  "feature/vp360-4.1-smart-office",
+    "status":  "READY_FOR_OWNER_UAT",
+    "authenticode":  "UNSIGNED",
+    "outlookIncluded":  false,
+    "offlineDependenciesType":  "APPLICATION_VENDOR_LIBS_ONLY (Node.js/Python/WebView2/Ollama NOT bundled)",
+    "previousArtifactsPreserved":  [
+                                       "3.6.0",
+                                       "4.0.0-rc.6",
+                                       "4.0.0-rc.7",
+                                       "4.0.0-rc.8",
+                                       "4.0.0-rc.9",
+                                       "4.1.0-rc.1"
+                                   ],
+    "generatedAt":  "2026-12-04T14:43:08.6349945+07:00",
+    "artifacts":  [
+                      {
+                          "file":  "VP360-Setup-4.1.0-rc.2.exe",
+                          "sizeBytes":  701952,
+                          "sha256":  "3a0439c50be5d7137c375f494903f293e4f2d881c9a20fb430023b84f770e4c5"
+                      },
+                      {
+                          "file":  "VP360-Setup-4.1.0-rc.2.zip",
+                          "sizeBytes":  228792,
+                          "sha256":  "6ed11780e82b12237c367f94cb26d26336906aded7e9049d471d15a9ea20d620"
+                      },
+                      {
+                          "file":  "VP360-Portable-4.1.0-rc.2.zip",
+                          "sizeBytes":  1407895,
+                          "sha256":  "ef0fe24eda806f975a8beb8753e0f22fd81b93c19cef2eb110a61200673ecfca"
+                      },
+                      {
+                          "file":  "VP360-Office-Addins-4.1.0-rc.2.zip",
+                          "sizeBytes":  103848,
+                          "sha256":  "64ce3f311d0307b4256aa0a5aff4e8a3f1f2b6fba84c58fa343185b5c7c32afa"
+                      },
+                      {
+                          "file":  "VP360-WPS-Integration-4.1.0-rc.2.zip",
+                          "sizeBytes":  10929,
+                          "sha256":  "9814ada8351ff577351de55cff4219887f6b69752bf74f39b51b58e6a0dde443"
+                      },
+                      {
+                          "file":  "VP360-Offline-Dependencies-4.1.0-rc.2.zip",
+                          "sizeBytes":  661516,
+                          "sha256":  "b8207ede0b0d83c1e3118fabdc02c04167d012e6e9fb70207a553da3355f8f4e"
+                      }
+                  ]
+}

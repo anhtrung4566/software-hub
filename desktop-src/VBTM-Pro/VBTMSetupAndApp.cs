@@ -15,20 +15,25 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VBTM Pro 3.6.0 - Chuan Hoa Van Ban Dang Uy, UBND & CAND (Offline Edition)")]
-[assembly: AssemblyDescription("Bo cong cu Chuan Hoa The Thuc Van Ban Nghi dinh 30, Huong dan 05-HD/VPTW, Quy chuan CAND, Tao QR & Soat Loi Chinh Ta AI Offline cho Microsoft Word")]
-[assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VBTM Pro 3.6.0")]
-[assembly: AssemblyVersion("3.6.0.0")]
-[assembly: AssemblyFileVersion("3.6.0.0")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.1.0-rc.4)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.1.0-rc.4: Red & Gold Design System, CI Secret Scan Clean, Node 22.5+ Runtime Sync, WPS & Offline Bundles, SQLite v2")]
+[assembly: AssemblyCompany("Software Hub · VP360 Smart Office")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.1.0-rc.4")]
+[assembly: AssemblyVersion("4.1.0.4")]
+[assembly: AssemblyFileVersion("4.1.0.4")]
+[assembly: AssemblyInformationalVersion("4.1.0-rc.4")]
 
 namespace VBTMProSuite
 {
     static class Program
     {
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
+
         [STAThread]
         static void Main(string[] args)
         {
+            try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -69,6 +74,85 @@ namespace VBTMProSuite
                 else if (a.Equals("--bench-desktop-ai", StringComparison.OrdinalIgnoreCase))
                 {
                     RunDesktopBenchmark();
+                    return;
+                }
+                else if (a.Equals("--test-reminder-popup", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string outPng = args[++idx];
+                    var dummyHost = new Form { ShowInTaskbar = false, Opacity = 0, Size = new Size(10, 10) };
+                    var remSvc = new Vp360ReminderService(dummyHost, null);
+                    var pop = remSvc.CreateReminderPopupForm("REM-UAT-LIVE", "TASK-UAT-1", "Bạn có nhiệm vụ cần xử lý. (Privacy Mode · Chế độ bảo mật thông báo VP360)");
+                    pop.Shown += (s, e) =>
+                    {
+                        var t = new System.Windows.Forms.Timer { Interval = 500 };
+                        t.Tick += (ts, te) =>
+                        {
+                            t.Stop();
+                            using (var bmp = new Bitmap(pop.Width, pop.Height))
+                            {
+                                pop.DrawToBitmap(bmp, new Rectangle(0, 0, pop.Width, pop.Height));
+                                bmp.Save(outPng, ImageFormat.Png);
+                            }
+                            pop.Close();
+                            remSvc.Dispose();
+                        };
+                        t.Start();
+                    };
+                    Application.Run(pop);
+                    return;
+                }
+                else if (a.Equals("--v4-hub", StringComparison.OrdinalIgnoreCase))
+                {
+                    Application.Run(new VbtmDocxProHubForm());
+                    return;
+                }
+                else if (a.Equals("--desktop-capture", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string capDir = args[++idx];
+                    var f = new MainStudioForm();
+                    f.StartPosition = FormStartPosition.Manual;
+                    f.Location = new Point(0, 0);
+                    f.Size = new Size(1366, 768);
+                    f.Shown += (s, e) =>
+                    {
+                        var t = new System.Windows.Forms.Timer { Interval = 1600 };
+                        t.Tick += (ts, te) =>
+                        {
+                            t.Stop();
+                            try
+                            {
+                                Directory.CreateDirectory(capDir);
+                                Action<string, string> snap = (view, fname) =>
+                                {
+                                    if (f.UnifiedWorkspace != null) f.UnifiedWorkspace.NavigateTo(view);
+                                    Application.DoEvents();
+                                    System.Threading.Thread.Sleep(450);
+                                    Application.DoEvents();
+                                    using (var bmp = new Bitmap(f.Width, f.Height))
+                                    {
+                                        f.DrawToBitmap(bmp, new Rectangle(0, 0, f.Width, f.Height));
+                                        bmp.Save(Path.Combine(capDir, fname), ImageFormat.Png);
+                                    }
+                                };
+                                snap("overview", "rc8_desktop_overview_1366x768.png");
+                                snap("docs", "rc8_desktop_docs_sqlite_1366x768.png");
+                                snap("knowledge", "rc8_desktop_knowledge_rag_1366x768.png");
+                                snap("security", "rc8_desktop_security_policy_1366x768.png");
+                                if (f.UnifiedWorkspace != null) f.UnifiedWorkspace.ToggleTheme();
+                                snap("overview", "rc8_desktop_overview_light_1366x768.png");
+                            }
+                            catch (Exception ex)
+                            {
+                                File.WriteAllText(Path.Combine(capDir, "capture_error.txt"), ex.ToString());
+                            }
+                            finally
+                            {
+                                f.Close();
+                            }
+                        };
+                        t.Start();
+                    };
+                    Application.Run(f);
                     return;
                 }
                 else if (a.Equals("--page-setup-word", StringComparison.OrdinalIgnoreCase))
@@ -170,6 +254,73 @@ namespace VBTMProSuite
                     sbTest.AppendLine(string.Format("ELAPSED_MS={0} | SEGMENTS={1} | COUNT={2}", sw.ElapsedMilliseconds, segs.Count, found.Count));
                     foreach (var it in found) sbTest.AppendLine(string.Format("[{0}] {1} -> {2} [{3}] ({4})", it.Location, it.Wrong, it.Suggest, it.Badge, it.Reason));
                     File.WriteAllText(outPath, sbTest.ToString(), new UTF8Encoding(false));
+                    return;
+                }
+                else if (a.Equals("--audit-docx", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string docxFile = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_audit_docx.json");
+                    VbtmDocxStructuralAuditor.AuditDocxToJson(docxFile, outJson);
+                    return;
+                }
+                else if (a.Equals("--batch-audit-dir", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
+                {
+                    string targetDir = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_batch_audit.json");
+                    VbtmDocxStructuralAuditor.BatchAuditDirectoryToJson(targetDir, outJson);
+                    return;
+                }
+                else if (a.Equals("--normalize-docx", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string inDocx = args[++idx];
+                    string outDocx = args[++idx];
+                    bool dryRun = false;
+                    string backupDir = null;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_normalize_docx.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--backup-dir", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) backupDir = args[++k];
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.NormalizeDocx(inDocx, outDocx, dryRun, backupDir), outJson);
+                    return;
+                }
+                else if (a.Equals("--batch-normalize-dir", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string inDir = args[++idx];
+                    string outDir = args[++idx];
+                    bool dryRun = false;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_batch_normalize.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.BatchNormalizeDirectory(inDir, outDir, dryRun), outJson);
+                    return;
+                }
+                else if (a.Equals("--compare-docx", StringComparison.OrdinalIgnoreCase) && idx + 2 < args.Length)
+                {
+                    string docA = args[++idx];
+                    string docB = args[++idx];
+                    string outJson = (idx + 1 < args.Length && !args[idx + 1].StartsWith("--")) ? args[++idx] : Path.Combine(Path.GetTempPath(), "vbtm_compare_docx.json");
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.CompareDocx(docA, docB), outJson);
+                    return;
+                }
+                else if (a.Equals("--mailmerge", StringComparison.OrdinalIgnoreCase) && idx + 3 < args.Length)
+                {
+                    string tplDocx = args[++idx];
+                    string csvFile = args[++idx];
+                    string outDir = args[++idx];
+                    bool dryRun = false;
+                    string outJson = Path.Combine(Path.GetTempPath(), "vbtm_mailmerge.json");
+                    for (int k = idx + 1; k < args.Length; k++)
+                    {
+                        if (args[k].Equals("--dry-run", StringComparison.OrdinalIgnoreCase)) dryRun = true;
+                        else if (args[k].Equals("--out-json", StringComparison.OrdinalIgnoreCase) && k + 1 < args.Length) outJson = args[++k];
+                    }
+                    VbtmDocxProTools.WriteJson(VbtmDocxProTools.MailMergeDocxCsv(tplDocx, csvFile, outDir, dryRun), outJson);
                     return;
                 }
                 else if (a.Equals("--insert-tpl", StringComparison.OrdinalIgnoreCase) && idx + 1 < args.Length)
@@ -392,7 +543,7 @@ namespace VBTMProSuite
                 // T7: Invalid API key
                 try
                 {
-                    AiWordAssistantForm.CallOnlineAiDirect(0, "gemini-2.5-flash", "AIzaInvalidTestKey0000000000000000000", "Trả lời OK", "test", false);
+                    AiWordAssistantForm.CallOnlineAiDirect(0, "gemini-2.5-flash", "INVALID_TEST_KEY_NOT_A_SECRET", "Trả lời OK", "test", false);
                     report.AppendLine("[FAIL] T07-InvalidKey: unexpectedly succeeded");
                 }
                 catch (Exception ex7)
@@ -5778,6 +5929,7 @@ namespace VBTMProSuite
     // =========================================================================
     public class MainStudioForm : Form
     {
+        public VbtmUnifiedWorkspaceController UnifiedWorkspace { get; private set; }
         private ComboBox cboTemplate;
         private TextBox txtGovOrg, txtIssueOrg, txtDocNum, txtLocation, txtDocType, txtSubject, txtSignerTitle, txtSignerName, txtQrContent;
         private RichTextBox txtBody;
@@ -6088,6 +6240,10 @@ namespace VBTMProSuite
             btnAiMgr.Click += (s, e) => { if (pnlAiDock != null) pnlAiDock.Visible = true; RefreshDesktopOllamaModelsAsync(); };
             aiRibbonBar.Controls.Add(btnAiMgr);
 
+            Button btnV4Hub = CreateToolChip("🚀 Trung Tâm 4.0 (DOCX Pro · RAG)", "Mở Trung Tâm Nghiệp Vụ VBTM Pro 4.0: Kiểm toán/Chuẩn hóa/So sánh/Mail Merge DOCX & SQLite RAG", Color.FromArgb(2, 132, 199));
+            btnV4Hub.Click += (s, e) => { using (var hub = new VbtmDocxProHubForm()) hub.ShowDialog(this); };
+            aiRibbonBar.Controls.Add(btnV4Hub);
+
             // THANH CÔNG CỤ THỂ THỨC VĂN BẢN (THAO TÁC THỰC TẾ + 05-HD/VPTW & NĐ 30 + HOÀN TÁC)
             FlowLayoutPanel formatRibbonBar = new FlowLayoutPanel
             {
@@ -6147,6 +6303,18 @@ namespace VBTMProSuite
             this.Controls.Add(aiRibbonBar);
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
+
+            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (4.1.0-RC.4)
+            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.1.0-rc.4)";
+            try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
+                this,
+                mainArea,
+                () => StandardizeAndFixAll(),
+                () => AuditFormatStandardDesktop(true),
+                () => { if (pnlAiDock != null) pnlAiDock.Visible = true; RefreshDesktopOllamaModelsAsync(); }
+            );
+            UnifiedWorkspace.AttachToMainStudio();
 
             this.Shown += (s, e) =>
             {

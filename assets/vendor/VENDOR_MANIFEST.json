@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "4.0.5",
+  "updatedAt": "2026-12-04",
+  "policy": "100% local vendored copies from official npm/jsDelivr pinned releases; ZERO CDN fallback in LOCAL_ONLY or Offline Lockdown.",
+  "libraries": [
+    {
+      "name": "mammoth.browser.min.js",
+      "package": "mammoth",
+      "version": "1.13.0",
+      "license": "BSD-2-Clause",
+      "fixesAdvisories": ["GHSA-rmjr-87wv-gf87 (CVE-2025-11849)", "GHSA-89qm-22qm-xf5h (CVE-2026-97151)"],
+      "sourceUrl": "https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js",
+      "sizeBytes": 405060,
+      "sha256": "92914a3708cfdf1e62cb553d1856a7fedab21da83d8ee82845de2f897b368cab"
+    },
+    {
+      "name": "pdf.min.mjs",
+      "package": "pdfjs-dist",
+      "version": "6.5.438",
+      "license": "Apache-2.0",
+      "fixesAdvisories": ["GHSA-wgrm-67xf-hhpq (CVE-2024-4367)", "GHSA-hq66-cqwq-w95j (CVE-2026-16633)"],
+      "sourceUrl": "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs",
+      "sizeBytes": 537769,
+      "sha256": "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42"
+    },
+    {
+      "name": "pdf.worker.min.mjs",
+      "package": "pdfjs-dist",
+      "version": "6.5.438",
+      "license": "Apache-2.0",
+      "fixesAdvisories": ["GHSA-wgrm-67xf-hhpq (CVE-2024-4367)", "GHSA-hq66-cqwq-w95j (CVE-2026-16633)"],
+      "sourceUrl": "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs",
+      "sizeBytes": 1327591,
+      "sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31"
+    },
+    {
+      "name": "qrcode.min.js",
+      "package": "qrcode-generator",
+      "version": "1.4.4",
+      "license": "MIT",
+      "fixesAdvisories": ["0 known CVEs/GHSAs"],
+      "sourceUrl": "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js",
+      "sizeBytes": 20387,
+      "sha256": "164fc2c1c9eaf0a03aa8dfdb855e82e41a5c6922fbad8bb3238116207e26bef7"
+    }
+  ]
+}

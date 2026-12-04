@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
@@ -6,9 +6,9 @@
            xsi:type="TaskPaneApp">
   <Id>9c1f4a20-3b7e-4e82-9a11-7d5c2b8f3001</Id>
   <Version>3.0.0.0</Version>
-  <ProviderName>VBTM Pro</ProviderName>
+  <ProviderName>VP360 Smart Office</ProviderName>
   <DefaultLocale>vi-VN</DefaultLocale>
-  <DisplayName DefaultValue="VBTM PRO AI FOR WORD"/>
+  <DisplayName DefaultValue="VP360 for Word"/>
   <Description DefaultValue="Trợ lý AI soạn thảo, rà soát chính tả và chuẩn hóa thể thức văn bản Đảng (05-HD/VPTW) &amp; Hành chính (NĐ 30/2020) trực tiếp trong Microsoft Word."/>
   <IconUrl DefaultValue="https://anhtrung4566.github.io/software-hub/desktop-src/VBTM-Pro/VBTM-Pro-logo.png"/>
   <HighResolutionIconUrl DefaultValue="https://anhtrung4566.github.io/software-hub/desktop-src/VBTM-Pro/VBTM-Pro-logo.png"/>
@@ -80,7 +80,7 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://anhtrung4566.github.io/software-hub/office-addins/VBTM.WordAddin/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="VBTM PRO AI FOR WORD"/>
+        <bt:String id="GetStarted.Title" DefaultValue="VP360 for Word"/>
         <bt:String id="CommandsGroup.Label" DefaultValue="VBTM PRO AI"/>
         <bt:String id="TaskpaneButton.Label" DefaultValue="VBTM PRO AI"/>
       </bt:ShortStrings>
@@ -91,3 +91,4 @@
     </Resources>
   </VersionOverrides>
 </OfficeApp>
+

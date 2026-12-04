@@ -33,7 +33,7 @@
     // 2. Đồng bộ khu vực VBTM PRO – MICROSOFT OFFICE INTEGRATION (nếu có container)
     const officeContainer = document.getElementById('vbtmUnifiedOfficeGrid');
     if (officeContainer && Array.isArray(cfg.officeIntegrations)) {
-      const colors = { Word: '#2563eb', Excel: '#059669', PowerPoint: '#ea580c', Outlook: '#0284c7' };
+      const colors = { Word: '#0284c7', Excel: '#059669', PowerPoint: '#1e3a8a' };
       officeContainer.innerHTML = cfg.officeIntegrations.map(item => `
         <div class="feature-glass-card" style="border-left: 4px solid ${colors[item.host] || '#b91c1c'};">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">

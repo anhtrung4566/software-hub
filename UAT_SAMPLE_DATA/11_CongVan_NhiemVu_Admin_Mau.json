@@ -1,0 +1,52 @@
+{
+  "schema": "vbtm-admin-4.0.3",
+  "docs": [
+    {
+      "id": "DOC-UAT-1",
+      "direction": "IN",
+      "docNumber": "101/UBND-VP",
+      "title": "Kế hoạch chuyển đổi số năm 2026 (Mẫu UAT)",
+      "issueDate": "2026-12-01",
+      "status": "Đang xử lý"
+    },
+    {
+      "id": "DOC-UAT-2",
+      "direction": "OUT",
+      "docNumber": "22-BC/ĐU",
+      "title": "Báo cáo sơ kết quý IV (Mẫu UAT)",
+      "issueDate": "2026-12-03",
+      "status": "Hoàn thành"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-UAT-1",
+      "title": "Tổng hợp báo cáo tháng 12 (Mẫu quá hạn)",
+      "owner": "Văn phòng",
+      "dueDate": "2026-11-30",
+      "status": "Chưa hoàn thành"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "EVT-UAT-1",
+      "date": "2026-12-07",
+      "session": "Sáng",
+      "time": "08:00",
+      "title": "Giao ban đầu tuần (Mẫu UAT)",
+      "chair": "Chủ tịch UBND",
+      "location": "Phòng họp A"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "HS-UAT-1",
+      "code": "HS-2026-UAT",
+      "title": "Hồ sơ Nghiệm thu VBTM Pro 4.0",
+      "retentionYears": 10,
+      "docIds": [
+        "DOC-UAT-1"
+      ]
+    }
+  ]
+}

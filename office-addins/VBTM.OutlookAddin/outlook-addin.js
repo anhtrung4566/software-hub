@@ -90,6 +90,27 @@
 
     btnCancel.addEventListener('click', () => window.VBTM_AICore.cancelActive());
     document.getElementById('btnInsertMailBody').addEventListener('click', () => insertIntoComposeBody(document.getElementById('txtMailOutput').value).catch(e => showAlert('err', e.message)));
+    const btnSaveTask = document.getElementById('btnSaveOutlookTask');
+    if (btnSaveTask) {
+      btnSaveTask.addEventListener('click', async () => {
+        const raw = document.getElementById('txtMailOutput').value.trim();
+        if (!raw) { showAlert('warn', 'Chưa có nội dung nhiệm vụ để lưu.'); return; }
+        const title = raw.split(/\r?\n/)[0].replace(/^[-*•\d.)\s]+/, '').slice(0, 140) || 'Nhiệm vụ từ Outlook';
+        if (!confirm('Xác nhận lưu nhiệm vụ sau vào Sổ Nhiệm vụ VBTM Pro (SQLite cục bộ)?\n\n' + title)) return;
+        try {
+          const resp = await fetch('http://127.0.0.1:8080/api/v4/admin/tasks', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: title, owner: 'Outlook Add-in', priority: 'Thường' })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+          showAlert('ok', 'Đã lưu nhiệm vụ vào VBTM Pro SQLite (ID: ' + (data.task && data.task.id ? data.task.id : 'OK') + ').');
+        } catch (err) {
+          showAlert('err', 'Không kết nối được VBTM Local Backend (127.0.0.1:8080): ' + err.message);
+        }
+      });
+    }
     document.getElementById('btnCopyMailOut').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(document.getElementById('txtMailOutput').value); showAlert('ok', 'Đã sao chép nội dung email.'); } catch (e) {}
     });

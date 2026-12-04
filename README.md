@@ -1,25 +1,44 @@
-# Kho Phần Mềm Chuyên Dụng · VBTM Pro & VietNamOCR 3.2 Pro
+# Software Hub — VP360 Smart Office & VietNamOCR Pro
 
-Cổng thông tin và ứng dụng Web/Desktop với giao diện **iOS 18 Liquid Glassmorphism** phục vụ công tác văn thư, lưu trữ của **Đảng ủy và Ủy ban nhân dân phường**, bao gồm 2 phần mềm cốt lõi:
+Hệ sinh thái phần mềm văn phòng thông minh & số hóa tài liệu tiếng Việt chuẩn **Đỏ – Vàng** (`#8B0000`, `#B91C1C`, `#650B0B`, `#D4A017`, `#FFD700`), phục vụ công tác văn thư, tham mưu, tổng hợp và lưu trữ hồ sơ hành chính theo **Hướng dẫn 05-HD/VPTW** và **Nghị định 30/2020/NĐ-CP**.
 
-1. **VBTM Pro 2.2.4** (`/products/vbtm-pro.html`):
-   - Chuẩn hóa thể thức văn bản hành chính của **Ủy ban nhân dân phường** theo **Nghị định 30/2020/NĐ-CP** và văn bản của **Đảng ủy phường** theo **Hướng dẫn số 05-HD/VPTW**.
-   - Tạo và chèn **Mã QR động** xác thực văn bản trực tiếp.
-   - **Soát lỗi chính tả & thẩm định thể thức AI ngoại tuyến 100%**.
-   - Xem trước trang A4 thời gian thực, chuẩn hóa trực tiếp cửa sổ Word đang mở và **Xuất ra file Microsoft Word (`.doc`)**.
+- **Website (GitHub Pages):** https://anhtrung4566.github.io/software-hub/
+- **Single Source of Truth Manifest:** [`data/software-hub-manifest.json`](./data/software-hub-manifest.json)
+- **Trung tâm Tải xuống (SHA-256):** [`downloads.html`](./downloads.html)
 
-2. **VietNamOCR 3.2 Pro** (`/products/vietnam-ocr.html`):
-   - Nhận diện chữ Tiếng Việt từ hình ảnh (`PNG`, `JPG`, `WEBP`, `BMP`, `TIF`) và tài liệu `PDF` scan phục vụ lưu trữ hồ sơ Đảng ủy & UBND phường.
-   - Xoay trang, tăng tương phản làm rõ chữ scan mờ, tự động sửa lỗi dấu câu và khoảng trắng tiếng Việt.
-   - **Bóc tách & Nối bảng biểu đa trang (Multi-page Table Merge)**.
-   - Đồng bộ chỉnh sửa trực tiếp và **Xuất ra Microsoft Word (`.doc`) & Microsoft Excel (`.xls`)**.
+---
 
-## Cấu trúc thư mục
+## Hai Sản Phẩm Cốt Lõi
 
-- `index.html` — Trang chủ Software Hub
-- `products/vbtm-pro.html` — Trang chi tiết & Phần mềm VBTM Pro Studio
-- `products/vietnam-ocr.html` — Trang chi tiết & Phần mềm VietNamOCR 3.2 Studio
-- `css/style.css` — Hệ thống giao diện kính trong suốt iOS 18 (Dark/Light Mode)
-- `js/main.js`, `js/vbtm-app.js`, `js/ocr-app.js` — Mã nguồn xử lý giao diện và 2 phần mềm
-- `downloads/` — Bộ cài đặt Windows Native (`.exe`) và gói nén (`.zip`)
-- `desktop-src/` — Mã nguồn C# Windows Forms & Word VBA Macro (`.bas`)
+### 1. VP360 Smart Office — `4.1.0-rc.4` (Release Candidate, kế thừa VBTM Pro)
+- **Trang sản phẩm & Web Studio:** [`products/vp360.html`](./products/vp360.html) (giữ tương thích URL cũ [`products/vbtm-pro.html`](./products/vbtm-pro.html))
+- **Bản ổn định lịch sử (Stable Legacy):** `VBTM Pro 3.6.0` (được bảo toàn nguyên vẹn trong `downloads/`)
+- **Tính năng chính:**
+  - Chuẩn hóa thể thức **05-HD/VPTW** & **Nghị định 30/2020/NĐ-CP**, kho **84 mẫu văn bản**, tạo mã QR **ISO/IEC 18004**.
+  - Kiểm tra chính tả tiếng Việt **6 tầng Offline** (Unicode NFC, Từ điển âm tiết/từ ghép, Ngữ cảnh thống kê, Bảo vệ thực thể & Ollama AI nội bộ).
+  - Cơ sở dữ liệu **SQLite v2 dùng chung** (nâng cấp không mất dữ liệu từ VBTM Pro 4.0 sang VP360).
+  - Bảng **Kanban**, **Lịch âm dương UTC+7**, **Tác vụ định kỳ**, **KPI & Xuất báo cáo thật (DOCX / XLSX / PDF / CSV)**, **Kiểm tra chính tả Excel**, **Đọc số tiền tiếng Việt BigInt**, **Bảo vệ chữ ký số**, **Chuyển tài liệu từ VietNamOCR Pro**.
+  - **3 Microsoft Office Add-ins (38 tác vụ):** `VP360 for Word` (19 tác vụ), `VP360 for Excel` (11 tác vụ), `VP360 for PowerPoint` (8 tác vụ). Không bao gồm Outlook Add-in trong các bản phát hành VP360 mới.
+
+### 2. VietNamOCR Pro — `3.5.1` (Stable)
+- **Trang sản phẩm & Web Studio:** [`products/vietnam-ocr.html`](./products/vietnam-ocr.html)
+- **Tính năng chính:**
+  - Chuyển đổi PDF & ảnh scan tiếng Việt (`PNG`, `JPG`, `WEBP`, `BMP`, `TIF`, `PDF`) sang **Word (`.doc`)**, **Excel (`.xls`)** và **PDF 2 lớp (Searchable PDF)** giữ nguyên thể thức **1:1**.
+  - AI Neural OCR đa tầng (Tesseract v5 LSTM `tessdata_best`), tự động nối dòng, bóc tách bảng biểu đa trang.
+  - Kết nối trực tiếp sang **VP360 Smart Office** qua **Document Exchange Contract v1.0** (`/api/v4/exchange/*`) để soát lỗi, kiểm tra thể thức và vào Sổ công văn mà không cần cài đặt thêm công cụ trung gian.
+
+---
+
+## Cấu Trúc Dự Án
+
+- `index.html` — Trang chủ Software Hub (Đỏ – Vàng, đồng bộ từ manifest)
+- `downloads.html` — Trung tâm Tải xuống chính thức kèm mã kiểm tra SHA-256
+- `data/software-hub-manifest.json` — Nguồn sự thật duy nhất (Single Source of Truth) về phiên bản & bộ cài
+- `products/vp360.html` — VP360 Smart Office Web Studio
+- `products/vietnam-ocr.html` — VietNamOCR Pro 3.5.1 Web Studio
+- `css/vp360-theme.css` — Hệ thống thiết kế Đỏ – Vàng thống nhất (Light/Dark Mode)
+- `desktop-src/VBTM-Pro/` — Mã nguồn C# Windows Forms Desktop & Setup cho VP360 Smart Office
+- `desktop-src/VietNamOCR-Pro/` — Mã nguồn C# Windows Forms Desktop & Setup cho VietNamOCR Pro
+- `office-addins/` — 3 Office Add-ins (Word, Excel, PowerPoint) & Local AI Gateway (`VBTM.Backend`)
+- `tools/` — Lõi SQLite v2, API cục bộ `/api/v4/*`, Engines 4.1 & KPI Exporter
+- `tests/` — Bộ kiểm thử tự động & Cổng kiểm soát đồng bộ phiên bản (`test_version_consistency_gate.js`)

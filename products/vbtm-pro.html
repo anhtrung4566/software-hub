@@ -7,12 +7,14 @@
   <meta name="description" content="Phần mềm & Add-in Microsoft Word chuẩn hóa thể thức văn bản của Đảng ủy và Ủy ban nhân dân phường theo Nghị định 30/2020/NĐ-CP và Hướng dẫn số 05-HD/VPTW, tạo mã QR thật (ISO 18004) và soát lỗi chính tả AI.">
   <link rel="icon" type="image/png" href="../desktop-src/VBTM-Pro/VBTM-Pro-logo.png">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Thư viện đọc trực tiếp file Word .docx thực tế (Mammoth.js) & file PDF đa trang (PDF.js) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
-  <!-- Thư viện tạo mã QR chuẩn quốc tế ISO/IEC 18004 quét được bằng mọi điện thoại/Zalo -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <!-- Thư viện đọc trực tiếp Word .docx (Mammoth 1.13.0), PDF (PDF.js 6.5.438 ESM) & QR (1.4.4) — Nạp 100% cục bộ từ assets/vendor/, KHÔNG gọi CDN ngoài -->
+  <script src="../assets/vendor/mammoth.browser.min.js"></script>
+  <script type="module">
+    import * as pdfjsLib from '../assets/vendor/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.mjs';
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="../assets/vendor/qrcode.min.js"></script>
 </head>
 <body>
 
@@ -52,6 +54,7 @@
   </header>
 
   <main class="app-container">
+    <div id="vp360UpgradeBanner" style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1.5px solid #38bdf8;color:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><span>🚀 <strong>VBTM Pro</strong> đã chính thức nâng cấp thương hiệu thành <strong>VP360 – Hệ sinh thái văn phòng thông minh</strong> (<em>Một nền tảng – Toàn diện nghiệp vụ văn phòng</em>). Đường dẫn cũ vẫn hoạt động bình thường.</span><a href="./vp360.html" class="btn-tool primary" style="text-decoration:none;background:#0284c7;color:#fff;border:none;padding:7px 14px;">Chuyển sang VP360 ngay →</a></div>
     
     <!-- Hero Detail Box -->
     <div class="detail-hero-box">
@@ -150,18 +153,40 @@
       </div>
 
       <div class="studio-body" id="vbtmStudioApp">
-        <!-- THANH ĐIỀU HƯỚNG 11 PHÂN HỆ VBTM PRO 3.0 ULTIMATE -->
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(250,204,21,0.28);">
-          <button type="button" class="btn-tool primary v3-nav-btn active" data-mod="all" onclick="VbtmPro30.switchModule('all')">🏠 Toàn bộ</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="draft" onclick="VbtmPro30.switchModule('draft')">📝 Soạn thảo</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="ai" onclick="VbtmPro30.switchModule('ai')">🤖 Trợ lý AI</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="spell" onclick="VbtmPro30.switchModule('spell')">✅ Kiểm tra chính tả</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="pdf" onclick="window.location.href='./vietnam-ocr.html'">📑 PDF &amp; OCR</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="qr" onclick="VbtmPro30.switchModule('qr')">📱 Mã QR</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="library" onclick="VbtmPro30.switchModule('library')">📚 Thư viện &amp; Căn cứ</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="history" onclick="VbtmPro30.switchModule('history')">🕒 Lịch sử tài liệu</button>
-          <button type="button" class="btn-tool v3-nav-btn" data-mod="settings" onclick="VbtmPro30.switchModule('settings')">⚙ Cài đặt AI</button>
+        <!-- THANH ĐIỀU HƯỚNG THỐNG NHẤT 5 NHÓM NGHIỆP VỤ — VBTM PRO 4.0.0-RC.7 -->
+        <div id="vbtmUnifiedNavRoot" style="margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.88);border:1.5px solid rgba(56,189,248,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.28);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.2);">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#0ea5e9;color:#082f49;font-weight:800;font-size:11px;letter-spacing:0.3px;">VBTM PRO 4.0.0-RC.7 · UNIFIED STUDIO</span>
+              <span id="vbtmRuntimeModeBadge" style="font-size:0.78rem;padding:3px 10px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;">Đang kiểm tra môi trường...</span>
+            </div>
+            <div id="v4StatusBadge" style="font-size:0.78rem;padding:4px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#93c5fd;"></div>
+          </div>
+
+          <!-- 5 Nhóm điều hướng chính -->
+          <div id="vbtmPrimaryNavGroups" role="tablist" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="overview" style="font-weight:700;">🏠 1. Tổng quan</button>
+            <button type="button" class="btn-tool primary vbtm-group-btn active" data-group="doc" style="font-weight:700;">📝 2. Xử lý văn bản</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="office" style="font-weight:700;">🗂️ 3. Nghiệp vụ văn phòng</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="ai" style="font-weight:700;">🤖 4. Công cụ thông minh</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="system" style="font-weight:700;">⚙️ 5. Hệ thống &amp; Bảo mật</button>
+          </div>
+
+          <!-- Thanh chức năng con theo từng nhóm -->
+          <div id="vbtmSubNavBar" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;"></div>
+
+          <!-- Cảnh báo mất kết nối Local Backend (không fallback âm thầm) -->
+          <div id="vbtmBackendOfflineBanner" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(153,27,27,0.35);border:1px solid #ef4444;color:#fecaca;font-size:0.84rem;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="vbtmBackendOfflineMsg">⚠️ Mất kết nối Local Backend (SQLite). Dữ liệu nghiệp vụ chưa được ghi để tránh lệch giữa SQLite và trình duyệt.</span>
+            <button type="button" id="vbtmRetryBackendBtn" class="btn-tool" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;font-size:0.8rem;">↻ Thử kết nối lại Backend</button>
+          </div>
         </div>
+
+        <!-- VÙNG HIỂN THỊ TOÀN KHÔNG GIAN CHO CÁC PHÂN HỆ HỢP NHẤT 4.0 -->
+        <div id="vbtmUnifiedPanelHost" style="display:none;margin-bottom:14px;"></div>
+
+        <!-- VÙNG SOẠN THẢO & XỬ LÝ VĂN BẢN A4 CHÍNH (BẢO TOÀN 100% CHỨC NĂNG 3.6.0) -->
+        <div id="vbtmCoreEditorShell">
 
         <!-- THANH QUẢN LÝ NHIỀU TÀI LIỆU & KHÔI PHỤC BẢN NHÁP -->
         <div id="v3DraftRestoreBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(217,119,6,0.22);border:1px solid #f59e0b;margin-bottom:10px;flex-wrap:wrap;">
@@ -459,6 +484,7 @@
             </div>
           </div>
         </div>
+        </div><!-- /#vbtmCoreEditorShell -->
       </div>
     </section>
 
@@ -537,7 +563,7 @@
             <li>Mở Microsoft Word: Tab <strong>"VBTM Pro 3.6 (05-HD &amp; NĐ30)"</strong> sẽ xuất hiện ngay trên thanh Ribbon.</li>
           </ol>
           <div style="font-size: 0.80rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7; word-break: break-all;">
-            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VBTM-Setup-3.6.0.zip</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">1b3a2ef46cf98f7ac2969a4fd2899bcc90e621f3afa39f9968d0e45ed2e2d128</code><br/>
+            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VBTM-Setup-3.6.0.zip</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054</code><br/>
             <strong>Bộ cài thống nhất Office Add-ins v3.6.0:</strong> <code>VBTM-Pro-Unified-Setup.exe</code> — SHA256: <code>4965ea35dfb3babdc79fa74bf62a5ef1448831758d43247cd3b08aba154bc234</code>
           </div>
 
@@ -684,6 +710,11 @@
   </div>
 
   <script src="../js/main.js"></script>
+  <script src="../js/vbtm-security.js?v=407"></script>
+  <script src="../js/vbtm-rule-engine.js?v=407"></script>
+  <script src="../js/vbtm-document-pro.js?v=407"></script>
+  <script src="../js/vbtm-report-admin.js?v=407"></script>
+  <script src="../js/vbtm-v4-workspace.js?v=407"></script>
   <script src="../js/vietnamese-dictionary.js"></script>
   <script src="../js/vbtm-ai-service.js"></script>
   <script src="../js/vbtm-spell-engine.js"></script>
@@ -695,3 +726,4 @@
   <script src="../js/vbtm-ecosystem-sync.js"></script>
 </body>
 </html>
+

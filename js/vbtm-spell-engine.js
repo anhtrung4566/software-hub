@@ -30,6 +30,9 @@
     { wrong: 'kiểm xoát', suggest: 'kiểm soát', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.99 },
     { wrong: 'rà xoát', suggest: 'rà soát', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.99 },
     { wrong: 'sâu xát', suggest: 'sâu sát', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.98 },
+    { wrong: 'ngân xách', suggest: 'ngân sách', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.99 },
+    { wrong: 'chính xách', suggest: 'chính sách', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.99 },
+    { wrong: 'sác định', suggest: 'xác định', category: 'Lỗi chính tả', reason: 'Sai phụ âm s/x', confidence: 0.99 },
     { wrong: 'xắp xếp', suggest: 'sắp xếp', category: 'Lỗi chính tả', reason: 'Sai phụ âm x/s', confidence: 0.99 },
     { wrong: 'suất sắc', suggest: 'xuất sắc', category: 'Lỗi chính tả', reason: 'Sai phụ âm s/x', confidence: 0.99 },
     { wrong: 'sản suất', suggest: 'sản xuất', category: 'Lỗi chính tả', reason: 'Sai phụ âm s/x', confidence: 0.99 },
@@ -281,8 +284,8 @@
         });
       }
 
-      // 6. Thể thức ngày 1–9 & tháng 1–2 (NĐ 30 & 05-HD)
-      const dateRx = /\bngày\s+([1-9])\s+tháng\b|\btháng\s+([12])\s+năm\b/gi;
+      // 6. Thể thức ngày 1–9 & tháng 1–2 (NĐ 30 & 05-HD) — dùng lookahead để không nuốt chữ "tháng" khi cả ngày và tháng đều thiếu số 0
+      const dateRx = /\bngày\s+([1-9])(?=\s+tháng\b)|\btháng\s+([12])(?=\s+năm\b)/gi;
       let dt;
       while ((dt = dateRx.exec(para)) !== null) {
         const rep = dt[0].replace(/\b([1-9])\b/, '0$1');

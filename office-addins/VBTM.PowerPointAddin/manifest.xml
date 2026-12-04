@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
@@ -6,9 +6,9 @@
            xsi:type="TaskPaneApp">
   <Id>9c1f4a20-3b7e-4e82-9a11-7d5c2b8f3003</Id>
   <Version>3.0.0.0</Version>
-  <ProviderName>VBTM Pro</ProviderName>
+  <ProviderName>VP360 Smart Office</ProviderName>
   <DefaultLocale>vi-VN</DefaultLocale>
-  <DisplayName DefaultValue="VBTM PRO AI FOR POWERPOINT"/>
+  <DisplayName DefaultValue="VP360 for PowerPoint"/>
   <Description DefaultValue="Trợ lý AI tạo slide từ báo cáo Word/Excel, hội nghị, tổng kết và viết lời thuyết trình trực tiếp trong Microsoft PowerPoint."/>
   <IconUrl DefaultValue="https://anhtrung4566.github.io/software-hub/desktop-src/VBTM-Pro/VBTM-Pro-logo.png"/>
   <HighResolutionIconUrl DefaultValue="https://anhtrung4566.github.io/software-hub/desktop-src/VBTM-Pro/VBTM-Pro-logo.png"/>
@@ -75,7 +75,7 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://anhtrung4566.github.io/software-hub/office-addins/VBTM.PowerPointAddin/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="VBTM PRO AI FOR POWERPOINT"/>
+        <bt:String id="GetStarted.Title" DefaultValue="VP360 for PowerPoint"/>
         <bt:String id="CommandsGroup.Label" DefaultValue="VBTM PRO AI"/>
         <bt:String id="TaskpaneButton.Label" DefaultValue="VBTM PRO AI"/>
       </bt:ShortStrings>
@@ -86,3 +86,4 @@
     </Resources>
   </VersionOverrides>
 </OfficeApp>
+

@@ -1,0 +1,24 @@
+{
+  "bomFormat": "CycloneDX-Lite",
+  "specVersion": "1.5",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-04T10:00:00+07:00",
+    "component": {
+      "name": "VBTM Pro",
+      "version": "4.0.0-rc.5",
+      "type": "application"
+    }
+  },
+  "components": [
+    { "name": ".NET Framework 4.x BCL", "version": "4.x (OS Built-in)", "license": "Microsoft Windows OS License", "scope": "desktop-exe", "bundled": false },
+    { "name": "Python Standard Library (sqlite3 + FTS5)", "version": "3.11.9 / SQLite 3.45.1", "license": "PSF-2.0 / Public Domain", "scope": "knowledge-meeting-pdf", "bundled": false },
+    { "name": "Node.js Core Runtime", "version": "26.13.1 (min 18+)", "license": "MIT", "scope": "local-backend-tests", "bundled": false },
+    { "name": "mammoth (local vendor)", "version": "1.13.0", "license": "BSD-2-Clause", "scope": "web-ui-local-vendor", "bundled": true, "sha256": "92914a3708cfdf1e62cb553d1856a7fedab21da83d8ee82845de2f897b368cab" },
+    { "name": "pdfjs-dist legacy ESM (local vendor)", "version": "6.5.438", "license": "Apache-2.0", "scope": "web-ui-local-vendor", "bundled": true, "sha256": "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42" },
+    { "name": "qrcode-generator (local vendor)", "version": "1.4.4", "license": "MIT", "scope": "web-ui-local-vendor", "bundled": true, "sha256": "164fc2c1c9eaf0a03aa8dfdb855e82e41a5c6922fbad8bb3238116207e26bef7" },
+    { "name": "Office.js API (Microsoft CDN required)", "version": "1.x", "license": "Microsoft Office Add-ins License", "scope": "office-addins", "bundled": false },
+    { "name": "whisper.cpp / faster-whisper (Optional Experimental)", "version": "optional", "license": "MIT", "scope": "meeting-optional", "bundled": false },
+    { "name": "Ollama Local (Optional User-Supplied)", "version": "optional", "license": "MIT", "scope": "local-ai-optional", "bundled": false }
+  ]
+}

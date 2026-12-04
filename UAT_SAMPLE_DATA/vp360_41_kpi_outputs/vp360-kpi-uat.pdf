@@ -1,0 +1,40 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1087 >> stream
+BT
+/F1 11 Tf
+1 0 0 1 50 780 Tm (VP360 SMART OFFICE - BAO CAO KPI \(SQLite Deterministic\)) Tj
+1 0 0 1 50 762 Tm (------------------------------------------------------------) Tj
+1 0 0 1 50 744 Tm (Chi tieu thong ke nghiep vu \(VP360 KPI\): Gia tri thuc \(SQLite\)) Tj
+1 0 0 1 50 726 Tm (Ngay chot so lieu: 2026-12-04) Tj
+1 0 0 1 50 708 Tm (Tong nhiem vu hop le trong ky: 20) Tj
+1 0 0 1 50 690 Tm (Nhiem vu da hoan thanh: 8) Tj
+1 0 0 1 50 672 Tm (Hoan thanh dung han: 4) Tj
+1 0 0 1 50 654 Tm (Hoan thanh tre han: 4) Tj
+1 0 0 1 50 636 Tm (Dang xu ly: 12) Tj
+1 0 0 1 50 618 Tm (Qua han chua hoan thanh: 0) Tj
+1 0 0 1 50 600 Tm (Tam dung: 0) Tj
+1 0 0 1 50 582 Tm (Da huy \(khong tinh hoan thanh\): 0) Tj
+1 0 0 1 50 564 Tm (Tong cong van trong so: 0) Tj
+1 0 0 1 50 546 Tm (Cong van da xu ly: 0) Tj
+1 0 0 1 50 528 Tm (Ty le hoan thanh: 40%) Tj
+1 0 0 1 50 510 Tm (Ty le hoan thanh dung han: 50%) Tj
+1 0 0 1 50 492 Tm (Ty le qua han chua hoan thanh: 0%) Tj
+1 0 0 1 50 474 Tm (Ghi chu tuan thu: So lieu thong ke nghiep vu xac dinh tu SQLite; khong phai ket luan xep loai can bo chinh thuc.) Tj
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001380 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1450
+%%EOF

@@ -1,0 +1,75 @@
+name: Software Hub CI (VP360 Smart Office + VietNamOCR Pro)
+
+on:
+  push:
+    branches: [ main, "release/**", "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS (required for node:sqlite)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Secret scan (block plaintext API keys and private keys)
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Recurse -File -Include *.js,*.html,*.json,*.cs,*.py,*.ps1,*.yml | Where-Object { $_.FullName -notmatch 'node_modules|tests|\.github' }
+          $patterns = @(
+            'AIza[0-9A-Za-z_-]{30,}',
+            'sk-[0-9A-Za-z_-]{24,}',
+            'gh[opusr]_[0-9A-Za-z_]{20,}',
+            '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
+          )
+          $found = @()
+          foreach ($pat in $patterns) {
+            $hits = Select-String -Path $files -Pattern $pat
+            foreach ($h in $hits) {
+              $found += "$($h.Filename):$($h.LineNumber)"
+            }
+          }
+          if ($found.Count -gt 0) {
+            Write-Error ("SECRET_LEAK_DETECTED at: " + ($found -join ", "))
+            exit 1
+          }
+          Write-Output "Secret scan passed: 0 plaintext secrets found."
+
+      - name: Run Version Consistency Gate & Full Automated Test Suites
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node --version
+          node tests/test_version_consistency_gate.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_vbtm_v4_node.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_rc3_redteam_node.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_rc5_security_hotfix.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_rc7_unified_integration.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_rc8_desktop_package_security.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_rc9_vp360_rebranding.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_vp360_41_full_suite.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_vp360_41_rc2_uat.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/test_software_hub_ecosystem.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node office-addins/tests/verify_office_addins.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

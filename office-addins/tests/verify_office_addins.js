@@ -96,9 +96,11 @@ test('AICore: maskKey & safeParseJson (valid, fenced, malformed, empty)', () => 
   assert(core.safeParseJson('').ok === false, 'empty JSON should fail cleanly');
 });
 
-test('Prompts: Word has 18 actions, Excel 11, PowerPoint 8, Outlook 8', () => {
+test('Prompts: Word has 19 actions (incl. 4a 05-HD/VPTW & 4b ND 30), Excel 11, PowerPoint 8, Outlook 8', () => {
   const p = sandbox.VBTM_Prompts;
-  assert(p.WORD_ACTIONS.length === 18, `Expected 18 Word actions, got ${p.WORD_ACTIONS.length}`);
+  assert(p.WORD_ACTIONS.length === 19, `Expected 19 Word actions, got ${p.WORD_ACTIONS.length}`);
+  assert(p.WORD_ACTIONS.some(a => a.id === 'format_hd05'), 'Missing format_hd05 action');
+  assert(p.WORD_ACTIONS.some(a => a.id === 'format_nd30'), 'Missing format_nd30 action');
   assert(p.EXCEL_ACTIONS.length === 11, `Expected 11 Excel actions, got ${p.EXCEL_ACTIONS.length}`);
   assert(p.PPT_ACTIONS.length === 8, `Expected 8 PPT actions, got ${p.PPT_ACTIONS.length}`);
   assert(p.OUTLOOK_ACTIONS.length === 8, `Expected 8 Outlook actions, got ${p.OUTLOOK_ACTIONS.length}`);
