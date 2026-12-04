@@ -67,16 +67,16 @@
             "fileName": "VP360-Setup-4.1.0-rc.5-x64.exe",
             "label": "VP360 Smart Office 4.1.0-rc.5 Windows x64 Installer (Inno Setup · Fluent Red & Gold)",
             "type": "installer",
-            "sizeBytes": 3441230,
-            "sha256": "a2661d3101e1c99c45c8022d88a117538abf74c98c50adda84e59086870443ba",
+            "sizeBytes": 3438451,
+            "sha256": "22acc0d12b0734bc10645b6f8d01bf31217ab766cf194c04e9be5369dfbe59e6",
             "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.5-x64.exe"
           },
           {
             "fileName": "VP360-Portable-4.1.0-rc.5.zip",
             "label": "VP360 Smart Office 4.1.0-rc.5 Portable ZIP (Yêu cầu Node.js 22.5+ cho Local SQLite)",
             "type": "portable",
-            "sizeBytes": 1609142,
-            "sha256": "99f0d1c35603e3c241bbf72ae0323da8a0c03b913bdd334656ce596b7e5441d0",
+            "sizeBytes": 1608459,
+            "sha256": "50907d5ea95cb552a017e07e6d1587c4f08707f0a407051a1d3fb93eb01b7161",
             "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.5.zip"
           },
           {
@@ -92,7 +92,7 @@
             "label": "VP360 WPS Office Integration Pack (4.1.0-rc.5)",
             "type": "wps-integration",
             "sizeBytes": 116480,
-            "sha256": "934f70209affc5fa8d80eed267d82347b3f70ae82a45fac7818ef66f599c6f99",
+            "sha256": "e833a69d3804fbc0a454b82fdcba652ea8b12754feccb55557d1b0a66b6e9b7c",
             "downloadUrl": "./downloads/VP360-WPS-Integration-4.1.0-rc.5.zip"
           },
           {
@@ -100,7 +100,7 @@
             "label": "VP360 Offline Dependencies Pack (Vendor JS/ESM & Dictionaries · 4.1.0-rc.5)",
             "type": "offline-deps",
             "sizeBytes": 661239,
-            "sha256": "170aec29b9e11c9d1cadba201b01e93f769f75296816aa8d1f1c426609885b62",
+            "sha256": "b00c981a99c82441f73835811f97f31df16592a315dfcb37f8cd8116506745ac",
             "downloadUrl": "./downloads/VP360-Offline-Dependencies-4.1.0-rc.5.zip"
           }
         ]
@@ -156,16 +156,16 @@
               "fileName": "VP360-Setup-4.1.0-rc.5-x64.exe",
               "label": "VP360 Smart Office 4.1.0-rc.5 Windows x64 Installer (Inno Setup · Fluent Red & Gold)",
               "type": "installer",
-              "sizeBytes": 3441230,
-              "sha256": "a2661d3101e1c99c45c8022d88a117538abf74c98c50adda84e59086870443ba",
+              "sizeBytes": 3438451,
+              "sha256": "22acc0d12b0734bc10645b6f8d01bf31217ab766cf194c04e9be5369dfbe59e6",
               "downloadUrl": "./downloads/VP360-Setup-4.1.0-rc.5-x64.exe"
             },
             {
               "fileName": "VP360-Portable-4.1.0-rc.5.zip",
               "label": "VP360 Smart Office 4.1.0-rc.5 Portable ZIP (Yêu cầu Node.js 22.5+ cho Local SQLite)",
               "type": "portable",
-              "sizeBytes": 1609142,
-              "sha256": "99f0d1c35603e3c241bbf72ae0323da8a0c03b913bdd334656ce596b7e5441d0",
+              "sizeBytes": 1608459,
+              "sha256": "50907d5ea95cb552a017e07e6d1587c4f08707f0a407051a1d3fb93eb01b7161",
               "downloadUrl": "./downloads/VP360-Portable-4.1.0-rc.5.zip"
             },
             {
@@ -181,7 +181,7 @@
               "label": "VP360 WPS Office Integration Pack (4.1.0-rc.5)",
               "type": "wps-integration",
               "sizeBytes": 116480,
-              "sha256": "934f70209affc5fa8d80eed267d82347b3f70ae82a45fac7818ef66f599c6f99",
+              "sha256": "e833a69d3804fbc0a454b82fdcba652ea8b12754feccb55557d1b0a66b6e9b7c",
               "downloadUrl": "./downloads/VP360-WPS-Integration-4.1.0-rc.5.zip"
             },
             {
@@ -189,7 +189,7 @@
               "label": "VP360 Offline Dependencies Pack (Vendor JS/ESM & Dictionaries · 4.1.0-rc.5)",
               "type": "offline-deps",
               "sizeBytes": 661239,
-              "sha256": "170aec29b9e11c9d1cadba201b01e93f769f75296816aa8d1f1c426609885b62",
+              "sha256": "b00c981a99c82441f73835811f97f31df16592a315dfcb37f8cd8116506745ac",
               "downloadUrl": "./downloads/VP360-Offline-Dependencies-4.1.0-rc.5.zip"
             }
           ]
@@ -221,8 +221,8 @@
             "fileName": "VietNamOCR-Setup-3.5.2-x64.exe",
             "label": "VietNamOCR Pro 3.5.2 Windows x64 Installer (Inno Setup · Fluent Red & Gold)",
             "type": "installer",
-            "sizeBytes": 2175525,
-            "sha256": "5bc6da771b620ee2dce5074c3ae231d14d7428506460c9648aa4369bfcc59fbc",
+            "sizeBytes": 2168737,
+            "sha256": "2e02b412380ea85a85eb3383f5c74d1f22bba402363086b02f069cb77268d4b8",
             "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.2-x64.exe"
           }
         ]
@@ -245,8 +245,8 @@
               "fileName": "VietNamOCR-Setup-3.5.2-x64.exe",
               "label": "VietNamOCR Pro 3.5.2 Windows x64 Installer (Inno Setup · Fluent Red & Gold)",
               "type": "installer",
-              "sizeBytes": 2175525,
-              "sha256": "5bc6da771b620ee2dce5074c3ae231d14d7428506460c9648aa4369bfcc59fbc",
+              "sizeBytes": 2168737,
+              "sha256": "2e02b412380ea85a85eb3383f5c74d1f22bba402363086b02f069cb77268d4b8",
               "downloadUrl": "./downloads/VietNamOCR-Setup-3.5.2-x64.exe"
             }
           ]

@@ -1,6 +1,6 @@
 ; =============================================================================
 ; VietNamOCR Pro 3.5.2 — Official Inno Setup 6 Windows x64 Installer
-; Standard Windows Integration · Vietnamese Wizard · Preserves User OCR Data
+; Full Vietnamese Localization · Custom Red & Gold Branding · Real Runtime Check
 ; =============================================================================
 
 #define MyAppName "VietNamOCR Pro"
@@ -20,7 +20,8 @@ AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 VersionInfoVersion={#MyAppFileVersion}
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion={#MyAppVersion}
+VersionInfoProductVersion={#MyAppFileVersion}
+VersionInfoProductTextVersion={#MyAppVersion}
 VersionInfoCompany={#MyAppPublisher}
 DefaultDirName={autopf}\VietNamOCR Pro
 DefaultGroupName=VietNamOCR Pro
@@ -29,6 +30,8 @@ LicenseFile=LICENSE_VI.txt
 OutputDir=..\downloads
 OutputBaseFilename=VietNamOCR-Setup-3.5.2-x64
 SetupIconFile=..\desktop-src\VietNamOCR-Pro\vietnamocr.ico
+WizardImageFile=vietnamocr_wizard_large.bmp
+WizardSmallImageFile=vietnamocr_wizard_small.bmp
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName} {#MyAppVersion}
 Compression=lzma2/normal
@@ -41,18 +44,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 CloseApplications=yes
 
 [Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
-
-[CustomMessages]
-english.WelcomeLabel1=Chào mừng đến với trình cài đặt {#MyAppName}
-english.WelcomeLabel2=Trình hướng dẫn này sẽ cài đặt {#MyAppName} phiên bản {#MyAppVersion} lên máy tính Windows của bạn.%n%nPhần mềm nhận dạng và số hóa tài liệu tiếng Việt từ ảnh scan & PDF nhiều trang, xuất Word (.doc), Excel (.xls) và kết nối trực tiếp sang VP360 Smart Office.%n%nNhấn Tiếp theo để kiểm tra hệ thống và bắt đầu cài đặt.
-english.ButtonNext=&Tiếp theo >
-english.ButtonBack=< &Quay lại
-english.ButtonCancel=&Hủy
-english.ButtonInstall=&Cài đặt
-english.ButtonFinish=&Hoàn tất
-english.FinishedHeadingLabel=Hoàn tất cài đặt {#MyAppName}
-english.FinishedLabel=Đã cài đặt thành công {#MyAppName} {#MyAppVersion} trên máy tính.%n%nDữ liệu OCR và cài đặt của VP360 Smart Office (nếu có) được giữ nguyên an toàn.
+Name: "vietnamese"; MessagesFile: "Vietnamese.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Tạo biểu tượng VietNamOCR Pro ngoài màn hình Desktop"; GroupDescription: "Tùy chọn phím tắt:"
@@ -75,23 +67,37 @@ var
 
 procedure InitializeWizard();
 var
-  Report: string;
+  Report, Wv2Ver: string;
+  DotNetRel: Cardinal;
   HasLegacyOcr: Boolean;
 begin
   OcrCheckPage := CreateOutputMsgMemoPage(
     wpLicense,
     'Kiểm tra hệ thống VietNamOCR Pro',
-    'Xác minh môi trường Windows x64 và phiên bản VietNamOCR cũ trước khi cài đặt.',
-    'Trình cài đặt bảo toàn toàn bộ dữ liệu người dùng và không làm ảnh hưởng VP360 Smart Office:',
+    'Xác minh trực tiếp phiên bản .NET Framework, WebView2 và phiên bản VietNamOCR cũ.',
+    'Trình cài đặt bảo toàn 100% dữ liệu OCR và không làm ảnh hưởng đến VP360 Smart Office:',
     ''
   );
+  Report := '';
+  if RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full', 'Release', DotNetRel) and (DotNetRel >= 394802) then
+    Report := Report + '[DAT]   .NET Framework 4.x : Release=' + IntToStr(DotNetRel) + ' (Tương thích 4.6.2+)' + #13#10
+  else
+    Report := Report + '[THIEU] .NET Framework 4.6.2+ : Chưa đạt yêu cầu tối thiểu' + #13#10;
+
+  Wv2Ver := '';
+  if not RegQueryStringValue(HKLM, 'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', Wv2Ver) then
+    RegQueryStringValue(HKCU, 'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', Wv2Ver);
+  if (Wv2Ver <> '') and (Wv2Ver <> '0.0.0.0') then
+    Report := Report + '[DAT]   Microsoft Edge WebView2 : Phiên bản ' + Wv2Ver + #13#10
+  else
+    Report := Report + '[TUY CHON] WebView2 : Chưa phát hiện' + #13#10;
+
   HasLegacyOcr := RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\VietNamOCRPro')
                   or DirExists(ExpandConstant('{localappdata}\Programs\VietNamOCR-Pro'));
-  Report := '[OK]   Hệ điều hành Windows 10/11 (x64) & .NET Framework 4.x : Sẵn sàng' + #13#10;
-  Report := Report + '[OK]   Lõi OCR : Giữ nguyên toàn vẹn thuật toán & mô hình nhận dạng tiếng Việt' + #13#10;
   if HasLegacyOcr then
-    Report := Report + '[PHAT HIEN] Tìm thấy bản VietNamOCR cũ — hỗ trợ nâng cấp an toàn, giữ nguyên dữ liệu.' + #13#10
+    Report := Report + '[BAO TOAN] Phát hiện VietNamOCR cũ — nâng cấp an toàn, giữ nguyên dữ liệu.' + #13#10
   else
     Report := Report + '[MOI] Cài đặt mới VietNamOCR Pro 3.5.2 độc lập.' + #13#10;
+
   OcrCheckPage.RichEditViewer.Text := Report;
 end;

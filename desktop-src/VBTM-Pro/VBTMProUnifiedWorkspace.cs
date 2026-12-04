@@ -222,7 +222,7 @@ namespace VBTMProSuite
             foreach (var kv in _navButtons)
             {
                 bool active = kv.Key == viewId;
-                kv.Value.BackColor = active ? Color.FromArgb(130, 13, 22) : (_darkMode ? Color.FromArgb(130, 13, 22) : Color.FromArgb(253, 230, 138));
+                kv.Value.BackColor = active ? Color.FromArgb(130, 13, 22) : (_darkMode ? Color.FromArgb(130, 13, 22) : Color.White);
                 kv.Value.ForeColor = active ? Color.White : (_darkMode ? Color.White : Color.FromArgb(248, 247, 244));
             }
 
@@ -261,9 +261,9 @@ namespace VBTMProSuite
         public void ToggleTheme()
         {
             _darkMode = !_darkMode;
-            Color bg = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(255, 249, 239);
+            Color bg = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(248, 247, 244);
             Color fg = _darkMode ? Color.White : Color.FromArgb(248, 247, 244);
-            _sidebarPanel.BackColor = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(255, 249, 239);
+            _sidebarPanel.BackColor = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(248, 247, 244);
             _moduleHostPanel.BackColor = bg;
             foreach (var p in _viewPanels.Values)
             {
@@ -771,7 +771,7 @@ namespace VBTMProSuite
         {
             var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("💾 QUẢN LÝ DỮ LIỆU SQLITE & DI CHUYỂN CÓ KIỂM SOÁT", 16, 12));
-            _txtStorageInfo = new TextBox { Left = 16, Top = 52, Width = 895, Height = 180, Multiline = true, ReadOnly = true, BackColor = Color.FromArgb(2, 6, 23), ForeColor = Color.FromArgb(253, 230, 138), Font = new Font("Consolas", 9.5f) };
+            _txtStorageInfo = new TextBox { Left = 16, Top = 52, Width = 895, Height = 180, Multiline = true, ReadOnly = true, BackColor = Color.FromArgb(2, 6, 23), ForeColor = Color.White, Font = new Font("Consolas", 9.5f) };
             Button btnMig = MakeActionBtn("📥 Nhập gói Migration JSON từ trình duyệt (Atomic Transaction)", 16, 246, 400, Color.FromArgb(37, 99, 235));
             btnMig.Click += (s, e) =>
             {
