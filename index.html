@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phần Mềm Văn Phòng · Đảng Ủy &amp; Ủy Ban Nhân Dân Phường (Chuẩn Hướng Dẫn 05-HD/VPTW &amp; Nghị Định 30)</title>
-  <meta name="description" content="Hệ thống Phần Mềm Văn Phòng phục vụ Đảng ủy và Ủy ban nhân dân phường: VBTM Pro 3.6.0 (Chuẩn Hướng dẫn 05-HD/VPTW & Nghị định 30/2020/NĐ-CP) và VietNamOCR 3.5 Pro (Chuyển PDF sang Word giữ nguyên thể thức).">
-  <link rel="icon" type="image/png" href="./desktop-src/VBTM-Pro/VBTM-Pro-logo.png">
+  <title>VP360 – Hệ Sinh Thái Văn Phòng Thông Minh (VP360 Smart Office)</title>
+  <meta name="description" content="VP360 – Hệ sinh thái văn phòng thông minh (Một nền tảng – Toàn diện nghiệp vụ văn phòng) chuẩn Hướng dẫn 05-HD/VPTW & Nghị định 30/2020/NĐ-CP và VietNamOCR 3.5 Pro.">
+  <link rel="icon" type="image/svg+xml" href="./assets/vp360-logo.svg">
+  <link rel="icon" type="image/png" href="./assets/vp360-logo.png">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/vp360-theme.css">
 </head>
-<body>
+<body class="vp360-theme">
 
   <!-- Nền Đỏ - Vàng Cờ Đảng Trang Trọng -->
   <div class="ambient-mesh" aria-hidden="true">
@@ -22,19 +24,19 @@
   <header class="site-header">
     <nav class="glass-nav">
       <a href="./index.html" class="brand-wrapper">
-        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #facc15;">
-          <img src="./desktop-src/VBTM-Pro/VBTM-Pro-logo.png" alt="Logo VBTM Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #38bdf8;">
+          <img src="./assets/vp360-logo.png" alt="Logo VP360" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="brand-text">
-          <span class="brand-title">Phần Mềm Văn Phòng</span>
-          <span class="brand-sub"><span class="status-indicator-dot"></span>Đảng Ủy &amp; UBND Phường</span>
+          <span class="brand-title">VP360 Smart Office</span>
+          <span class="brand-sub"><span class="status-indicator-dot"></span>Hệ sinh thái văn phòng thông minh</span>
         </div>
       </a>
 
       <div class="nav-center">
         <a href="#productsSection" class="nav-link active">Kho Phần Mềm</a>
-        <a href="./products/vbtm-pro.html" class="nav-link">VBTM Pro v3.6.0</a>
-        <a href="#officeAddinsHub" class="nav-link">Office Add-ins</a>
+        <a href="./products/vp360.html" class="nav-link">VP360 (4.0 RC.9)</a>
+        <a href="#officeAddinsHub" class="nav-link">VP360 Office Add-ins</a>
         <a href="./products/vietnam-ocr.html" class="nav-link">VietNamOCR 3.5 Pro</a>
         <a href="./admin.html" class="nav-link">Quản Trị</a>
       </div>
@@ -52,20 +54,19 @@
       <div class="detail-hero-box" style="margin: 0; padding: 28px; border: 1.5px solid rgba(250, 204, 21, 0.55);">
         <div class="detail-header-flex" style="align-items: center;">
           <div class="detail-app-info" style="gap: 20px;">
-            <div class="kths-crest-badge" style="padding:0;overflow:hidden;border:2px solid #facc15;box-shadow:0 8px 24px rgba(220,38,38,0.45);">
-              <img src="./desktop-src/VBTM-Pro/VBTM-Pro-logo.png" alt="Logo VBTM Pro 3.6.0" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div class="kths-crest-badge" style="padding:0;overflow:hidden;border:2px solid #38bdf8;box-shadow:0 8px 24px rgba(2,132,199,0.45);">
+              <img src="./assets/vp360-logo.png" alt="Logo VP360" style="width:100%;height:100%;object-fit:cover;display:block;">
             </div>
             <div class="detail-app-titles">
               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <h1 class="author-name-title" style="font-size: 1.75rem; font-weight: 800; margin-bottom: 2px; color: #fef08a;">VBTM PRO – HỆ SINH THÁI VĂN PHÒNG AI THỐNG NHẤT</h1>
-                <span class="card-version" data-vbtm-version>v3.6.0</span>
+                <h1 class="author-name-title" style="font-size: 1.75rem; font-weight: 800; margin-bottom: 2px; color: #38bdf8;">VP360 – HỆ SINH THÁI VĂN PHÒNG THÔNG MINH</h1>
+                <span class="card-version">v4.0.0-rc.9</span>
               </div>
-              <p style="color: var(--accent-color); font-weight: 700; font-size: 1rem; margin-bottom: 10px;">Một Lõi AI &amp; Nghiệp Vụ Thống Nhất Phục Vụ Đảng Ủy &amp; UBND Phường — Tích Hợp Trực Tiếp Microsoft Word, Excel, PowerPoint, Outlook &amp; PDF/OCR</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <span class="badge-tag badge-featured">Hướng Dẫn 05-HD/VPTW (Văn Bản Đảng)</span>
-                <span class="badge-tag badge-featured">Nghị Định 30/2020/NĐ-CP (UBND Phường)</span>
-                <span class="badge-tag badge-platform">Chuyển PDF Sang Word Chuẩn Thể Thức 1:1</span>
-                <span class="badge-tag badge-platform">100% Offline &amp; Trực Tuyến</span>
+              <p style="color: var(--text-secondary); font-weight: 700; font-size: 1rem; margin-bottom: 10px;">Một nền tảng – Toàn diện nghiệp vụ văn phòng (VP360 Smart Office · Kế thừa &amp; nâng cấp từ VBTM Pro) — Tích hợp Microsoft Word, Excel, PowerPoint, SQLite cục bộ &amp; VietNamOCR Pro</p>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <a href="./products/vp360.html" class="btn-glass-primary" style="padding: 8px 18px; border-radius: 999px; text-decoration: none; font-size: 0.9rem;">🚀 Mở VP360 Studio Ngay</a>
+                <span class="badge-tag badge-featured">05-HD/VPTW &amp; NĐ 30/2020</span>
+                <span class="badge-tag badge-platform">Offline-First &amp; SQLite Cục Bộ</span>
               </div>
             </div>
           </div>
@@ -87,51 +88,43 @@
       <div class="products-grid" id="productsGrid"></div>
     </section>
 
-    <!-- TÍCH HỢP TRỰC TIẾP MICROSOFT OFFICE (MÔI TRƯỜNG TÍCH HỢP CỦA VBTM PRO) -->
+    <!-- TÍCH HỢP TRỰC TIẾP MICROSOFT OFFICE (3 ADD-INS: WORD, EXCEL, POWERPOINT — 38 TÁC VỤ) -->
     <section id="officeAddinsHub" class="features-box" style="margin-top: 32px; margin-bottom: 36px;">
       <div class="section-title-wrap" style="margin-bottom: 16px;">
         <div>
-          <h2 class="section-heading">VBTM PRO – MICROSOFT OFFICE INTEGRATION</h2>
+          <h2 class="section-heading">VP360 – MICROSOFT OFFICE ADD-INS (38 TÁC VỤ)</h2>
           <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 4px;">
-            Word, Excel, PowerPoint và Outlook là <strong>4 điểm tích hợp trực tiếp của cùng 1 sản phẩm VBTM Pro</strong> — dùng chung 1 lõi AI (Gemini · OpenAI · Ollama), 1 bộ soát lỗi 15 nhóm, 1 kho tri thức RAG và 1 bộ cài Windows duy nhất.
+            <strong>VP360 for Word, Excel và PowerPoint</strong> — dùng chung 1 lõi AI &amp; Chính sách Bảo mật SQLite cục bộ, đóng gói độc lập trong <code>VP360-Office-Addins-4.0.0-rc.9.zip</code>.
           </p>
         </div>
-        <a href="./downloads/VBTM-Pro-Unified-Setup.exe" download="VBTM-Pro-Unified-Setup.exe" class="btn-glass-primary" style="padding: 12px 20px; font-size: 0.92rem; border-radius: 999px; text-decoration: none;">
-          ⬇ Tải Bộ Cài Thống Nhất (VBTM-Pro-Unified-Setup.exe)
+        <a href="./downloads/VP360-Office-Addins-4.0.0-rc.9.zip" download="VP360-Office-Addins-4.0.0-rc.9.zip" class="btn-glass-primary" style="padding: 12px 20px; font-size: 0.92rem; border-radius: 999px; text-decoration: none;">
+          ⬇ Tải VP360 Office Add-ins (RC.9)
         </a>
       </div>
 
-      <div id="vbtmUnifiedOfficeGrid" class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
-        <div class="feature-glass-card" style="border-left: 4px solid #2563eb;">
-          <h3 class="feature-title">Tích hợp Microsoft Word</h3>
-          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">18 chức năng soạn thảo, soát lỗi 15 nhóm, chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, quét toàn bài, Hoàn tác.</p>
+      <div id="vbtmUnifiedOfficeGrid" class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+        <div class="feature-glass-card" style="border-left: 4px solid #0284c7;">
+          <h3 class="feature-title">VP360 for Word (19 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">Soạn thảo, soát lỗi chính tả, chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, quét toàn bài, Hoàn tác.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="./office-addins/VBTM.WordAddin/manifest.xml" download="vbtm-word-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Word</a>
+            <a href="./office-addins/VBTM.WordAddin/manifest.xml" download="vp360-word-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Word</a>
             <a href="./office-addins/VBTM.WordAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
         <div class="feature-glass-card" style="border-left: 4px solid #059669;">
-          <h3 class="feature-title">Tích hợp Microsoft Excel</h3>
-          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">11 chức năng phân tích bảng tính, viết/sửa công thức, phát hiện bất thường, nhận xét hành chính.</p>
+          <h3 class="feature-title">VP360 for Excel (11 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">Phân tích bảng tính, viết/sửa công thức, phát hiện bất thường, nhận xét báo cáo hành chính.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="./office-addins/VBTM.ExcelAddin/manifest.xml" download="vbtm-excel-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Excel</a>
+            <a href="./office-addins/VBTM.ExcelAddin/manifest.xml" download="vp360-excel-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Excel</a>
             <a href="./office-addins/VBTM.ExcelAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
-        <div class="feature-glass-card" style="border-left: 4px solid #ea580c;">
-          <h3 class="feature-title">Tích hợp Microsoft PowerPoint</h3>
-          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">8 chức năng tạo slide từ Word/Excel, hội nghị, tổng kết, lời thuyết trình Speaker Notes.</p>
+        <div class="feature-glass-card" style="border-left: 4px solid #1e3a8a;">
+          <h3 class="feature-title">VP360 for PowerPoint (8 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">Tạo slide từ báo cáo Word/Excel, bài trình chiếu hội nghị, tổng kết, lời thuyết trình Speaker Notes.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="./office-addins/VBTM.PowerPointAddin/manifest.xml" download="vbtm-powerpoint-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest PowerPoint</a>
+            <a href="./office-addins/VBTM.PowerPointAddin/manifest.xml" download="vp360-powerpoint-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest PowerPoint</a>
             <a href="./office-addins/VBTM.PowerPointAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
-          </div>
-        </div>
-        <div class="feature-glass-card" style="border-left: 4px solid #0284c7;">
-          <h3 class="feature-title">Tích hợp Microsoft Outlook</h3>
-          <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 6px 0 10px;">8 chức năng cho Classic &amp; New Outlook: soạn email, tóm tắt chuỗi thư, trích xuất nhiệm vụ.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a href="./office-addins/VBTM.OutlookAddin/manifest.xml" download="vbtm-outlook-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Outlook</a>
-            <a href="./office-addins/VBTM.OutlookAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
           </div>
         </div>
       </div>
@@ -154,7 +147,8 @@
 
         <div class="footer-links">
           <a href="#productsSection">Phần mềm</a>
-          <a href="./products/vbtm-pro.html">VBTM Pro v3.6.0</a>
+          <a href="./products/vp360.html">VP360 Smart Office</a>
+          <a href="./products/vbtm-pro.html">VBTM Pro (Legacy URL)</a>
           <a href="./products/vietnam-ocr.html">VietNamOCR 3.5 Pro</a>
           <a href="./admin.html">Quản trị</a>
         </div>

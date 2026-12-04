@@ -1,0 +1,721 @@
+﻿<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VP360 – Hệ Sinh Thái Văn Phòng Thông Minh (VP360 Smart Office)</title>
+  <meta name="description" content="Phần mềm & Add-in Microsoft Word chuẩn hóa thể thức văn bản của Đảng ủy và Ủy ban nhân dân phường theo Nghị định 30/2020/NĐ-CP và Hướng dẫn số 05-HD/VPTW, tạo mã QR thật (ISO 18004) và soát lỗi chính tả AI.">
+  <link rel="icon" type="image/svg+xml" href="../assets/vp360-logo.svg"><link rel="icon" type="image/png" href="../assets/vp360-logo.png"><link rel="stylesheet" href="../css/vp360-theme.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Thư viện đọc trực tiếp Word .docx (Mammoth 1.13.0), PDF (PDF.js 6.5.438 ESM) & QR (1.4.4) — Nạp 100% cục bộ từ assets/vendor/, KHÔNG gọi CDN ngoài -->
+  <script src="../assets/vendor/mammoth.browser.min.js"></script>
+  <script type="module">
+    import * as pdfjsLib from '../assets/vendor/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.mjs';
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="../assets/vendor/qrcode.min.js"></script>
+</head>
+<body class="vp360-theme">
+
+  <!-- Dynamic Ambient Mesh Background -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="ambient-blob blob-4"></div>
+  </div>
+
+  <!-- iOS Frosted Glass Sticky Header -->
+  <header class="site-header">
+    <nav class="glass-nav">
+      <a href="../index.html" class="brand-wrapper">
+        <div class="brand-icon" style="padding:0;overflow:hidden;border:1.5px solid #facc15;">
+          <img src="../assets/vp360-logo.png" alt="Logo VBTM Pro" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Siêu App Văn Phòng</span>
+          <span class="brand-sub"><span class="status-indicator-dot"></span>VBTM Pro v3.6.0</span>
+        </div>
+      </a>
+
+      <div class="nav-center">
+        <a href="../index.html#productsSection" class="nav-link">Kho Phần Mềm</a>
+        <a href="./vbtm-pro.html" class="nav-link active">VBTM Pro v3.6.0</a>
+        <a href="#officeIntegrationSection" class="nav-link">Office Add-ins</a>
+        <a href="./vietnam-ocr.html" class="nav-link">VietNamOCR 3.5 Pro</a>
+        <a href="../admin.html" class="nav-link">Quản Trị</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="glass-btn-icon" aria-label="Đổi giao diện"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-container">
+    
+    <!-- Hero Detail Box -->
+    <div class="detail-hero-box">
+      <a href="../index.html" class="detail-back-link">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Quay lại trang chủ</span>
+      </a>
+
+      <div class="detail-header-flex">
+        <div class="detail-app-info">
+          <div class="detail-app-icon" style="padding:0;overflow:hidden;border:2px solid #facc15;box-shadow:0 8px 24px rgba(220,38,38,0.45);">
+            <img src="../assets/vp360-logo.png" alt="Logo VBTM Pro 3.6.0" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+          <div class="detail-app-titles">
+            <h1>VP360 – Hệ sinh thái văn phòng thông minh</h1>
+            <p class="detail-app-tagline">Hệ Sinh Thái Văn Phòng AI Thống Nhất (Ollama Local Mặc Định Không Cần Key · Gemini · OpenAI) — Rà Soát Văn Bản, Tìm &amp; Thay Từ Tiếng Việt, Chuẩn Hóa Chủ Động 05-HD/VPTW &amp; NĐ 30/2020, Tích Hợp Microsoft Office</p>
+            <div class="detail-badges-row">
+              <span class="card-version" data-vbtm-version>v3.6.0</span>
+              <span class="badge-tag badge-platform">Windows 10/11 &amp; Microsoft Word</span>
+              <span class="badge-tag badge-featured">Đảng Ủy &amp; UBND Phường</span>
+              <span style="font-size: 0.82rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                11/2026
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-download-actions">
+          <a href="../downloads/VP360-Setup-4.0.0-rc.9.exe" class="btn-glass-primary" style="padding: 13px 22px; font-size: 0.98rem; border-radius: 999px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Setup-4.0.0-rc.9.exe', 'VP360-Setup-4.0.0-rc.9.exe', 'Bộ cài đặt VBTM Pro 3.6.0 (Bản nén .ZIP chuẩn — Giải nén để cài)')">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Tải VP360-Setup-4.0.0-rc.9.exe (RC.9)</span>
+          </a>
+          <a href="../downloads/VP360-Office-Addins-4.0.0-rc.9.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(250,204,21,0.16); color: #fef08a; border: 1.5px solid #facc15; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Office-Addins-4.0.0-rc.9.zip', 'VP360-Office-Addins-4.0.0-rc.9.zip', 'Bộ cài thống nhất VBTM Pro + 4 Office Add-in (Word/Excel/PowerPoint/Outlook)')">
+            <span>🧩 Tải Bộ Cài Thống Nhất VBTM Pro + Office (v3.6.0)</span>
+          </a>
+          <a href="../downloads/VP360-Portable-4.0.0-rc.9.zip" class="btn-tool" style="margin-top: 8px; padding: 10px 18px; font-size: 0.90rem; border-radius: 999px; background: rgba(16,185,129,0.16); color: #a7f3d0; border: 1.5px solid #34d399; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="return openVbtmDownloadTerms(event, '../downloads/VP360-Portable-4.0.0-rc.9.zip', 'VP360-Portable-4.0.0-rc.9.zip', 'Bản Portable Ngoại Tuyến 100% Offline (ZIP · Không cần quyền Admin)')">
+            <span>💾 Tải Bản Portable Ngoại Tuyến 100% Offline (ZIP · Không cần Admin)</span>
+          </a>
+          <div class="detail-dl-meta">
+            Tải dạng tệp nén <strong>.ZIP</strong> (giải nén trước khi chạy) · Có bước xác nhận Điều khoản sử dụng (<a href="#officeIntegrationSection" style="color:#facc15;">Xem 3 Manifest (Word/Excel/PPT)</a>)
+          </div>
+        </div>
+      </div>
+
+      <!-- Description Block -->
+      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: var(--accent-color);">Giới Thiệu Ứng Dụng (Tích Hợp Đọc File .DOCX &amp; Mã QR Thực Tế)</h3>
+        <p style="font-size: 1.02rem; line-height: 1.7; color: var(--text-secondary);">VBTM Pro 3.6.0 cho phép bạn <strong>nạp trực tiếp tệp văn bản Word (<code>.docx</code>, <code>.doc</code>, <code>.txt</code>) hoặc PDF có sẵn từ máy tính</strong> hoặc soạn thảo mới để tự động chuẩn hóa thể thức văn bản hành chính của <strong>Ủy ban nhân dân phường / HĐND - UBND phường</strong> theo <strong>Nghị định 30/2020/NĐ-CP</strong> và văn bản của <strong>Đảng ủy phường</strong> theo <strong>Hướng dẫn số 05-HD/VPTW</strong> của Văn phòng Trung ương Đảng. Phần mềm tích hợp bộ tạo <strong>mã QR chuẩn quốc tế ISO/IEC 18004 (quét được ngay bằng Camera điện thoại và Zalo)</strong>, <strong>kho 84 mẫu văn bản chuẩn</strong> cùng bộ máy rà soát, tự động sửa lỗi chính tả AI 3 tầng Offline (ProtonX CTranslate2 + 147.000 từ điển + Ollama).</p>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         LIVE INTERACTIVE SOFTWARE: VBTM PRO 2.2.4 STUDIO
+         =================================================================== -->
+    <section id="liveStudio" class="studio-box" style="scroll-margin-top: 90px;">
+      <div class="studio-topbar">
+        <div class="studio-window-Title">
+          <div class="window-dots">
+            <span class="win-dot red"></span>
+            <span class="win-dot yellow"></span>
+            <span class="win-dot green"></span>
+          </div>
+          <span style="font-weight: 800; font-size: 1rem;">VBTM Pro v3.6.0 · Soạn Thảo, Rà Soát, Thay Từ &amp; Chuẩn Hóa Chủ Động (05-HD/VPTW &amp; NĐ 30/2020)</span>
+        </div>
+
+        <div class="studio-tabs" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="studio-tab active" onclick="loadTemplate('ubnd_congvan')">Công Văn UBND</button>
+          <button type="button" class="studio-tab" onclick="loadTemplate('ubnd_baocao')">Báo Cáo UBND</button>
+          <button type="button" class="studio-tab" onclick="loadTemplate('ubnd_quyetdinh')">Quyết Định UBND</button>
+          <button type="button" class="studio-tab" onclick="loadTemplate('ubnd_kehoach')">Kế Hoạch / Tờ Trình</button>
+          <button type="button" class="studio-tab" onclick="loadTemplate('danguy_baocao')">Văn Bản Đảng Ủy</button>
+          <select id="vbtmTemplateSelect" class="glass-select" onchange="loadTemplate(this.value)" style="width: auto; min-width: 225px; padding: 6px 12px; font-size: 0.82rem; border-radius: 999px; height: 34px;">
+            <optgroup label="I. Khối HĐND &amp; UBND Phường (Nghị định 30/2020/NĐ-CP)">
+              <option value="ubnd_congvan">1. Công văn UBND Phường</option>
+              <option value="ubnd_baocao">2. Báo cáo UBND Phường</option>
+              <option value="ubnd_quyetdinh">3. Quyết định (cá biệt) UBND Phường</option>
+              <option value="ubnd_quyetdinh_quyche">4. Quyết định (ban hành Quy chế) UBND</option>
+              <option value="ubnd_kehoach">5. Kế hoạch UBND Phường</option>
+              <option value="ubnd_totrinh">6. Tờ trình UBND Phường</option>
+              <option value="ubnd_thongbao">7. Thông báo UBND Phường</option>
+              <option value="hdnd_nghiquyet">8. Nghị quyết HĐND Phường</option>
+              <option value="ubnd_bienban">9. Biên bản họp UBND Phường</option>
+              <option value="ubnd_giaymoi">10. Giấy mời họp UBND Phường</option>
+            </optgroup>
+            <optgroup label="II. Khối Đảng Ủy &amp; Chi Bộ Phường (Hướng dẫn số 05-HD/VPTW)">
+              <option value="danguy_congvan">11. Công văn Đảng ủy Phường</option>
+              <option value="danguy_baocao">12. Báo cáo Đảng ủy Phường</option>
+              <option value="danguy_nghiquyet">13. Nghị quyết Đảng ủy / Chi bộ Phường</option>
+              <option value="danguy_kehoach">14. Kế hoạch Đảng ủy Phường</option>
+              <option value="danguy_chuongtrinh">15. Chương trình công tác Đảng ủy</option>
+              <option value="danguy_quyetdinh">16. Quyết định của Đảng ủy Phường</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="studio-body" id="vbtmStudioApp">
+        <!-- THANH ĐIỀU HƯỚNG THỐNG NHẤT 5 NHÓM NGHIỆP VỤ — VBTM PRO 4.0.0-RC.7 -->
+        <div id="vbtmUnifiedNavRoot" style="margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.88);border:1.5px solid rgba(56,189,248,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.28);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.2);">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#0ea5e9;color:#082f49;font-weight:800;font-size:11px;letter-spacing:0.3px;">VP360 SMART OFFICE 4.0.0-RC.9 · UNIFIED STUDIO</span>
+              <span id="vbtmRuntimeModeBadge" style="font-size:0.78rem;padding:3px 10px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;">Đang kiểm tra môi trường...</span>
+            </div>
+            <div id="v4StatusBadge" style="font-size:0.78rem;padding:4px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#93c5fd;"></div>
+          </div>
+
+          <!-- 5 Nhóm điều hướng chính -->
+          <div id="vbtmPrimaryNavGroups" role="tablist" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="overview" style="font-weight:700;">🏠 1. Tổng quan</button>
+            <button type="button" class="btn-tool primary vbtm-group-btn active" data-group="doc" style="font-weight:700;">📝 2. Xử lý văn bản</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="office" style="font-weight:700;">🗂️ 3. Nghiệp vụ văn phòng</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="ai" style="font-weight:700;">🤖 4. Công cụ thông minh</button>
+            <button type="button" class="btn-tool vbtm-group-btn" data-group="system" style="font-weight:700;">⚙️ 5. Hệ thống &amp; Bảo mật</button>
+          </div>
+
+          <!-- Thanh chức năng con theo từng nhóm -->
+          <div id="vbtmSubNavBar" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;"></div>
+
+          <!-- Cảnh báo mất kết nối Local Backend (không fallback âm thầm) -->
+          <div id="vbtmBackendOfflineBanner" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(153,27,27,0.35);border:1px solid #ef4444;color:#fecaca;font-size:0.84rem;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="vbtmBackendOfflineMsg">⚠️ Mất kết nối Local Backend (SQLite). Dữ liệu nghiệp vụ chưa được ghi để tránh lệch giữa SQLite và trình duyệt.</span>
+            <button type="button" id="vbtmRetryBackendBtn" class="btn-tool" style="background:#dc2626;color:#fff;border:none;padding:5px 12px;font-size:0.8rem;">↻ Thử kết nối lại Backend</button>
+          </div>
+        </div>
+
+        <!-- VÙNG HIỂN THỊ TOÀN KHÔNG GIAN CHO CÁC PHÂN HỆ HỢP NHẤT 4.0 -->
+        <div id="vbtmUnifiedPanelHost" style="display:none;margin-bottom:14px;"></div>
+
+        <!-- VÙNG SOẠN THẢO & XỬ LÝ VĂN BẢN A4 CHÍNH (BẢO TOÀN 100% CHỨC NĂNG 3.6.0) -->
+        <div id="vbtmCoreEditorShell">
+
+        <!-- THANH QUẢN LÝ NHIỀU TÀI LIỆU & KHÔI PHỤC BẢN NHÁP -->
+        <div id="v3DraftRestoreBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(217,119,6,0.22);border:1px solid #f59e0b;margin-bottom:10px;flex-wrap:wrap;">
+          <span id="v3DraftRestoreText" style="font-size:0.86rem;color:#fef08a;">Phát hiện bản nháp tự động lưu trước khi đóng.</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-tool primary" style="padding:4px 12px;font-size:0.8rem;" onclick="VbtmPro30.restoreAutoSavedDraft()">Khôi phục bản nháp</button>
+            <button type="button" class="btn-tool" style="padding:4px 10px;font-size:0.8rem;" onclick="document.getElementById('v3DraftRestoreBanner').style.display='none'">Bỏ qua</button>
+          </div>
+        </div>
+        <div id="v3MultiDocBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;"></div>
+
+        <div class="toolbar-actions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:10px;border-radius:12px;background:rgba(15,23,42,0.58);border:1px solid rgba(250,204,21,0.28);margin-bottom:12px;">
+          <input type="file" id="vbtmWordFileInput" accept=".docx,.doc,.pdf,.txt,application/pdf" style="display: none;">
+
+          <!-- Nhóm 1: Tài liệu -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span style="width:100%;font-size:0.74rem;font-weight:700;color:#facc15;text-transform:uppercase;">1. Tài liệu</span>
+            <button type="button" class="btn-tool" title="Tạo văn bản mới" onclick="VbtmPro30.createNewDocTab()">➕ Mới</button>
+            <button type="button" class="btn-tool primary" title="Mở file Word/PDF/TXT (không tự chỉnh thể thức)" onclick="document.getElementById('vbtmWordFileInput').click()">📂 Mở</button>
+            <button type="button" class="btn-tool" title="Lưu mốc phiên bản" onclick="VbtmPro30.saveHistorySnapshot('Lưu thủ công')">💾 Lưu</button>
+            <button type="button" class="btn-tool success" title="Xuất file Word .DOCX" onclick="VbtmPro30.exportRealDocx30()">⬇ .DOCX</button>
+            <button type="button" class="btn-tool" title="Xuất bản dự phòng Word 2003 (.doc)" onclick="exportWordDocument()">.DOC</button>
+            <button type="button" class="btn-tool" title="In / Xuất PDF A4" onclick="printVbtmA4Document()">🖨️ PDF</button>
+          </div>
+
+          <!-- Nhóm 2: Soạn thảo & Thay từ -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span style="width:100%;font-size:0.74rem;font-weight:700;color:#facc15;text-transform:uppercase;">2. Soạn thảo &amp; Thay từ</span>
+            <button type="button" class="btn-tool" title="Mở AI soạn thảo" onclick="VbtmPro30.switchModule('ai')">✍️ AI soạn thảo</button>
+            <button type="button" class="btn-tool" title="AI viết lại đoạn chọn" onclick="VbtmPro30.switchModule('ai')">🔄 AI viết lại</button>
+            <button type="button" class="btn-tool primary" title="Tìm kiếm & Thay từ tiếng Việt có dấu (có xem trước & Hoàn tác)" onclick="VbtmFindReplace.togglePanel()">🔎 Tìm / Thay từ</button>
+          </div>
+
+          <!-- Nhóm 3: Rà soát -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span style="width:100%;font-size:0.74rem;font-weight:700;color:#facc15;text-transform:uppercase;">3. Rà soát văn bản</span>
+            <button type="button" class="btn-tool primary" title="Rà soát chính tả, ngữ pháp & nội dung" onclick="VbtmPro30.switchModule('spell'); VbtmPro30.runOfflineSpellCheck30();">✅ Rà soát chính tả</button>
+            <button type="button" class="btn-tool" title="Tạo mục lục tự động" onclick="VbtmPro30.generateAutoToc()">📑 Mục lục</button>
+            <button type="button" class="btn-tool" title="Kiểm tra căn cứ pháp lý" onclick="VbtmPro30.switchModule('library')">📚 Căn cứ pháp lý</button>
+          </div>
+
+          <!-- Nhóm 4: Thể thức (Chủ động — KHÔNG tự động) -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span style="width:100%;font-size:0.74rem;font-weight:700;color:#facc15;text-transform:uppercase;">4. Thể thức (Chủ động)</span>
+            <button type="button" class="btn-tool" title="Kiểm tra thể thức văn bản Đảng theo Hướng dẫn 05-HD/VPTW" onclick="VbtmFormatStandards.renderAuditPanel('hd05')">🏛️ KT 05-HD</button>
+            <button type="button" class="btn-tool primary" title="Xem trước & Chuẩn hóa theo Hướng dẫn 05-HD/VPTW (có xác nhận & Hoàn tác)" onclick="VbtmFormatStandards.applyStandardizationWithUndo('hd05')">✨ Chuẩn hóa 05-HD</button>
+            <button type="button" class="btn-tool" title="Kiểm tra thể thức hành chính theo Nghị định 30/2020/NĐ-CP" onclick="VbtmFormatStandards.renderAuditPanel('nd30')">📋 KT NĐ 30</button>
+            <button type="button" class="btn-tool primary" title="Xem trước & Chuẩn hóa theo Nghị định 30/2020/NĐ-CP (có xác nhận & Hoàn tác)" onclick="VbtmFormatStandards.applyStandardizationWithUndo('nd30')">✨ Chuẩn hóa NĐ 30</button>
+            <button type="button" class="btn-tool" title="Hoàn tác thao tác chuẩn hóa gần nhất" onclick="VbtmFormatStandards.undoLastStandardization()">↩ Hoàn tác</button>
+          </div>
+
+          <!-- Nhóm 5: AI (Ollama Local mặc định + Gemini/OpenAI tùy chọn) -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+            <span style="width:100%;font-size:0.74rem;font-weight:700;color:#facc15;text-transform:uppercase;">5. AI (Ollama Local mặc định)</span>
+            <button type="button" class="btn-tool" title="Mở Trung tâm cấu hình AI (Ollama / Gemini / OpenAI)" onclick="VbtmPro30.switchModule('settings')">🤖 Quản lý AI</button>
+            <a href="https://ollama.com/download" target="_blank" class="btn-tool" style="text-decoration:none;" title="Tải Ollama Local (miễn phí, không cần Key)">⬇ Ollama</a>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn-tool" style="text-decoration:none;" title="Trang chính thức lấy Google Gemini API Key (tùy chọn)">🔑 Key Gemini</a>
+            <a href="https://platform.openai.com/api-keys" target="_blank" class="btn-tool" style="text-decoration:none;" title="Trang chính thức lấy OpenAI API Key (trả phí, tùy chọn)">🔑 Key OpenAI</a>
+          </div>
+        </div>
+
+        <!-- BẢNG TÌM KIẾM & THAY TỪ TIẾNG VIỆT CÓ DẤU (XEM TRƯỚC & HOÀN TÁC) -->
+        <div id="vbtmFindReplacePanel" style="display:none;margin-bottom:12px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,0.82);border:1px solid #38bdf8;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="color:#7dd3fc;">🔎 Tìm Kiếm &amp; Thay Từ Tiếng Việt (Bảo Toàn Định Dạng · Có Hoàn Tác)</strong>
+            <button type="button" class="btn-tool" onclick="VbtmFindReplace.togglePanel()">✕ Đóng</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input type="text" id="vbtmFindInput" class="glass-input" placeholder="Nhập từ hoặc cụm từ tiếng Việt cần tìm...">
+            <input type="text" id="vbtmReplaceInput" class="glass-input" placeholder="Nhập từ thay thế...">
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px;font-size:0.84rem;color:#e2e8f0;">
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="vbtmFindMatchCase"> Phân biệt HOA / thường</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="vbtmFindWholeWord" checked> Tìm từ nguyên vẹn (không thay nhầm 1 phần từ)</label>
+            <span id="vbtmFindStatus" style="color:#fef08a;margin-left:auto;"></span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn-tool" onclick="VbtmFindReplace.runFind(-1)">⬆ Trước</button>
+            <button type="button" class="btn-tool primary" onclick="VbtmFindReplace.runFind(1)">⬇ Tìm tiếp</button>
+            <button type="button" class="btn-tool" onclick="VbtmFindReplace.replaceCurrent()">Thay 1 vị trí</button>
+            <button type="button" class="btn-tool success" onclick="VbtmFindReplace.previewAndReplaceAll()">Xem trước &amp; Thay tất cả</button>
+            <button type="button" class="btn-tool" onclick="VbtmFindReplace.undoReplace()">↩ Hoàn tác thay từ</button>
+          </div>
+        </div>
+
+        <!-- KẾT QUẢ KIỂM TRA THỂ THỨC CHỦ ĐỘNG (05-HD/VPTW & NĐ 30/2020) -->
+        <div id="vbtmFormatAuditResult" style="display:none;margin-bottom:12px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,0.82);border:1px solid #facc15;"></div>
+
+        <!-- BẢNG ĐIỀU KHIỂN GOOGLE GEMINI AI TRUNG TÂM & 15 CHỨC NĂNG SOẠN THẢO + 7 CHẾ ĐỘ VĂN PHONG -->
+        <div class="v3-panel-section" data-mods="all,ai,draft,settings" style="margin-bottom: 18px; padding: 16px; border-radius: 16px; background: rgba(69, 10, 10, 0.72); border: 1.5px solid rgba(250, 204, 21, 0.5);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <strong style="color: #facc15; font-size: 0.96rem;">🤖 Trung Tâm Điều Khiển Google Gemini AI (Online) &amp; Soạn Thảo 3.0</strong>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="v3AiStatusBadge" style="padding:3px 10px;border-radius:999px;font-size:0.76rem;font-weight:700;background:#475569;color:#fff;">Chưa kết nối</span>
+              <span style="font-size:0.78rem;color:#fef08a;">Model: <b id="v3AiModelDisplay">gemini-2.5-flash</b> · Phản hồi: <b id="v3AiLatencyDisplay">—</b></span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:10px;border-radius:10px;background:rgba(0,0,0,0.22);">
+            <input type="password" id="vbtmGeminiKey" class="glass-input" style="flex:1;min-width:210px;padding:6px 10px;font-size:0.82rem;" placeholder="Nhập Google Gemini API Key (AIza...) — lưu cục bộ trên trình duyệt">
+            <select id="v3AiModelSelect" class="glass-select" style="width:175px;padding:6px 10px;font-size:0.82rem;" onchange="VbtmAiService.setModel(this.value)"></select>
+            <button type="button" class="btn-tool" onclick="VbtmPro30.handleTestApiKey()">🔑 Kiểm tra API Key</button>
+            <button type="button" class="btn-tool primary" onclick="VbtmPro30.handleTestConnection()">⚡ Kiểm tra kết nối</button>
+            <button type="button" id="v3AiCancelBtn" class="btn-tool" onclick="VbtmAiService.cancelActiveRequest()" disabled>⏹ Hủy xử lý</button>
+          </div>
+          <div style="font-size:0.75rem;color:#fde68a;margin-bottom:8px;">
+            ℹ Phân biệt rõ: <b>Quy tắc thể thức &amp; từ điển chính tả</b> chạy Offline 100%; <b>Trợ lý AI Gemini</b> yêu cầu Internet &amp; API Key riêng (chỉ lưu cục bộ trong trình duyệt của bạn, không bao giờ nhúng khóa bí mật vào mã nguồn công khai).
+          </div>
+          <div id="v3AiErrorBox" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:rgba(220,38,38,0.25);border:1px solid #ef4444;color:#fecaca;font-size:0.82rem;"></div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+            <select id="v3DraftModeSelect" class="glass-select" style="width: 240px; padding: 6px 10px; font-size: 0.82rem;"></select>
+            <select id="v3DraftLengthSelect" class="glass-select" style="width: 120px; padding: 6px 10px; font-size: 0.82rem;">
+              <option value="Ngắn gọn">Ngắn gọn</option>
+              <option value="Đầy đủ" selected>Đầy đủ</option>
+              <option value="Chi tiết">Chi tiết</option>
+            </select>
+            <input type="text" id="vbtmAiPromptInput" class="glass-input" style="flex: 1; min-width: 220px;" placeholder="Nhập chủ đề, cơ quan, kỳ báo cáo (AI sẽ hỏi nếu thiếu, không tự bịa số liệu)...">
+            <button type="button" class="btn-tool primary" onclick="VbtmPro30.runAiDraft30()">🤖 AI Soạn / Xử Lý</button>
+          </div>
+          <div id="v3MissingInfoBox" style="display:none;margin-bottom:8px;padding:8px 12px;border-radius:8px;background:rgba(245,158,11,0.2);border:1px solid #f59e0b;color:#fef3c7;font-size:0.8rem;"></div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <select id="v3StyleModeSelect" class="glass-select" style="width: 280px; padding: 6px 10px; font-size: 0.82rem;"></select>
+            <button type="button" class="btn-tool" onclick="VbtmPro30.runAiStyleUpgrade30()">✨ AI Nâng Cấp Văn Phong (So sánh Trước/Sau)</button>
+            <button type="button" class="btn-tool" onclick="insertSampleTypos()" style="margin-left:auto;">🧪 Chèn Văn Bản Lỗi Thử</button>
+          </div>
+
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:0.78rem;color:#fde047;">📋 Log kỹ thuật AI (không lưu nội dung văn bản nhạy cảm)</summary>
+            <div id="v3AiLogList" style="margin-top:6px;padding:8px;border-radius:8px;background:rgba(0,0,0,0.28);max-height:130px;overflow:auto;"></div>
+          </details>
+        </div>
+
+        <!-- PHÂN HỆ SOÁT LỖI CHÍNH TẢ 10 LOẠI + BẢO VỆ THỰC THỂ (PHẦN 3) -->
+        <div class="v3-panel-section" data-mods="all,spell" style="margin-bottom: 18px; padding: 16px; border-radius: 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(250, 204, 21, 0.35);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="color:#facc15;font-size:0.96rem;">✅ Soát Lỗi Chính Tả Tiếng Việt (10 Loại Lỗi · Bảo Vệ Tên Riêng, Số Liệu &amp; Căn Cứ Pháp Lý)</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-tool" onclick="VbtmPro30.runOfflineSpellCheck30()">🔍 Quét Quy Tắc (Offline)</button>
+              <button type="button" class="btn-tool primary" onclick="VbtmPro30.runGeminiSpellCheck30()">🧠 Quét Sâu AI Gemini (JSON)</button>
+              <button type="button" class="btn-tool success" onclick="VbtmPro30.fixAllSafeSpellIssues()">⚡ Sửa Tất Cả Lỗi An Toàn</button>
+              <button type="button" class="btn-tool" onclick="VbtmPro30.restoreSpellOriginal()">↩ Khôi Phục Bản Gốc</button>
+            </div>
+          </div>
+          <div id="v3SpellSummary" style="font-size:0.82rem;color:#e2e8f0;margin-bottom:8px;">Bấm "Quét Quy Tắc (Offline)" hoặc "Quét Sâu AI Gemini (JSON)" để thẩm định từng đoạn văn bản.</div>
+          <div style="overflow-x:auto;max-height:260px;overflow-y:auto;border:1px solid rgba(255,255,255,0.12);border-radius:10px;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="background:rgba(255,255,255,0.08);text-align:left;">
+                  <th style="padding:7px;width:44px;text-align:center;">STT</th>
+                  <th style="padding:7px;">Nội dung gốc</th>
+                  <th style="padding:7px;">Đề xuất sửa</th>
+                  <th style="padding:7px;">Loại lỗi</th>
+                  <th style="padding:7px;width:78px;text-align:center;">Độ tin cậy</th>
+                  <th style="padding:7px;width:155px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="v3SpellTableBody">
+                <tr><td colspan="6" style="text-align:center;padding:12px;opacity:0.7;">Chưa chạy soát lỗi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Đã gỡ bỏ hoàn toàn phân hệ tự động chỉnh thể thức theo yêu cầu bảo toàn nguyên vẹn định dạng gốc -->
+
+        <!-- PHÂN HỆ LỊCH SỬ TÀI LIỆU & SO SÁNH (PHẦN 8) -->
+        <div class="v3-panel-section" data-mods="history" style="display:none;margin-bottom:18px;padding:16px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(250,204,21,0.35);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#facc15;">🕒 Lịch Sử Chỉnh Sửa &amp; Khôi Phục Phiên Bản</strong>
+            <button type="button" class="btn-tool primary" onclick="VbtmPro30.saveHistorySnapshot('Lưu mốc phiên bản')">💾 Lưu Phiên Bản Hiện Tại</button>
+          </div>
+          <div id="v3HistoryList"></div>
+        </div>
+
+        <!-- PHÂN HỆ THƯ VIỆN CĂN CỨ PHÁP LÝ (PHẦN 8) -->
+        <div class="v3-panel-section" data-mods="library" style="display:none;margin-bottom:18px;padding:16px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(250,204,21,0.35);">
+          <strong style="color:#facc15;display:block;margin-bottom:10px;">📚 Quản Lý Căn Cứ Pháp Lý &amp; Chèn Nhanh Vào Văn Bản</strong>
+          <div id="v3LegalBasisList"></div>
+        </div>
+
+        <div class="studio-grid-2col">
+          <div class="studio-panel">
+            <div class="studio-panel-title">
+              <span>1. Thông Tin Thể Thức &amp; Nội Dung Văn Bản</span>
+              <span class="card-version" id="vbtmLiveStatsBadge">Times New Roman 14pt · Khổ A4</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Bộ Quy Chuẩn Thể Thức</label>
+                <select id="vbtmStandard" class="glass-select">
+                  <option value="nd30">Nghị định 30/2020/NĐ-CP (HĐND &amp; UBND Phường)</option>
+                  <option value="hd05">Hướng dẫn số 05-HD/VPTW (Đảng ủy Phường)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Số &amp; Ký hiệu văn bản</label>
+                <input type="text" id="vbtmDocNum" class="glass-input" placeholder="VD: 145/UBND-VP hoặc 42-BC/ĐU">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Cơ quan cấp trên trực tiếp</label>
+                <input type="text" id="vbtmGovOrg" class="glass-input" placeholder="VD: ỦY BAN NHÂN DÂN QUẬN / QUẬN ỦY">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cơ quan / Đơn vị ban hành</label>
+                <input type="text" id="vbtmIssueOrg" class="glass-input" placeholder="VD: ỦY BAN NHÂN DÂN PHƯỜNG / ĐẢNG ỦY PHƯỜNG">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Địa danh (Phường / Quận / Tỉnh)</label>
+                <input type="text" id="vbtmLocation" class="glass-input" placeholder="VD: Phường Hải Châu">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ngày tháng năm ban hành</label>
+                <input type="date" id="vbtmDocDate" class="glass-input">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Tên loại văn bản (Để trống nếu là Công văn)</label>
+                <input type="text" id="vbtmDocType" class="glass-input" placeholder="VD: BÁO CÁO, QUYẾT ĐỊNH, KẾ HOẠCH, NGHỊ QUYẾT...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trích yếu nội dung</label>
+                <input type="text" id="vbtmDocSubject" class="glass-input" placeholder="V/v chuẩn hóa văn bản...">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                <label class="form-label" style="margin:0;">Nội dung văn bản chính</label>
+                <div style="display:flex;gap:4px;align-items:center;">
+                  <input type="text" id="v3FindInput" class="glass-input" placeholder="Tìm..." style="width:110px;padding:3px 7px;font-size:0.76rem;">
+                  <input type="text" id="v3ReplaceInput" class="glass-input" placeholder="Thay bằng..." style="width:110px;padding:3px 7px;font-size:0.76rem;">
+                  <button type="button" class="btn-tool" style="padding:3px 8px;font-size:0.74rem;" onclick="VbtmPro30.runFindAndReplace()">Thay thế</button>
+                </div>
+              </div>
+              <textarea id="vbtmDocBody" class="glass-textarea" rows="8"></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Nơi nhận (Mỗi nơi nhận 1 dòng)</label>
+                <textarea id="vbtmRecipients" class="glass-textarea" style="min-height: 85px;" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Quyền hạn, Chức vụ &amp; Họ tên người ký</label>
+                <input type="text" id="vbtmSignerTitle" class="glass-input" style="margin-bottom: 6px;" placeholder="TM. ỦY BAN NHÂN DÂN / CHỦ TỊCH">
+                <input type="text" id="vbtmSignerName" class="glass-input" placeholder="Họ và tên người ký">
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--glass-border); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <canvas id="vbtmQrCanvas" width="120" height="120" style="border-radius: 8px; border: 1px solid var(--glass-border); background: #fff; width: 92px; height: 92px;"></canvas>
+              <div style="flex: 1; min-width: 200px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                  <label class="form-label" style="color: var(--accent-color);">Mã QR Động Chuẩn Quốc Tế ISO 18004 (Quét Bằng Zalo/Camera)</label>
+                  <label style="font-size: 0.8rem; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="checkbox" id="vbtmIncludeQr" checked> Đính kèm QR vào văn bản Word
+                  </label>
+                </div>
+                <input type="text" id="vbtmQrText" class="glass-input" placeholder="Nhập link tra cứu văn bản hoặc mã xác thực hồ sơ..." oninput="VbtmPro30.verifyQrCodeHealth()">
+                <div id="v3QrVerifyResult" style="font-size:0.76rem;margin-top:5px;"></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--glass-border);">
+              <div class="studio-panel-title" style="margin-bottom: 8px;">
+                <span>Kết Quả Thẩm Định Chính Tả &amp; Thể Thức AI</span>
+                <button type="button" class="btn-tool primary" onclick="fixAllIssues()" style="padding: 3px 10px; font-size: 0.76rem;">Tự động sửa hết lỗi</button>
+              </div>
+              <div id="vbtmIssueList" class="issue-list">
+                <div class="issue-item ok">
+                  <span>Nhấn "Chuẩn Hóa Thể Thức &amp; Tự Động Sửa Lỗi" để tự động làm sạch và chuẩn hóa toàn bộ văn bản.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel">
+            <div class="studio-panel-title">
+              <span>2. Bản Xem Trước Trang A4 Chuẩn Thể Thức</span>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Lề: Trái 30mm · Phải 15mm · Trên/Dưới 20mm</span>
+            </div>
+            <div class="a4-preview-wrapper">
+              <div id="a4PreviewPaper" class="a4-paper" contenteditable="true" spellcheck="false"></div>
+            </div>
+          </div>
+        </div>
+        </div><!-- /#vbtmCoreEditorShell -->
+      </div>
+    </section>
+
+    <!-- Microsoft Office Direct Integration Hub (Word, Excel, PowerPoint, Outlook) -->
+    <section class="features-box" id="officeIntegrationSection" style="margin-top: 36px;">
+      <div class="section-title-wrap">
+        <div>
+          <h2 class="section-heading">Tích Hợp Trực Tiếp Microsoft Office (VP360 for Word · Excel · PowerPoint — 38 tác vụ)</h2>
+          <p style="color: var(--text-muted); font-size: 0.90rem;">Dùng trợ lý VBTM PRO AI ngay trên thanh Ribbon bên trong Office (tương thích Office 2016 / 2019 / 2021 / 2024 / Microsoft 365, dùng chung 1 lõi VBTM.AICore)</p>
+        </div>
+        <a href="../downloads/VP360-Office-Addins-4.0.0-rc.9.zip" download="VP360-Office-Addins-4.0.0-rc.9.zip" class="btn-tool" style="background:#b91c1c;color:#fef08a;border:1.5px solid #facc15;font-weight:700;padding:10px 16px;text-decoration:none;border-radius:10px;">
+          ⬇ Tải Bộ Cài Thống Nhất (VP360-Office-Addins-4.0.0-rc.9.zip)
+        </a>
+      </div>
+
+      <div id="vbtmUnifiedOfficeGrid" class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+        <div class="feature-glass-card" style="border-left: 4px solid #2563eb;">
+          <h3 class="feature-title">1. VP360 for Word (19 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">18 nghiệp vụ: soạn thảo, sửa chính tả, chuẩn hóa 05-HD/VPTW &amp; NĐ 30/2020, quét toàn văn bản giữ nguyên bảng biểu/Header/Footer, Hoàn tác.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="../office-addins/VBTM.WordAddin/manifest.xml" download="vbtm-word-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Word</a>
+            <a href="../office-addins/VBTM.WordAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
+          </div>
+        </div>
+
+        <div class="feature-glass-card" style="border-left: 4px solid #059669;">
+          <h3 class="feature-title">2. VP360 for Excel (11 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">11 nghiệp vụ: phân tích bảng tính, viết/sửa công thức, phát hiện số liệu bất thường, chuyển bảng thành nhận xét hành chính (chỉ ghi khi xác nhận).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="../office-addins/VBTM.ExcelAddin/manifest.xml" download="vbtm-excel-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest Excel</a>
+            <a href="../office-addins/VBTM.ExcelAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
+          </div>
+        </div>
+
+        <div class="feature-glass-card" style="border-left: 4px solid #ea580c;">
+          <h3 class="feature-title">3. VP360 for PowerPoint (8 tác vụ)</h3>
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 6px 0 10px;">8 nghiệp vụ: tạo slide từ báo cáo Word/Excel, bài trình chiếu hội nghị, tổng kết, lời thuyết trình Speaker Notes (không tự ý xóa slide cũ).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="../office-addins/VBTM.PowerPointAddin/manifest.xml" download="vbtm-powerpoint-manifest.xml" class="btn-tool" style="text-decoration:none;">⬇ Manifest PPT</a>
+            <a href="../office-addins/VBTM.PowerPointAddin/taskpane.html" target="_blank" class="btn-tool" style="text-decoration:none;">👁 Xem Task Pane</a>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <div class="feature-glass-card" style="margin-top: 12px; border-left: 4px solid #f59e0b; font-size: 0.88rem; color: var(--text-secondary);">
+        <strong>Cách cài nhanh (không cần quyền Admin, không sửa Registry tự động):</strong>
+        Chạy <code>VBTM_Pro_Office_Setup.exe</code> để tự kiểm tra Office 32/64-bit, Build, WebView2 và xuất sẵn 4 tệp Manifest vào <code>%LOCALAPPDATA%\VBTMProOffice\manifests\</code> → mở Word/Excel/PowerPoint/Outlook nạp Manifest cá nhân để hiện nút <strong>VBTM PRO AI</strong> ngay trên thanh Ribbon.
+      </div>
+    </section>
+
+    <!-- Installation & Usage Guide Box -->
+    <section class="features-box" id="guideSection" style="margin-top: 36px; margin-bottom: 36px;">
+      <div class="section-title-wrap">
+        <div>
+          <h2 class="section-heading">Hướng Dẫn Giải Nén &amp; Cài Đặt VBTM Pro 3.6.0 (.ZIP)</h2>
+          <p style="color: var(--text-muted); font-size: 0.90rem;">Quy trình giải nén và cài đặt tự động an toàn trên Windows 10/11 (không cần quyền Admin)</p>
+        </div>
+      </div>
+
+      <div class="features-grid" style="grid-template-columns: 1fr;">
+        <div class="feature-glass-card" style="border-left: 4px solid #0284c7;">
+          <h3 class="feature-title">Quy Trình Giải Nén, Cài Đặt &amp; Sử Dụng</h3>
+          <ol style="margin: 10px 0 0 20px; padding: 0; color: var(--text-secondary); line-height: 1.9; font-size: 0.95rem;">
+            <li>Bấm nút <strong>"Tải VP360-Setup-4.0.0-rc.9.exe"</strong>, đọc kỹ và tích chọn đồng ý <strong>Điều khoản sử dụng</strong> để tải tệp nén về máy.</li>
+            <li>Nhấn chuột phải vào tệp <code>VP360-Setup-4.0.0-rc.9.exe</code> → chọn <strong>Extract All... (Giải nén)</strong> ra thư mục bình thường.</li>
+            <li>Mở thư mục vừa giải nén: Nhấp đúp <code>VBTM-Setup-3.6.0.exe</code> (tích đồng ý điều khoản → nhấn <strong>"★ Cài Đặt &amp; Tích Hợp Word"</strong>) hoặc chạy nhanh <code>Cai_Dat_Ngoai_Tuyen.bat</code> (2 giây).</li>
+            <li>Mở Microsoft Word: Tab <strong>"VBTM Pro 3.6 (05-HD &amp; NĐ30)"</strong> sẽ xuất hiện ngay trên thanh Ribbon.</li>
+          </ol>
+          <div style="font-size: 0.80rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7; word-break: break-all;">
+            <strong>Gói cài đặt chính thức v3.6.0 (ZIP Offline):</strong> <code>VP360-Setup-4.0.0-rc.9.exe</code> (chứa <code>VBTM-Setup-3.6.0.exe</code>) — Mã chuẩn SHA256: <code id="sha256Code">f9b2fd8305dc01415883a31daac66b545aec9402fd4b6dc18e5148c3c6207054</code><br/>
+            <strong>Bộ cài thống nhất Office Add-ins v3.6.0:</strong> <code>VP360-Office-Addins-4.0.0-rc.9.zip</code> — SHA256: <code>4965ea35dfb3babdc79fa74bf62a5ef1448831758d43247cd3b08aba154bc234</code>
+          </div>
+
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <h4 style="margin: 0 0 8px; color: #fef08a; font-size: 0.95rem;">3 Lựa Chọn AI &amp; Câu Hỏi Thường Gặp (FAQ)</h4>
+            <ul style="margin: 0 0 8px 18px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.7;">
+              <li><strong>Ollama Local (Mặc định — Miễn phí, không cần API Key):</strong> Chạy trực tiếp tại <code>http://127.0.0.1:11434</code>. Tải tại <a href="https://ollama.com/download" target="_blank" style="color:#7dd3fc;">ollama.com/download</a>, tải model tiếng Việt <code>ollama pull qwen2.5:3b</code> (1.9GB) hoặc <code>qwen2.5:7b</code> (4.7GB).</li>
+              <li><strong>Google Gemini API (Tùy chọn bổ sung):</strong> Lấy khóa chính thức tại <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#7dd3fc;">aistudio.google.com/app/apikey</a> (không bắt buộc nếu đã dùng Ollama).</li>
+              <li><strong>OpenAI API (Tùy chọn trả phí theo token):</strong> Lấy khóa chính thức tại <a href="https://platform.openai.com/api-keys" target="_blank" style="color:#7dd3fc;">platform.openai.com/api-keys</a> (lưu ý: gói ChatGPT trên web không bao gồm hạn mức OpenAI API; VBTM Pro không bao giờ tự chuyển sang OpenAI trả phí khi chưa được phép).</li>
+              <li><strong>FAQ — VBTM Pro có tự ý chỉnh thể thức khi mở file không?</strong> Không. Mở, nhập, dán hoặc lưu tài liệu giữ nguyên 100% nguyên trạng. Bạn chủ động bấm <em>KT 05-HD / Chuẩn hóa 05-HD</em> hoặc <em>KT NĐ 30 / Chuẩn hóa NĐ 30</em> để xem trước, xác nhận áp dụng và có thể Hoàn tác bất cứ lúc nào.</li>
+            </ul>
+          </div>
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <h4 style="margin: 0 0 8px; color: #fef08a; font-size: 0.95rem;">Nhật Ký Phiên Bản (Đồng bộ từ product-config.json)</h4>
+            <div id="vbtmUnifiedChangelog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="footer-inner">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-weight: 800; font-size: 1.1rem; color: var(--text-main);">Software Hub</span>
+            <span class="card-version" data-vbtm-version>v3.6.0</span>
+          </div>
+          <div class="footer-copy">&copy; 2026 Kho Phần Mềm Chuyên Dụng · VBTM Pro v3.6.0.</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="../index.html#productsSection">Phần mềm</a>
+          <a href="./vietnam-ocr.html">VietNamOCR 3.5 Pro</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL ĐIỀU KHOẢN SỬ DỤNG & XÁC NHẬN TẢI XUỐNG VBTM PRO 3.6.0 -->
+  <div id="vbtmDownloadTermsModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <div style="width:100%;max-width:620px;background:#ffffff;color:#0f172a;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif;">
+      <div style="background:linear-gradient(135deg,#1d4ed8,#2563eb);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+        <div>
+          <div style="font-size:1.08rem;font-weight:800;">📜 Điều Khoản Sử Dụng &amp; Xác Nhận Tải Xuống</div>
+          <div id="vbtmTermsFileDesc" style="font-size:0.84rem;color:#dbeafe;margin-top:2px;">VBTM Pro 3.6.0 (Bản nén .ZIP)</div>
+        </div>
+        <button type="button" onclick="closeVbtmDownloadTerms()" style="background:rgba(255,255,255,0.18);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:700;">✕</button>
+      </div>
+      <div style="padding:18px 22px;">
+        <div style="max-height:240px;overflow-y:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;font-size:0.88rem;line-height:1.65;color:#334155;">
+          <p style="margin:0 0 8px;"><strong>1. Phạm vi &amp; Quyền sử dụng:</strong> VBTM Pro 3.6.0 được cung cấp miễn phí phục vụ công tác soạn thảo, thẩm định, soát lỗi chính tả và chuẩn hóa thể thức văn bản theo <em>Nghị định 30/2020/NĐ-CP</em>, <em>Hướng dẫn 05-HD/VPTW</em> và <em>Quy chuẩn CAND</em>.</p>
+          <p style="margin:0 0 8px;"><strong>2. Cam kết Bảo mật &amp; Ngoại tuyến 100% (Offline-First):</strong> Phần mềm hoạt động độc lập trên máy tính cá nhân, <strong>không gửi nội dung văn bản ra máy chủ bên ngoài</strong>, đảm bảo an toàn bí mật công tác. Trợ lý AI mặc định chạy cục bộ (Ollama Local).</p>
+          <p style="margin:0 0 8px;"><strong>3. Quy trình giải nén &amp; cài đặt:</strong> Gói tải về ở định dạng nén <code>.ZIP</code> tiêu chuẩn. Sau khi tải xong, vui lòng nhấn chuột phải → <strong>Extract All (Giải nén)</strong> rồi mới chạy <code>VBTM-Setup-3.6.0.exe</code> hoặc <code>Cai_Dat_Ngoai_Tuyen.bat</code>.</p>
+          <p style="margin:0;"><strong>4. Trách nhiệm kiểm duyệt cuối cùng:</strong> Các gợi ý chuẩn hóa thể thức và soát lỗi chính tả mang tính hỗ trợ; cán bộ soạn thảo chịu trách nhiệm rà soát lần cuối trước khi trình ký và ban hành văn bản chính thức.</p>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;font-size:0.92rem;font-weight:600;color:#0f172a;">
+          <input type="checkbox" id="vbtmTermsAgreeChk" onchange="toggleVbtmDownloadBtn()" style="width:18px;height:18px;margin-top:2px;accent-color:#2563eb;cursor:pointer;">
+          <span>Tôi đã đọc kỹ và hoàn toàn đồng ý với các Điều khoản sử dụng &amp; Cam kết bảo mật nêu trên.</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
+          <button type="button" onclick="closeVbtmDownloadTerms()" style="padding:9px 18px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:600;cursor:pointer;">Hủy bỏ</button>
+          <button type="button" id="vbtmConfirmDownloadBtn" disabled onclick="confirmVbtmDownload()" style="padding:9px 20px;border-radius:9px;border:none;background:#94a3b8;color:#fff;font-weight:700;cursor:not-allowed;">⬇ Đồng ý &amp; Tải xuống ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      let pendingUrl = '';
+      let pendingName = '';
+      window.openVbtmDownloadTerms = function(ev, url, fileName, desc) {
+        if (ev) ev.preventDefault();
+        pendingUrl = url;
+        pendingName = fileName;
+        const modal = document.getElementById('vbtmDownloadTermsModal');
+        const descEl = document.getElementById('vbtmTermsFileDesc');
+        const chk = document.getElementById('vbtmTermsAgreeChk');
+        const btn = document.getElementById('vbtmConfirmDownloadBtn');
+        if (descEl) descEl.textContent = (desc || fileName) + ' (' + fileName + ')';
+        if (chk) chk.checked = false;
+        if (btn) {
+          btn.disabled = true;
+          btn.style.background = '#94a3b8';
+          btn.style.cursor = 'not-allowed';
+          btn.textContent = '⬇ Đồng ý & Tải ' + fileName;
+        }
+        if (modal) modal.style.display = 'flex';
+        return false;
+      };
+      window.closeVbtmDownloadTerms = function() {
+        const modal = document.getElementById('vbtmDownloadTermsModal');
+        if (modal) modal.style.display = 'none';
+      };
+      window.toggleVbtmDownloadBtn = function() {
+        const chk = document.getElementById('vbtmTermsAgreeChk');
+        const btn = document.getElementById('vbtmConfirmDownloadBtn');
+        if (!chk || !btn) return;
+        btn.disabled = !chk.checked;
+        btn.style.background = chk.checked ? '#2563eb' : '#94a3b8';
+        btn.style.cursor = chk.checked ? 'pointer' : 'not-allowed';
+      };
+      window.confirmVbtmDownload = function() {
+        if (!pendingUrl) return;
+        const a = document.createElement('a');
+        a.href = pendingUrl;
+        a.download = pendingName || '';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        closeVbtmDownloadTerms();
+        if (window.showToast) {
+          window.showToast('✓ Đang tải ' + pendingName + '! Hãy giải nén tệp .ZIP ra thư mục trước khi chạy cài đặt.');
+        }
+      };
+    })();
+  </script>
+
+  <!-- MODAL SO SÁNH TRƯỚC & SAU KHI ÁP DỤNG KẾT QUẢ AI -->
+  <div id="v3CompareModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);align-items:center;justify-content:center;padding:16px;">
+    <div style="width:100%;max-width:960px;background:#111827;border:1.5px solid #facc15;border-radius:16px;padding:18px;color:#fff;max-height:90vh;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="v3CompareTitle" style="color:#facc15;font-size:1rem;">So sánh Trước &amp; Sau</strong>
+        <button type="button" class="btn-tool" onclick="VbtmPro30.closeComparisonModal()">✕ Đóng</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:300px;">
+        <div style="display:flex;flex-direction:column;">
+          <label style="font-size:0.82rem;color:#fca5a5;margin-bottom:4px;">Nội dung gốc (Trước khi xử lý):</label>
+          <textarea id="v3CompareBefore" class="glass-textarea" readonly style="flex:1;min-height:280px;font-family:'Times New Roman',serif;font-size:14px;"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;">
+          <label style="font-size:0.82rem;color:#86efac;margin-bottom:4px;">Nội dung đề xuất (Có thể chỉnh sửa trực tiếp trước khi áp dụng):</label>
+          <textarea id="v3CompareAfter" class="glass-textarea" style="flex:1;min-height:280px;font-family:'Times New Roman',serif;font-size:14px;background:rgba(6,78,59,0.28);"></textarea>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+        <button type="button" class="btn-tool" onclick="VbtmPro30.closeComparisonModal()">✕ Hủy (Giữ nguyên bản gốc)</button>
+        <button type="button" class="btn-tool success" onclick="VbtmPro30.applyComparisonModal()">✅ Xác Nhận Áp Dụng Vào Văn Bản</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/vbtm-security.js?v=407"></script>
+  <script src="../js/vbtm-rule-engine.js?v=407"></script>
+  <script src="../js/vbtm-document-pro.js?v=407"></script>
+  <script src="../js/vbtm-report-admin.js?v=407"></script>
+  <script src="../js/vbtm-v4-workspace.js?v=407"></script>
+  <script src="../js/vietnamese-dictionary.js"></script>
+  <script src="../js/vbtm-ai-service.js"></script>
+  <script src="../js/vbtm-spell-engine.js"></script>
+  <script src="../js/vbtm-docx-engine.js"></script>
+  <script src="../js/vbtm-app.js"></script>
+  <script src="../js/vbtm-pro30.js"></script>
+  <script src="../js/vbtm-format-standards.js"></script>
+  <script src="../js/vbtm-find-replace.js"></script>
+  <script src="../js/vbtm-ecosystem-sync.js"></script>
+</body>
+</html>
+

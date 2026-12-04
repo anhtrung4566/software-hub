@@ -186,29 +186,29 @@ namespace VBTMProSuite
                 y += 33;
             };
 
-            addGroupHeader("1. TỔNG QUAN");
-            addNavBtn("overview", "🏠 Trang chủ Tổng quan");
+            addGroupHeader("1. VP360 OFFICE");
+            addNavBtn("overview", "🏠 VP360 Office (Tổng quan)");
 
-            addGroupHeader("2. XỬ LÝ VĂN BẢN");
+            addGroupHeader("2. VP360 DOCUMENT");
             addNavBtn("editor", "📝 Soạn thảo && 84 mẫu");
             addNavBtn("spell", "✅ Chính tả AI");
             addNavBtn("format", "⚖️ Kiểm tra thể thức");
             addNavBtn("docpro", "📄 Document Pro (DOCX)");
-            addNavBtn("pdfocr", "📑 PDF && OCR");
+            addNavBtn("pdfocr", "📑 VP360 PDF && OCR");
 
             addGroupHeader("3. NGHIỆP VỤ VĂN PHÒNG");
-            addNavBtn("report", "📊 Tổng hợp báo cáo");
+            addNavBtn("report", "📊 VP360 Report (Báo cáo)");
             addNavBtn("docs", "📥 Sổ công văn Đến/Đi");
-            addNavBtn("tasks", "✅ Theo dõi nhiệm vụ");
-            addNavBtn("schedule", "📅 Lịch công tác (.ICS)");
+            addNavBtn("tasks", "✅ VP360 Task (Nhiệm vụ)");
+            addNavBtn("schedule", "📅 VP360 Calendar (.ICS)");
 
-            addGroupHeader("4. CÔNG CỤ THÔNG MINH");
-            addNavBtn("knowledge", "📚 Kho tri thức RAG");
-            addNavBtn("ai", "🤖 Cài đặt AI");
+            addGroupHeader("4. VP360 AI && KNOWLEDGE");
+            addNavBtn("knowledge", "📚 VP360 Knowledge (RAG)");
+            addNavBtn("ai", "🤖 VP360 AI (Cài đặt AI)");
 
-            addGroupHeader("5. HỆ THỐNG && BẢO MẬT");
-            addNavBtn("security", "🔒 Bảo mật Offline");
-            addNavBtn("storage", "💾 Quản lý dữ liệu");
+            addGroupHeader("5. VP360 SECURITY");
+            addNavBtn("security", "🔒 VP360 Security (Offline)");
+            addNavBtn("storage", "💾 Quản lý SQLite");
             addNavBtn("backup", "🛡️ Backup && Restore");
         }
 
@@ -317,7 +317,7 @@ namespace VBTMProSuite
         private Panel BuildOverviewPanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("🏠 TRANG CHỦ TỔNG QUAN — VBTM PRO 4.0.0-RC.8 DESKTOP UNIFIED", 16, 12));
+            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.0.0-RC.9)", 16, 12));
 
             _lblStatDocs = MakeStatCard(p, "Công văn Đến / Đi (SQLite)", "—", 16, 52, Color.FromArgb(56, 189, 248));
             _lblStatTasks = MakeStatCard(p, "Nhiệm vụ (Tổng / Quá hạn)", "—", 242, 52, Color.FromArgb(74, 222, 128));
@@ -334,8 +334,8 @@ namespace VBTMProSuite
             };
             p.Controls.Add(_txtServiceDetails);
 
-            Button btnWeb = MakeActionBtn("🌐 Mở Web Studio (trình duyệt)", 16, 438, 220, Color.FromArgb(2, 132, 199));
-            btnWeb.Click += (s, e) => { try { Process.Start(new ProcessStartInfo(VbtmLocalServiceManager.ActiveBackendUrl + "/products/vbtm-pro.html") { UseShellExecute = true }); } catch { } };
+            Button btnWeb = MakeActionBtn("🌐 Mở VP360 Web Studio", 16, 438, 220, Color.FromArgb(2, 132, 199));
+            btnWeb.Click += (s, e) => { try { Process.Start(new ProcessStartInfo(VbtmLocalServiceManager.ActiveBackendUrl + "/products/vp360.html") { UseShellExecute = true }); } catch { } };
             p.Controls.Add(btnWeb);
 
             Button btnRef = MakeActionBtn("↻ Làm mới số liệu SQLite", 248, 438, 200, Color.FromArgb(5, 150, 105));
@@ -480,7 +480,7 @@ namespace VBTMProSuite
         private Panel BuildTasksPanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("✅ THEO DÕI NHIỆM VỤ & TIẾN ĐỘ (ĐỒNG BỘ WEB · DESKTOP · OUTLOOK SQLITE)", 16, 12));
+            p.Controls.Add(MakeHeading("✅ VP360 TASK — THEO DÕI NHIỆM VỤ & TIẾN ĐỘ (SQLITE CỤC BỘ)", 16, 12));
             _txtTaskTitle = MakeInput(16, 48, 280, "Tên nhiệm vụ");
             _txtTaskOwner = MakeInput(304, 48, 150, "Người phụ trách");
             _txtTaskDue = MakeInput(462, 48, 115, DateTime.Now.AddDays(7).ToString("yyyy-MM-dd"));
@@ -547,7 +547,7 @@ namespace VBTMProSuite
         private Panel BuildSchedulePanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("📅 LỊCH CÔNG TÁC TUẦN & XUẤT OUTLOOK (.ICS)", 16, 12));
+            p.Controls.Add(MakeHeading("📅 VP360 CALENDAR — LỊCH CÔNG TÁC TUẦN & XUẤT iCALENDAR (.ICS)", 16, 12));
             _txtEvtTitle = MakeInput(16, 48, 280, "Nội dung họp / công tác");
             _txtEvtDate = MakeInput(304, 48, 110, DateTime.Now.ToString("yyyy-MM-dd"));
             _txtEvtTime = MakeInput(422, 48, 70, "08:00");
@@ -614,7 +614,7 @@ namespace VBTMProSuite
         private Panel BuildKnowledgePanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("📚 KHO TRI THỨC HYBRID RAG (SQLITE FTS5 + OLLAMA LOCAL — ĐỒNG BỘ WEB & DESKTOP)", 16, 12));
+            p.Controls.Add(MakeHeading("📚 VP360 KNOWLEDGE — KHO TRI THỨC HYBRID RAG (SQLITE FTS5 + OLLAMA)", 16, 12));
             _lblKbCount = new Label { Left = 16, Top = 42, AutoSize = true, ForeColor = Color.FromArgb(148, 163, 184), Text = "Đang tải danh sách tài liệu..." };
             _txtKbTitle = MakeInput(16, 68, 320, "Tên tài liệu (VD: quy_dinh_noi_bo.txt)");
             _txtKbContent = new TextBox { Left = 16, Top = 98, Width = 430, Height = 130, Multiline = true, BackColor = Color.FromArgb(30, 41, 59), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
@@ -667,7 +667,7 @@ namespace VBTMProSuite
         private Panel BuildSecurityPanel()
         {
             var p = new Panel { BackColor = Color.FromArgb(15, 23, 42), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("🔒 CHÍNH SÁCH BẢO MẬT OFFLINE THỐNG NHẤT (SHARED SQLITE SSOT)", 16, 12));
+            p.Controls.Add(MakeHeading("🔒 VP360 SECURITY — CHÍNH SÁCH BẢO MẬT OFFLINE THỐNG NHẤT (SHARED SQLITE)", 16, 12));
             p.Controls.Add(new Label { Left = 16, Top = 52, AutoSize = true, Text = "Chế độ triển khai AI:" });
             _cboSecMode = new ComboBox { Left = 180, Top = 48, Width = 260, DropDownStyle = ComboBoxStyle.DropDownList };
             _cboSecMode.Items.AddRange(new object[] { "LOCAL_ONLY", "HYBRID", "CLOUD" });

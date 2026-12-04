@@ -22,8 +22,20 @@ const CURRENT_SCHEMA_VERSION = 1;
 
 function getDefaultDbPath() {
   if (process.env.VBTM_DB_PATH) return path.resolve(process.env.VBTM_DB_PATH);
+  if (process.env.VP360_DB_PATH) return path.resolve(process.env.VP360_DB_PATH);
   const localApp = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
-  return path.join(localApp, 'VBTMPro', 'vbtm_v4.sqlite3');
+  const vp360Path = path.join(localApp, 'VP360', 'vp360_v4.sqlite3');
+  const legacyPath = path.join(localApp, 'VBTMPro', 'vbtm_v4.sqlite3');
+  // Seamless lossless upgrade: if legacy VBTMPro DB exists and VP360 DB does not, copy once while preserving legacy untouched!
+  if (!fs.existsSync(vp360Path) && fs.existsSync(legacyPath)) {
+    try {
+      fs.mkdirSync(path.dirname(vp360Path), { recursive: true });
+      fs.copyFileSync(legacyPath, vp360Path);
+    } catch (_) {
+      return legacyPath;
+    }
+  }
+  return vp360Path;
 }
 
 function sha256Hex(str) {

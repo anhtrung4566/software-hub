@@ -36,33 +36,33 @@
 
   const NAV_GROUPS = {
     overview: [
-      { id: 'overview', label: '📊 Bảng điều khiển Tổng quan', type: 'unified' }
+      { id: 'overview', label: '🏠 VP360 Office (Tổng quan)', type: 'unified' }
     ],
     doc: [
-      { id: 'editor', label: '📝 Soạn thảo & Xem A4', type: 'legacy', mod: 'all' },
-      { id: 'rules', label: '⚖️ Kiểm tra Thể thức (18 quy tắc)', type: 'unified' },
+      { id: 'editor', label: '📝 VP360 Document (Soạn thảo & A4)', type: 'legacy', mod: 'all' },
+      { id: 'rules', label: '⚖️ Kiểm tra Thể thức (05-HD & NĐ 30)', type: 'unified' },
       { id: 'spell', label: '✅ Kiểm tra Chính tả', type: 'legacy', mod: 'spell' },
       { id: 'docpro', label: '📄 So sánh · Nhất quán · Chuyển mã', type: 'unified' },
-      { id: 'ocr', label: '📑 PDF & OCR (VietNamOCR)', type: 'link', href: './vietnam-ocr.html' }
+      { id: 'ocr', label: '📑 VP360 PDF & OCR (VietNamOCR)', type: 'link', href: './vietnam-ocr.html' }
     ],
     office: [
-      { id: 'report', label: '📊 Tổng hợp Báo cáo', type: 'unified' },
-      { id: 'docs', label: '📥 Sổ Công văn Đến/Đi', type: 'unified' },
-      { id: 'tasks', label: '✅ Nhiệm vụ & Tiến độ', type: 'unified' },
-      { id: 'schedule', label: '📅 Lịch công tác Tuần (.ICS)', type: 'unified' }
+      { id: 'report', label: '📊 VP360 Report (Tổng hợp Báo cáo)', type: 'unified' },
+      { id: 'docs', label: '📥 Sổ Công văn Đến/Đi (SQLite)', type: 'unified' },
+      { id: 'tasks', label: '✅ VP360 Task (Nhiệm vụ & Tiến độ)', type: 'unified' },
+      { id: 'schedule', label: '📅 VP360 Calendar (Lịch tuần .ICS)', type: 'unified' }
     ],
     ai: [
-      { id: 'ai-draft', label: '✍️ Trợ lý AI Soạn thảo', type: 'legacy', mod: 'ai' },
-      { id: 'knowledge', label: '📚 Kho Tri thức & Hỏi đáp RAG', type: 'unified' },
+      { id: 'ai-draft', label: '✍️ VP360 AI (Trợ lý Soạn thảo)', type: 'legacy', mod: 'ai' },
+      { id: 'knowledge', label: '📚 VP360 Knowledge (Kho Tri thức RAG)', type: 'unified' },
       { id: 'library', label: '📖 Thư viện & Căn cứ', type: 'legacy', mod: 'library' },
       { id: 'qr', label: '📱 Mã QR Văn bản', type: 'legacy', mod: 'qr' }
     ],
     system: [
-      { id: 'security', label: '🔒 Bảo mật & Ngoại tuyến', type: 'unified' },
+      { id: 'security', label: '🔒 VP360 Security (Bảo mật Offline)', type: 'unified' },
       { id: 'storage', label: '💾 SQLite · Di chuyển & Sao lưu', type: 'unified' },
       { id: 'history', label: '🕒 Lịch sử tài liệu', type: 'legacy', mod: 'history' },
       { id: 'settings', label: '⚙ Cài đặt AI', type: 'legacy', mod: 'settings' },
-      { id: 'office-hub', label: '🧩 Tích hợp Microsoft Office', type: 'scroll', target: '#officeIntegrationSection' }
+      { id: 'office-hub', label: '🧩 VP360 Office Add-ins (Word · Excel · PowerPoint)', type: 'scroll', target: '#officeIntegrationSection' }
     ]
   };
 
@@ -161,8 +161,8 @@
       <div id="v4PanelOverview" class="v4-unified-panel" style="display:none;padding:18px;border-radius:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.35);color:#f8fafc;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
-            <h3 style="margin:0;color:#38bdf8;font-size:1.15rem;">🏠 Bảng Điều Khiển Tổng Quan VBTM Pro 4.0</h3>
-            <div id="v4OverviewSubtitle" style="font-size:0.84rem;color:#94a3b8;margin-top:3px;">Dữ liệu thống kê thực theo thời gian thực từ kho dữ liệu đang kết nối (không dùng số liệu giả định).</div>
+            <h3 style="margin:0;color:#38bdf8;font-size:1.15rem;">🏠 VP360 Office — Bảng Điều Khiển Tổng Quan (VP360 Smart Office)</h3>
+            <div id="v4OverviewSubtitle" style="font-size:0.84rem;color:#94a3b8;margin-top:3px;">Một nền tảng – Toàn diện nghiệp vụ văn phòng · Dữ liệu thống kê thực từ SQLite cục bộ (VP360 Meeting: 4.1 Experimental).</div>
           </div>
           <button type="button" id="v4OverviewRefreshBtn" class="btn-tool primary">↻ Làm mới số liệu thực</button>
         </div>
@@ -276,7 +276,7 @@
 
       <!-- 6. NHIỆM VỤ & TIẾN ĐỘ -->
       <div id="v4PanelTasks" class="v4-unified-panel" style="display:none;padding:18px;border-radius:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.35);color:#f8fafc;">
-        <h3 style="margin:0 0 10px;color:#38bdf8;">✅ Quản Lý Nhiệm Vụ &amp; Cảnh Báo Quá Hạn (Đồng Bộ Với Outlook Add-in)</h3>
+        <h3 style="margin:0 0 10px;color:#38bdf8;">✅ VP360 Task — Quản Lý Nhiệm Vụ &amp; Cảnh Báo Quá Hạn (SQLite Cục Bộ)</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:12px;background:#0f172a;padding:12px;border-radius:10px;border:1px solid #334155;">
           <input id="v4AdmTaskTitle" placeholder="Tên nhiệm vụ cần giao" style="padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #475569;">
           <input id="v4AdmTaskOwner" placeholder="Người phụ trách" style="padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #475569;">
@@ -293,7 +293,7 @@
 
       <!-- 7. LỊCH CÔNG TÁC TUẦN (.ICS) -->
       <div id="v4PanelSchedule" class="v4-unified-panel" style="display:none;padding:18px;border-radius:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.35);color:#f8fafc;">
-        <h3 style="margin:0 0 10px;color:#38bdf8;">📅 Lịch Công Tác Tuần &amp; Xuất Chuẩn Outlook (.ICS)</h3>
+        <h3 style="margin:0 0 10px;color:#38bdf8;">📅 VP360 Calendar — Lịch Công Tác Tuần &amp; Xuất Chuẩn iCalendar (.ICS)</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;background:#0f172a;padding:12px;border-radius:10px;border:1px solid #334155;">
           <input id="v4AdmEvtTitle" placeholder="Nội dung họp / công tác" style="padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #475569;">
           <input id="v4AdmEvtDate" type="date" style="padding:8px;border-radius:6px;background:#1e293b;color:#fff;border:1px solid #475569;">
@@ -336,7 +336,7 @@
 
       <!-- 9. BẢO MẬT & NGOẠI TUYẾN -->
       <div id="v4PanelSecurity" class="v4-unified-panel" style="display:none;padding:18px;border-radius:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(56,189,248,0.35);color:#f8fafc;">
-        <h3 style="margin:0 0 10px;color:#38bdf8;">🔒 Chính Sách Bảo Mật Thống Nhất (Web · Desktop · 4 Office Add-ins · Backend)</h3>
+        <h3 style="margin:0 0 10px;color:#38bdf8;">🔒 VP360 Security — Chính Sách Bảo Mật Thống Nhất (Web · Desktop · 3 Office Add-ins · Backend)</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
           <div style="background:#0f172a;padding:14px;border-radius:12px;border:1px solid #334155;">
             <label style="display:block;font-weight:600;margin-bottom:6px;">Chế độ Bảo mật Triển khai</label>

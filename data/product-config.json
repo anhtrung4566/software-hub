@@ -19,7 +19,7 @@
       "includes": [
         "VBTM Pro Desktop Windows",
         "VBTM Compatibility Checker (Office 2016–M365, 32/64-bit, WebView2)",
-        "Tích hợp trực tiếp Microsoft Word, Excel, PowerPoint, Outlook (Add-in-only XML Manifest)",
+        "Tích hợp trực tiếp Microsoft Word, Excel, PowerPoint (38 tác vụ · Add-in-only XML Manifest)",
         "Cơ chế Cài đặt / Cập nhật có sao lưu / Sửa chữa / Gỡ sạch"
       ]
     },
@@ -102,20 +102,6 @@
         "8 nghiệp vụ tạo dàn ý slide từ báo cáo Word/Excel, hội nghị, tổng kết",
         "Viết lời thuyết trình (Speaker Notes) & cô đọng nội dung slide",
         "Không bao giờ tự động xóa slide hiện có"
-      ]
-    },
-    {
-      "host": "Outlook",
-      "title": "Tích hợp Microsoft Outlook",
-      "role": "Điểm tích hợp xử lý thư công vụ & trích xuất nhiệm vụ của VBTM Pro",
-      "manifest": "office-addins/VBTM.OutlookAddin/manifest.xml",
-      "taskpane": "office-addins/VBTM.OutlookAddin/taskpane.html",
-      "supportedOffice": "Classic Outlook (Win32) & New Outlook / Outlook on the Web",
-      "status": "Đã triển khai & kiểm định Manifest + API",
-      "features": [
-        "Tự động phân biệt Classic Outlook và New Outlook",
-        "8 nghiệp vụ soạn email, tóm tắt chuỗi thư, trích xuất nhiệm vụ, chuyển thành Công văn",
-        "Không bao giờ tự động gửi thư khi chưa xác nhận"
       ]
     }
   ],

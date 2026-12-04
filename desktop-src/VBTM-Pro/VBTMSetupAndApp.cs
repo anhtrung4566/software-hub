@@ -15,13 +15,13 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("VBTM Pro 4.0.0-rc.8 - He Sinh Thai Van Phong Thong Minh Hop Nhat Toan Dien")]
-[assembly: AssemblyDescription("VBTM Pro 4.0.0-rc.8: Complete 15-Module Desktop Unified Workspace, Automatic Local Service Manager, Standalone Packages, Hardened SQLite SSOT")]
-[assembly: AssemblyCompany("Software Hub")]
-[assembly: AssemblyProduct("VBTM Pro 4.0.0-rc.8")]
-[assembly: AssemblyVersion("4.0.0.8")]
-[assembly: AssemblyFileVersion("4.0.0.8")]
-[assembly: AssemblyInformationalVersion("4.0.0-rc.8")]
+[assembly: AssemblyTitle("VP360 – He Sinh Thai Van Phong Thong Minh (VP360 Smart Office 4.0.0-rc.9)")]
+[assembly: AssemblyDescription("VP360 Smart Office 4.0.0-rc.9: Mot nen tang – Toan dien nghiep vu van phong. Hop nhat 10 phan he VP360, SQLite cuc bo, 3 Office Add-ins (Word/Excel/PowerPoint).")]
+[assembly: AssemblyCompany("VP360 Smart Office")]
+[assembly: AssemblyProduct("VP360 Smart Office 4.0.0-rc.9")]
+[assembly: AssemblyVersion("4.0.0.9")]
+[assembly: AssemblyFileVersion("4.0.0.9")]
+[assembly: AssemblyInformationalVersion("4.0.0-rc.9")]
 
 namespace VBTMProSuite
 {
@@ -6279,7 +6279,9 @@ namespace VBTMProSuite
             this.Controls.Add(topBar);
             this.Controls.Add(lblStatus);
 
-            // HỢP NHẤT TOÀN BỘ 15 PHÂN HỆ TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (RC.8)
+            // HỢP NHẤT TOÀN BỘ 10 PHÂN HỆ VP360 TRỰC TIẾP TRONG CỬA SỔ DESKTOP CHÍNH (RC.9)
+            this.Text = "VP360 – Hệ sinh thái văn phòng thông minh (VP360 Smart Office 4.0.0-rc.9)";
+            try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             UnifiedWorkspace = new VbtmUnifiedWorkspaceController(
                 this,
                 mainArea,

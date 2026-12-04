@@ -147,7 +147,7 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ status: 'ok', service: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.8', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
+    res.end(JSON.stringify({ status: 'ok', service: 'VP360-Smart-Office-Local-Backend', legacyService: 'VBTM-Pro-Local-Backend', version: '4.0.0-rc.9', host: HOST, offlineLockdown: OFFLINE_LOCKDOWN, aiProxyEnabled: !OFFLINE_LOCKDOWN && Boolean(process.env.GEMINI_API_KEY), timestamp: new Date().toISOString() }));
     return;
   }
 

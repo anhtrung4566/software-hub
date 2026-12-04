@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="vpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="vpRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#vpBg)" stroke="#38bdf8" stroke-width="4"/>
+  <!-- 360 Ecosystem Orbit Ring -->
+  <circle cx="128" cy="128" r="88" fill="none" stroke="url(#vpRing)" stroke-width="6" stroke-dasharray="430 65" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="195" cy="70" r="8" fill="#38bdf8"/>
+  <!-- Clean Geometric VP360 Monogram -->
+  <text x="128" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="64" fill="#ffffff" letter-spacing="2">VP</text>
+  <text x="128" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="44" fill="#38bdf8" letter-spacing="3">360</text>
+</svg>

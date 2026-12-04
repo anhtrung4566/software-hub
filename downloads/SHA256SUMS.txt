@@ -1,4 +1,4 @@
-﻿1beb5f8e64129ced1b43b475455df6bed29e60371d30d2c75a8902939815579f  VBTM-Pro-Setup-4.0.0-rc.8.exe
-ab6e6c091500fec79e66430f717cc0c7ee6f58eef8249882ffae2b76dd7abe2a  VBTM-Pro-Setup-4.0.0-rc.8.zip
-77c93477e68cbcde8ab82bfec002b964fadcff332698474bc5fe60e032d135bb  VBTM-Pro-Portable-4.0.0-rc.8.zip
-94a92a52f8a5d451f0b59e228d0c50f62a4e80a932f67211f018d4a1e75e1761  VBTM-Pro-Office-Addins-4.0.0-rc.8.zip
+﻿c163af2193e544d3bb58d5f14ea890cc4d508705a88d7dc0257115a43f6bc1b3  VP360-Setup-4.0.0-rc.9.exe
+a8bda4458eebbee1d48269cf3b60074bd239816c6db57e9398375fe7dff4934a  VP360-Portable-4.0.0-rc.9.zip
+58cca007fad3899218268c670b86bb01417aaccb4a4b884e1be7cf25efe53710  VP360-Office-Addins-4.0.0-rc.9.zip
+a3bdd3366a95d8c6d49974c8bf5c5c8425bf3fd5c7993a3c7b110a9024c0a55a  VP360-Offline-Dependencies-4.0.0-rc.9.zip

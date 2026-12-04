@@ -1,0 +1,71 @@
+/* VP360 – Smart Office Official Theme (Deep Navy · Tech Blue · Crisp White · Slate Gray) */
+:root,
+html[data-theme="dark"] {
+  --vp360-navy: #0f172a;
+  --vp360-blue-deep: #1e3a8a;
+  --vp360-blue-tech: #0284c7;
+  --vp360-cyan: #38bdf8;
+  --vp360-gray: #64748b;
+  --bg-primary: #0b1220;
+  --bg-secondary: #0f172a;
+  --accent-color: #38bdf8;
+  --accent-secondary: #0284c7;
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --glass-bg: rgba(15, 23, 42, 0.84);
+  --glass-border: rgba(56, 189, 248, 0.28);
+}
+
+html[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --accent-color: #0284c7;
+  --accent-secondary: #1e3a8a;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(30, 58, 138, 0.22);
+}
+
+body.vp360-theme {
+  background: linear-gradient(145deg, #0b1220 0%, #0f172a 50%, #172554 100%) !important;
+  color: var(--text-main);
+}
+
+html[data-theme="light"] body.vp360-theme {
+  background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 55%, #e2e8f0 100%) !important;
+  color: #0f172a;
+}
+
+body.vp360-theme .ambient-blob.blob-1 { background: radial-gradient(circle, rgba(2, 132, 199, 0.28), transparent 70%) !important; }
+body.vp360-theme .ambient-blob.blob-2 { background: radial-gradient(circle, rgba(30, 58, 138, 0.32), transparent 70%) !important; }
+body.vp360-theme .ambient-blob.blob-3 { background: radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 70%) !important; }
+body.vp360-theme .ambient-blob.blob-4 { background: radial-gradient(circle, rgba(15, 23, 42, 0.40), transparent 70%) !important; }
+
+body.vp360-theme .btn-glass-primary,
+body.vp360-theme .btn-tool.primary {
+  background: linear-gradient(135deg, #1e3a8a, #0284c7) !important;
+  color: #ffffff !important;
+  border-color: #38bdf8 !important;
+}
+
+body.vp360-theme .card-version,
+body.vp360-theme .badge-featured {
+  background: rgba(2, 132, 199, 0.20) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+html[data-theme="light"] body.vp360-theme .card-version,
+html[data-theme="light"] body.vp360-theme .badge-featured {
+  background: rgba(2, 132, 199, 0.12) !important;
+  color: #1e3a8a !important;
+}
+
+body.vp360-theme .detail-hero-box,
+body.vp360-theme .features-box,
+body.vp360-theme .glass-nav {
+  border-color: rgba(56, 189, 248, 0.30) !important;
+}
