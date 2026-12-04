@@ -29,7 +29,7 @@ namespace VBTMProSuite
         private Panel _moduleHostPanel;
         private Label _lblTopServiceStatus;
         private Button _btnThemeToggle;
-        private bool _darkMode = true;
+        private bool _darkMode = false;
         private string _activeView = "overview";
         private VbtmServiceStatus _lastStatus;
         private Vp360ReminderService _reminderService;
@@ -71,7 +71,7 @@ namespace VBTMProSuite
             {
                 Dock = DockStyle.Top,
                 Height = 36,
-                BackColor = Color.FromArgb(36, 24, 24),
+                BackColor = Color.FromArgb(248, 247, 244),
                 Padding = new Padding(10, 4, 10, 4)
             };
 
@@ -90,7 +90,7 @@ namespace VBTMProSuite
                 Text = "↻ Kiểm tra / Khởi động dịch vụ",
                 Dock = DockStyle.Right,
                 Width = 195,
-                BackColor = Color.FromArgb(185, 28, 28),
+                BackColor = Color.FromArgb(130, 13, 22),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 8.2f, FontStyle.Bold)
@@ -103,7 +103,7 @@ namespace VBTMProSuite
                 Text = "☀️ Sáng / Tối",
                 Dock = DockStyle.Right,
                 Width = 96,
-                BackColor = Color.FromArgb(101, 11, 11),
+                BackColor = Color.FromArgb(130, 13, 22),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 8.2f, FontStyle.Bold)
@@ -116,7 +116,7 @@ namespace VBTMProSuite
             {
                 Dock = DockStyle.Left,
                 Width = 225,
-                BackColor = Color.FromArgb(36, 24, 24),
+                BackColor = Color.FromArgb(248, 247, 244),
                 AutoScroll = true,
                 Padding = new Padding(8, 8, 8, 12)
             };
@@ -126,7 +126,7 @@ namespace VBTMProSuite
             _moduleHostPanel = new Panel
             {
                 Dock = DockStyle.Fill,
-                BackColor = Color.FromArgb(36, 24, 24),
+                BackColor = Color.FromArgb(248, 247, 244),
                 Visible = false,
                 AutoScroll = true
             };
@@ -175,13 +175,13 @@ namespace VBTMProSuite
                     Width = 198,
                     Height = 30,
                     TextAlign = ContentAlignment.MiddleLeft,
-                    BackColor = Color.FromArgb(101, 11, 11),
+                    BackColor = Color.FromArgb(130, 13, 22),
                     ForeColor = Color.White,
                     FlatStyle = FlatStyle.Flat,
                     Font = new Font("Segoe UI", 8.6f, FontStyle.Regular),
                     Padding = new Padding(6, 0, 0, 0)
                 };
-                btn.FlatAppearance.BorderColor = Color.FromArgb(101, 11, 11);
+                btn.FlatAppearance.BorderColor = Color.FromArgb(130, 13, 22);
                 btn.Click += (s, e) => NavigateTo(id);
                 _sidebarPanel.Controls.Add(btn);
                 _navButtons[id] = btn;
@@ -222,8 +222,8 @@ namespace VBTMProSuite
             foreach (var kv in _navButtons)
             {
                 bool active = kv.Key == viewId;
-                kv.Value.BackColor = active ? Color.FromArgb(185, 28, 28) : (_darkMode ? Color.FromArgb(101, 11, 11) : Color.FromArgb(253, 230, 138));
-                kv.Value.ForeColor = active ? Color.White : (_darkMode ? Color.White : Color.FromArgb(36, 24, 24));
+                kv.Value.BackColor = active ? Color.FromArgb(130, 13, 22) : (_darkMode ? Color.FromArgb(130, 13, 22) : Color.White);
+                kv.Value.ForeColor = active ? Color.White : (_darkMode ? Color.White : Color.FromArgb(248, 247, 244));
             }
 
             bool isLegacyEditor = (viewId == "editor" || viewId == "spell" || viewId == "format" || viewId == "ai");
@@ -261,9 +261,9 @@ namespace VBTMProSuite
         public void ToggleTheme()
         {
             _darkMode = !_darkMode;
-            Color bg = _darkMode ? Color.FromArgb(36, 24, 24) : Color.FromArgb(255, 249, 239);
-            Color fg = _darkMode ? Color.White : Color.FromArgb(36, 24, 24);
-            _sidebarPanel.BackColor = _darkMode ? Color.FromArgb(36, 24, 24) : Color.FromArgb(255, 249, 239);
+            Color bg = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(248, 247, 244);
+            Color fg = _darkMode ? Color.White : Color.FromArgb(248, 247, 244);
+            _sidebarPanel.BackColor = _darkMode ? Color.FromArgb(248, 247, 244) : Color.FromArgb(248, 247, 244);
             _moduleHostPanel.BackColor = bg;
             foreach (var p in _viewPanels.Values)
             {
@@ -318,10 +318,10 @@ namespace VBTMProSuite
 
         private Panel BuildOverviewPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
-            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.1.0-RC.4)", 16, 12));
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
+            p.Controls.Add(MakeHeading("🏠 VP360 OFFICE — HỆ SINH THÁI VĂN PHÒNG THÔNG MINH (4.1.0-RC.5)", 16, 12));
 
-            _lblStatDocs = MakeStatCard(p, "Công văn Đến / Đi (SQLite)", "—", 16, 52, Color.FromArgb(255, 215, 0));
+            _lblStatDocs = MakeStatCard(p, "Công văn Đến / Đi (SQLite)", "—", 16, 52, Color.FromArgb(201, 162, 77));
             _lblStatTasks = MakeStatCard(p, "Nhiệm vụ (Tổng / Quá hạn)", "—", 242, 52, Color.FromArgb(74, 222, 128));
             _lblStatEvents = MakeStatCard(p, "Lịch công tác Tuần", "—", 468, 52, Color.FromArgb(192, 132, 252));
             _lblStatKb = MakeStatCard(p, "Kho Tri thức (Tài liệu RAG)", "—", 694, 52, Color.FromArgb(250, 204, 21));
@@ -336,7 +336,7 @@ namespace VBTMProSuite
             };
             p.Controls.Add(_txtServiceDetails);
 
-            Button btnWeb = MakeActionBtn("🌐 Mở VP360 Web Studio", 16, 438, 220, Color.FromArgb(185, 28, 28));
+            Button btnWeb = MakeActionBtn("🌐 Mở VP360 Web Studio", 16, 438, 220, Color.FromArgb(130, 13, 22));
             btnWeb.Click += (s, e) => { try { Process.Start(new ProcessStartInfo(VbtmLocalServiceManager.ActiveBackendUrl + "/products/vp360.html") { UseShellExecute = true }); } catch { } };
             p.Controls.Add(btnWeb);
 
@@ -400,7 +400,7 @@ namespace VBTMProSuite
 
         private Panel BuildEmbeddedDocProPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📄 DOCUMENT PRO — 5 CÔNG CỤ XỬ LÝ DOCX NATIVE C# (100% OFFLINE)", 16, 12));
             // Embed the 5-tab native DOCX Pro control directly inside the panel (not a detached popup!)
             var hubHost = new VbtmDocxProHubForm { TopLevel = false, FormBorderStyle = FormBorderStyle.None, Dock = DockStyle.Fill, Visible = true };
@@ -412,7 +412,7 @@ namespace VBTMProSuite
 
         private Panel BuildDocsPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📥 SỔ CÔNG VĂN ĐẾN / ĐI (ĐỒNG BỘ TRỰC TIẾP SQLITE CỤC BỘ)", 16, 12));
             _cboDocDir = new ComboBox { Left = 16, Top = 48, Width = 95, DropDownStyle = ComboBoxStyle.DropDownList };
             _cboDocDir.Items.AddRange(new object[] { "IN", "OUT" }); _cboDocDir.SelectedIndex = 0;
@@ -444,7 +444,7 @@ namespace VBTMProSuite
                 try { VbtmLocalServiceManager.HttpRequestJson("PUT", VbtmLocalServiceManager.ActiveBackendUrl + "/api/v4/admin/docs/" + Uri.EscapeDataString(id), new { direction = dir, status = "Hoàn thành" }); LoadDocsGrid(); }
                 catch (Exception ex) { MessageBox.Show("Lỗi cập nhật: " + ex.Message); }
             };
-            Button btnDel = MakeActionBtn("✕ Xóa dòng chọn", 200, 84, 135, Color.FromArgb(185, 28, 28));
+            Button btnDel = MakeActionBtn("✕ Xóa dòng chọn", 200, 84, 135, Color.FromArgb(130, 13, 22));
             btnDel.Click += (s, e) =>
             {
                 if (_gridDocs.CurrentRow == null) return;
@@ -453,7 +453,7 @@ namespace VBTMProSuite
                 try { VbtmLocalServiceManager.HttpRequestJson("DELETE", VbtmLocalServiceManager.ActiveBackendUrl + "/api/v4/admin/docs/" + Uri.EscapeDataString(id) + "?direction=" + dir, null); LoadDocsGrid(); }
                 catch (Exception ex) { MessageBox.Show("Lỗi xóa: " + ex.Message); }
             };
-            Button btnRef = MakeActionBtn("↻ Tải lại từ SQLite", 344, 84, 145, Color.FromArgb(101, 11, 11));
+            Button btnRef = MakeActionBtn("↻ Tải lại từ SQLite", 344, 84, 145, Color.FromArgb(130, 13, 22));
             btnRef.Click += (s, e) => LoadDocsGrid();
 
             _gridDocs = MakeGrid(16, 124, 895, 420);
@@ -481,7 +481,7 @@ namespace VBTMProSuite
 
         private Panel BuildTasksPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("✅ VP360 TASK — THEO DÕI NHIỆM VỤ & TIẾN ĐỘ (SQLITE CỤC BỘ)", 16, 12));
             _txtTaskTitle = MakeInput(16, 48, 280, "Tên nhiệm vụ");
             _txtTaskOwner = MakeInput(304, 48, 150, "Người phụ trách");
@@ -504,7 +504,7 @@ namespace VBTMProSuite
                 }
                 catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
             };
-            Button btnDone = MakeActionBtn("✓ Hoàn thành nhiệm vụ", 16, 84, 175, Color.FromArgb(185, 28, 28));
+            Button btnDone = MakeActionBtn("✓ Hoàn thành nhiệm vụ", 16, 84, 175, Color.FromArgb(130, 13, 22));
             btnDone.Click += (s, e) =>
             {
                 if (_gridTasks.CurrentRow == null) return;
@@ -512,7 +512,7 @@ namespace VBTMProSuite
                 try { VbtmLocalServiceManager.HttpRequestJson("PUT", VbtmLocalServiceManager.ActiveBackendUrl + "/api/v4/admin/tasks/" + Uri.EscapeDataString(id), new { status = "Hoàn thành" }); LoadTasksGrid(); }
                 catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
             };
-            Button btnDel = MakeActionBtn("✕ Xóa", 200, 84, 90, Color.FromArgb(185, 28, 28));
+            Button btnDel = MakeActionBtn("✕ Xóa", 200, 84, 90, Color.FromArgb(130, 13, 22));
             btnDel.Click += (s, e) =>
             {
                 if (_gridTasks.CurrentRow == null) return;
@@ -520,7 +520,7 @@ namespace VBTMProSuite
                 try { VbtmLocalServiceManager.HttpRequestJson("DELETE", VbtmLocalServiceManager.ActiveBackendUrl + "/api/v4/admin/tasks/" + Uri.EscapeDataString(id), null); LoadTasksGrid(); }
                 catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
             };
-            Button btnRef = MakeActionBtn("↻ Tải lại", 298, 84, 100, Color.FromArgb(101, 11, 11));
+            Button btnRef = MakeActionBtn("↻ Tải lại", 298, 84, 100, Color.FromArgb(130, 13, 22));
             btnRef.Click += (s, e) => LoadTasksGrid();
 
             _gridTasks = MakeGrid(16, 124, 895, 420);
@@ -548,7 +548,7 @@ namespace VBTMProSuite
 
         private Panel BuildSchedulePanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📅 VP360 CALENDAR — LỊCH CÔNG TÁC TUẦN & XUẤT iCALENDAR (.ICS)", 16, 12));
             _txtEvtTitle = MakeInput(16, 48, 280, "Nội dung họp / công tác");
             _txtEvtDate = MakeInput(304, 48, 110, DateTime.Now.ToString("yyyy-MM-dd"));
@@ -570,7 +570,7 @@ namespace VBTMProSuite
                 }
                 catch (Exception ex) { MessageBox.Show("Lỗi: " + ex.Message); }
             };
-            Button btnIcs = MakeActionBtn("⬇ Xuất .ICS", 790, 46, 110, Color.FromArgb(101, 11, 11));
+            Button btnIcs = MakeActionBtn("⬇ Xuất .ICS", 790, 46, 110, Color.FromArgb(130, 13, 22));
             btnIcs.Click += (s, e) =>
             {
                 using (var dlg = new SaveFileDialog { Filter = "iCalendar (*.ics)|*.ics", FileName = "vbtm-lich-tuan.ics" })
@@ -615,11 +615,11 @@ namespace VBTMProSuite
 
         private Panel BuildKnowledgePanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📚 VP360 KNOWLEDGE — KHO TRI THỨC HYBRID RAG (SQLITE FTS5 + OLLAMA)", 16, 12));
             _lblKbCount = new Label { Left = 16, Top = 42, AutoSize = true, ForeColor = Color.FromArgb(148, 163, 184), Text = "Đang tải danh sách tài liệu..." };
             _txtKbTitle = MakeInput(16, 68, 320, "Tên tài liệu (VD: quy_dinh_noi_bo.txt)");
-            _txtKbContent = new TextBox { Left = 16, Top = 98, Width = 430, Height = 130, Multiline = true, BackColor = Color.FromArgb(101, 11, 11), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
+            _txtKbContent = new TextBox { Left = 16, Top = 98, Width = 430, Height = 130, Multiline = true, BackColor = Color.FromArgb(130, 13, 22), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
             Button btnIngest = MakeActionBtn("+ Nạp tài liệu vào SQLite RAG", 16, 236, 230, Color.FromArgb(5, 150, 105));
             btnIngest.Click += (s, e) =>
             {
@@ -668,7 +668,7 @@ namespace VBTMProSuite
 
         private Panel BuildSecurityPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("🔒 VP360 SECURITY — CHÍNH SÁCH BẢO MẬT OFFLINE THỐNG NHẤT (SHARED SQLITE)", 16, 12));
             p.Controls.Add(new Label { Left = 16, Top = 52, AutoSize = true, Text = "Chế độ triển khai AI:" });
             _cboSecMode = new ComboBox { Left = 180, Top = 48, Width = 260, DropDownStyle = ComboBoxStyle.DropDownList };
@@ -725,7 +725,7 @@ namespace VBTMProSuite
 
         private Panel BuildReportPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📊 TỔNG HỢP BÁO CÁO ĐA ĐƠN VỊ (KHÔNG GÁN THIẾU = 0)", 16, 12));
             Button btnCsv = MakeActionBtn("📂 Chọn các tệp CSV đơn vị để tổng hợp", 16, 52, 280, Color.FromArgb(37, 99, 235));
             btnCsv.Click += (s, e) =>
@@ -758,10 +758,10 @@ namespace VBTMProSuite
 
         private Panel BuildPdfOcrPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("📑 PDF & OCR CỤC BỘ (BẢO TOÀN VIETNAMOCR PRO)", 16, 12));
             p.Controls.Add(new Label { Left = 16, Top = 56, Width = 860, Height = 50, Text = "Mở phân hệ PDF & OCR (PDF.js 6.5.438 cục bộ, không gọi CDN ngoài) trực tiếp trên máy chủ cục bộ VBTM Pro:" });
-            Button btnOcr = MakeActionBtn("🚀 Mở PDF & OCR Cục bộ (VietNamOCR)", 16, 110, 290, Color.FromArgb(185, 28, 28));
+            Button btnOcr = MakeActionBtn("🚀 Mở PDF & OCR Cục bộ (VietNamOCR)", 16, 110, 290, Color.FromArgb(130, 13, 22));
             btnOcr.Click += (s, e) => { try { Process.Start(new ProcessStartInfo(VbtmLocalServiceManager.ActiveBackendUrl + "/products/vietnam-ocr.html") { UseShellExecute = true }); } catch { } };
             p.Controls.Add(btnOcr);
             return p;
@@ -769,9 +769,9 @@ namespace VBTMProSuite
 
         private Panel BuildStoragePanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("💾 QUẢN LÝ DỮ LIỆU SQLITE & DI CHUYỂN CÓ KIỂM SOÁT", 16, 12));
-            _txtStorageInfo = new TextBox { Left = 16, Top = 52, Width = 895, Height = 180, Multiline = true, ReadOnly = true, BackColor = Color.FromArgb(2, 6, 23), ForeColor = Color.FromArgb(253, 230, 138), Font = new Font("Consolas", 9.5f) };
+            _txtStorageInfo = new TextBox { Left = 16, Top = 52, Width = 895, Height = 180, Multiline = true, ReadOnly = true, BackColor = Color.FromArgb(2, 6, 23), ForeColor = Color.White, Font = new Font("Consolas", 9.5f) };
             Button btnMig = MakeActionBtn("📥 Nhập gói Migration JSON từ trình duyệt (Atomic Transaction)", 16, 246, 400, Color.FromArgb(37, 99, 235));
             btnMig.Click += (s, e) =>
             {
@@ -801,7 +801,7 @@ namespace VBTMProSuite
 
         private Panel BuildBackupPanel()
         {
-            var p = new Panel { BackColor = Color.FromArgb(36, 24, 24), ForeColor = Color.White };
+            var p = new Panel { BackColor = Color.FromArgb(248, 247, 244), ForeColor = Color.White };
             p.Controls.Add(MakeHeading("🛡️ SAO LƯU & KHÔI PHỤC SQLITE (SHA-256 VERIFIED · LOẠI TRỪ API KEY)", 16, 12));
             Button btnExp = MakeActionBtn("⬇ Xuất Backup SQLite JSON (SHA-256)", 16, 54, 270, Color.FromArgb(5, 150, 105));
             btnExp.Click += (s, e) =>
@@ -842,12 +842,12 @@ namespace VBTMProSuite
 
         private Label MakeHeading(string text, int x, int y)
         {
-            return new Label { Text = text, Left = x, Top = y, AutoSize = true, ForeColor = Color.FromArgb(255, 215, 0), Font = new Font("Segoe UI", 11f, FontStyle.Bold) };
+            return new Label { Text = text, Left = x, Top = y, AutoSize = true, ForeColor = Color.FromArgb(201, 162, 77), Font = new Font("Segoe UI", 11f, FontStyle.Bold) };
         }
 
         private Label MakeStatCard(Panel parent, string title, string val, int x, int y, Color valColor)
         {
-            var card = new Panel { Left = x, Top = y, Width = 214, Height = 82, BackColor = Color.FromArgb(101, 11, 11), BorderStyle = BorderStyle.FixedSingle };
+            var card = new Panel { Left = x, Top = y, Width = 214, Height = 82, BackColor = Color.FromArgb(130, 13, 22), BorderStyle = BorderStyle.FixedSingle };
             card.Controls.Add(new Label { Text = title, Left = 10, Top = 10, AutoSize = true, ForeColor = Color.FromArgb(148, 163, 184), Font = new Font("Segoe UI", 8.2f) });
             var lblVal = new Label { Text = val, Left = 10, Top = 36, AutoSize = true, ForeColor = valColor, Font = new Font("Segoe UI", 16f, FontStyle.Bold) };
             card.Controls.Add(lblVal);
@@ -857,7 +857,7 @@ namespace VBTMProSuite
 
         private TextBox MakeInput(int x, int y, int w, string initial)
         {
-            return new TextBox { Left = x, Top = y, Width = w, Text = initial, BackColor = Color.FromArgb(101, 11, 11), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
+            return new TextBox { Left = x, Top = y, Width = w, Text = initial, BackColor = Color.FromArgb(130, 13, 22), ForeColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
         }
 
         private Button MakeActionBtn(string text, int x, int y, int w, Color bg)

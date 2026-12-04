@@ -1,17 +1,17 @@
-/* VP360 Smart Office AI Office Add-in — Red & Gold Unified Task Pane Styles */
+/* VP360 Smart Office AI Office Add-in — Restrained Fluent Red & Gold Task Pane */
 :root {
-  --vbtm-red: #B91C1C;
-  --vbtm-red-dark: #8B0000;
-  --vbtm-burgundy: #650B0B;
-  --vbtm-gold: #D4A017;
-  --vbtm-gold-bright: #FFD700;
-  --vbtm-bg: #FFF9EF;
+  --vbtm-red: #820D16;
+  --vbtm-red-dark: #550810;
+  --vbtm-burgundy: #550810;
+  --vbtm-gold: #C9A24D;
+  --vbtm-gold-bright: #C9A24D;
+  --vbtm-bg: #F8F7F4;
   --vbtm-card: #FFFFFF;
-  --vbtm-border: #E5C78A;
-  --vbtm-text: #241818;
-  --vbtm-muted: #650B0B;
-  --vbtm-green: #16A34A;
-  --vbtm-blue: #8B0000;
+  --vbtm-border: #E7E0D6;
+  --vbtm-text: #242424;
+  --vbtm-muted: #6B625C;
+  --vbtm-green: #15803D;
+  --vbtm-blue: #820D16;
 }
 
 * { box-sizing: border-box; }

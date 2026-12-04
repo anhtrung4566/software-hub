@@ -7,12 +7,12 @@ const DEFAULT_PRODUCTS = [
   {
     id: "vp360",
     name: "VP360 Smart Office",
-    version: "4.1.0-rc.4",
+    version: "4.1.0-rc.5",
     channel: "rc",
     category: "office-suite",
-    setupFile: "VP360-Setup-4.1.0-rc.4.exe",
+    setupFile: "VP360-Setup-4.1.0-rc.5-x64.exe",
     pageUrl: "./products/vp360.html",
-    badge: "Kế thừa VBTM Pro · 4.1.0-rc.4",
+    badge: "Kế thừa VBTM Pro · 4.1.0-rc.5",
     platform: "Windows 10/11 · Web · 3 Office Add-ins",
     tagline: "Một nền tảng – Toàn diện nghiệp vụ văn phòng: Soạn thảo 05-HD/VPTW & NĐ 30, Sổ công văn, Kanban, Lịch âm dương, KPI & AI Offline",
     shortDesc: "VP360 Smart Office kế thừa toàn bộ lõi VBTM Pro: chuẩn hóa thể thức 05-HD/VPTW & Nghị định 30/2020/NĐ-CP, 84 mẫu văn bản, chính tả AI 6 tầng Offline, SQLite dùng chung, Kanban, Lịch âm dương, KPI (DOCX/XLSX/PDF/CSV), tích hợp 3 Office Add-ins (Word, Excel, PowerPoint) và kết nối trực tiếp VietNamOCR Pro.",
@@ -22,12 +22,12 @@ const DEFAULT_PRODUCTS = [
   {
     id: "vietnam-ocr",
     name: "VietNamOCR Pro",
-    version: "3.5.1",
+    version: "3.5.2",
     channel: "stable",
     category: "ocr",
-    setupFile: "VietNamOCR-Setup-3.5.1-x64.zip",
+    setupFile: "VietNamOCR-Setup-3.5.2-x64.exe",
     pageUrl: "./products/vietnam-ocr.html",
-    badge: "Stable 3.5.1 · Giữ Thể Thức 1:1",
+    badge: "Bản 3.5.2 · Số hóa PDF & Ảnh",
     platform: "Windows 10/11 x64 · Web Studio",
     tagline: "Số hóa PDF & Ảnh Scan Tiếng Việt sang Word / Excel / PDF 2 lớp giữ nguyên thể thức 1:1 & chuyển thẳng sang VP360",
     shortDesc: "Nhận diện chữ Tiếng Việt từ ảnh và tài liệu PDF nhiều trang bằng AI Neural OCR, tự động nối dòng đoạn văn, bóc tách bảng biểu đa trang, xuất Word (.doc), Excel (.xls), PDF 2 lớp chuẩn Unicode và gửi kết quả trực tiếp sang VP360 Smart Office qua Document Exchange v1.0.",
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initThemeToggle() {
-  const savedTheme = localStorage.getItem('moniter-theme') || 'dark';
+  const savedTheme = localStorage.getItem('moniter-theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
@@ -109,7 +109,7 @@ async function loadProductsGrid() {
   } catch (e) {}
 
   try {
-    const res = await fetch('./data/products.json?v=414', { cache: 'no-store' });
+    const res = await fetch('./data/products.json?v=415', { cache: 'no-store' });
     if (res.ok) {
       const data = (await res.json()).filter(p => !REMOVED_APP_IDS.has(p.id));
       if (Array.isArray(data) && data.length > 0) {

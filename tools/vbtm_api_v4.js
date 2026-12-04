@@ -17,6 +17,7 @@ const { execFile } = require('child_process');
 const { getDb } = require('./vbtm_db.js');
 const vp360 = require('./vp360_engines.js');
 const kpiExport = require('./vp360_kpi_export.js');
+const docMgmt = require('./vp360_doc_mgmt.js');
 let lastExchangeEnvelope = null;
 
 const MAX_JSON_BYTES = 2 * 1024 * 1024;
@@ -107,7 +108,7 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
         ok: true,
         status: 'ok',
         product: 'VP360 Smart Office',
-        version: '4.1.0-rc.4',
+        version: '4.1.0-rc.5',
         storage: 'sqlite3',
         sqliteOk,
         dbPath: db.dbPath,
@@ -379,6 +380,63 @@ async function handleApiV4(req, res, parsedUrl, pathname) {
     }
     if (pathname === '/api/v4/exchange/latest' && method === 'GET') {
       return sendJson(res, 200, { ok: true, envelope: lastExchangeEnvelope });
+    }
+
+    // 12. Document Management Register, Automated Reporting (Week/Month/Quarter/6M/Year) & Google Sheets Sync
+    if (pathname === '/api/v4/docs/register' && method === 'GET') {
+      const q = parsedUrl.query || {};
+      const items = docMgmt.listRegisterDocs(db.db, { register_type: q.type, status: q.status, lead_unit: q.unit });
+      const report = docMgmt.computeDocReport(items, q.period || 'month');
+      return sendJson(res, 200, { ok: true, items, summary: { total: report.total, incoming: report.incoming, outgoing: report.outgoing, internal: report.internal, completed: report.completed, inProgress: report.inProgress, overdue: report.overdue, completionRate: report.completionRate } });
+    }
+    if (pathname === '/api/v4/docs/register' && method === 'POST') {
+      const body = await readJsonBody(req);
+      const saved = docMgmt.upsertRegisterDoc(db.db, body);
+      return sendJson(res, 201, { ok: true, item: saved });
+    }
+    if (pathname === '/api/v4/docs/import-csv' && method === 'POST') {
+      const body = await readJsonBody(req);
+      const parsed = docMgmt.parseCsvSimple(body.csv || '');
+      const imported = parsed.map(r => docMgmt.upsertRegisterDoc(db.db, r));
+      return sendJson(res, 201, { ok: true, importedCount: imported.length, items: imported });
+    }
+    if (pathname === '/api/v4/docs/export' && method === 'GET') {
+      const q = parsedUrl.query || {};
+      const fmt = String(q.format || 'xlsx').toLowerCase();
+      const period = String(q.period || 'month');
+      const items = docMgmt.listRegisterDocs(db.db, { register_type: q.type });
+      const report = docMgmt.computeDocReport(items, period);
+      let buf, ct, fn;
+      if (fmt === 'csv') {
+        buf = docMgmt.exportRegisterCsv(items); ct = 'text/csv; charset=utf-8'; fn = 'VP360_SoCongVan.csv';
+      } else if (fmt === 'docx') {
+        buf = docMgmt.exportDocReportDocx(report); ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'; fn = `VP360_BaoCao_${period}.docx`;
+      } else if (fmt === 'pdf') {
+        buf = docMgmt.exportDocReportPdf(report); ct = 'application/pdf'; fn = `VP360_BaoCao_${period}.pdf`;
+      } else {
+        buf = docMgmt.exportRegisterXlsx(items); ct = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'; fn = 'VP360_SoCongVan.xlsx';
+      }
+      res.writeHead(200, { 'Content-Type': ct, 'Content-Disposition': `attachment; filename="${fn}"` });
+      return res.end(buf);
+    }
+    if (pathname === '/api/v4/docs/sheets/sync' && method === 'POST') {
+      const secPol = db.getSecurityPolicy();
+      const items = docMgmt.listRegisterDocs(db.db);
+      const prep = docMgmt.prepareSheetsSyncPayload(items, secPol);
+      if (!prep.allowed) {
+        return sendJson(res, 403, { ok: false, status: prep.reason, error: prep.message });
+      }
+      if (!prep.oauthConfigured) {
+        return sendJson(res, 503, {
+          ok: false,
+          status: 'BLOCKED_NO_OAUTH_CREDENTIAL',
+          exportedCount: prep.exportedCount,
+          skippedRestricted: prep.skippedRestricted,
+          offlineAlternative: '/api/v4/docs/export?format=xlsx',
+          message: 'Chưa cấu hình Google Sheets OAuth Credential. Dùng nút Xuất XLSX để nhập trực tiếp vào Google Sheets.'
+        });
+      }
+      return sendJson(res, 200, { ok: true, direction: prep.direction, exportedCount: prep.exportedCount, skippedRestricted: prep.skippedRestricted });
     }
 
     return sendJson(res, 404, { error: 'Endpoint /api/v4 không tồn tại.' });

@@ -40,12 +40,12 @@ const vpRc = mVp?.channels?.rc;
 const vpStable = mVp?.channels?.stable;
 const ocrStable = mOcr?.channels?.stable;
 
-check('GATE-01: Manifest has VP360 RC 4.1.0-rc.4 & Stable Legacy 3.6.0 & Node 22.5+',
-  vpRc?.version === '4.1.0-rc.4' && vpStable?.version === '3.6.0' && vpRc?.outlookIncluded === false &&
+check('GATE-01: Manifest has VP360 RC 4.1.0-rc.5 & Stable Legacy 3.6.0 & Node 22.5+',
+  vpRc?.version === '4.1.0-rc.5' && vpStable?.version === '3.6.0' && vpRc?.outlookIncluded === false &&
   String(vpRc?.systemRequirements || '').includes('Node.js 22.5+'));
 
-check('GATE-02: Manifest has VietNamOCR Pro Stable 3.5.1',
-  ocrStable?.version === '3.5.1' && ocrStable?.channel === 'stable');
+check('GATE-02: Manifest has VietNamOCR Pro 3.5.2',
+  ocrStable?.version === '3.5.2' && ocrStable?.channel === 'stable');
 
 // 2. Verify data/products.json sync
 const products = JSON.parse(readUtf8('data/products.json'));
@@ -97,27 +97,27 @@ const ocrHtml = readUtf8('products/vietnam-ocr.html');
 const dlHtml = readUtf8('downloads.html');
 const readmeMd = readUtf8('README.md');
 
-check('GATE-06: index.html synced to VP360 4.1.0-rc.4 & VietNamOCR 3.5.1 (no v3.6.0/rc.9/Outlook)',
-  indexHtml.includes('4.1.0-rc.4') && indexHtml.includes('3.5.1') &&
+check('GATE-06: index.html synced to VP360 4.1.0-rc.5 & VietNamOCR 3.5.2 (no v3.6.0/rc.9/Outlook)',
+  indexHtml.includes('4.1.0-rc.5') && indexHtml.includes('3.5.2') &&
   !/data-vbtm-version>v3\.6\.0|4\.0\.0-rc\.9|Outlook/i.test(indexHtml));
 
-check('GATE-07: products/vp360.html synced to 4.1.0-rc.4 (zero rc.9 / Outlook)',
-  vpHtml.includes('4.1.0-rc.4') && !/4\.0\.0-rc\.9|Outlook/i.test(vpHtml));
+check('GATE-07: products/vp360.html synced to 4.1.0-rc.5 (zero rc.9 / Outlook)',
+  vpHtml.includes('4.1.0-rc.5') && !/4\.0\.0-rc\.9|Outlook/i.test(vpHtml));
 
-check('GATE-08: products/vietnam-ocr.html synced to 3.5.1 (zero v4.0 Pro Ultimate / VBTM Pro 2.5.0)',
-  ocrHtml.includes('3.5.1') && !/v4\.0 Pro Ultimate|VBTM Pro 2\.5\.0|VBTM Pro v3\.6\.0/i.test(ocrHtml));
+check('GATE-08: products/vietnam-ocr.html synced to 3.5.2 (zero v4.0 Pro Ultimate / VBTM Pro 2.5.0)',
+  ocrHtml.includes('3.5.2') && !/v4\.0 Pro Ultimate|VBTM Pro 2\.5\.0|VBTM Pro v3\.6\.0/i.test(ocrHtml));
 
 check('GATE-09: README.md synced (zero 2.2.4 / 3.2 Pro)',
-  readmeMd.includes('4.1.0-rc.4') && readmeMd.includes('3.5.1') && !/2\.2\.4|3\.2 Pro/i.test(readmeMd));
+  readmeMd.includes('4.1.0-rc.5') && readmeMd.includes('3.5.2') && !/2\.2\.4|3\.2 Pro/i.test(readmeMd));
 
-check('GATE-10: downloads.html uses Red & Gold theme & manifest',
-  dlHtml.includes('red-gold-theme') && dlHtml.includes('software-hub-manifest.json'));
+check('GATE-10: downloads.html uses Fluent Red & Gold theme & manifest',
+  dlHtml.includes('fluent-theme') && dlHtml.includes('software-hub-manifest.json'));
 
-// 6. Verify Red & Gold Design System tokens & logo assets
+// 6. Verify Fluent Red & Gold Design System tokens & logo assets
 const themeCss = readUtf8('css/vp360-theme.css');
-const requiredHex = ['#8B0000', '#B91C1C', '#650B0B', '#D4A017', '#FFD700', '#FFF9EF', '#241818'];
+const requiredHex = ['#820D16', '#550810', '#C9A24D', '#F8F7F4', '#FFFFFF', '#242424', '#6B625C', '#E7E0D6'];
 const missingHex = requiredHex.filter(hex => !themeCss.toUpperCase().includes(hex));
-check('GATE-11: Red & Gold Design System tokens present in css/vp360-theme.css', missingHex.length === 0, missingHex.join(','));
+check('GATE-11: Fluent Red & Gold Design System tokens present in css/vp360-theme.css', missingHex.length === 0, missingHex.join(','));
 
 const logoFiles = [
   'assets/software-hub-logo.svg', 'assets/software-hub-logo.png',
@@ -136,7 +136,9 @@ const historical = [
   'VP360-Setup-4.0.0-rc.9.exe',
   'VP360-Setup-4.1.0-rc.1.exe',
   'VP360-Setup-4.1.0-rc.2.exe',
-  'VP360-Setup-4.1.0-rc.3.exe'
+  'VP360-Setup-4.1.0-rc.3.exe',
+  'VP360-Setup-4.1.0-rc.4.exe',
+  'VietNamOCR-Setup-3.5.1-x64.exe'
 ];
 const missingHist = historical.filter(f => !fs.existsSync(path.join(ROOT, 'downloads', f)));
 const origOcr350Ok = sha256File(path.join(ROOT, 'downloads', 'VietNamOCR-Setup-3.5.0-x64.exe')) === '918a136c9ebed1d044009a7f9642ed27a9372f67cce7ecb4360978d74af8b61b';

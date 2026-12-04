@@ -1,135 +1,313 @@
 /* ==========================================================================
-   SOFTWARE HUB — RED & GOLD DESIGN SYSTEM (SINGLE SOURCE OF TRUTH)
-   Unified across Software Hub, VP360 Smart Office & VietNamOCR Pro
-   Palette:
-     Primary Dark Red : #8B0000
-     Primary Red      : #B91C1C
-     Dark Burgundy    : #650B0B
-     Gold Accent      : #D4A017
-     Bright Gold      : #FFD700
-     Cream Background : #FFF9EF (Light Mode)
-     White Surface    : #FFFFFF
-     Dark Background  : #241818 (Dark Mode)
-     Success Green    : #16A34A / #22C55E (semantic success preserved)
+   SOFTWARE HUB — RED & GOLD PROFESSIONAL FLUENT DESIGN SYSTEM
+   Inspired by Microsoft Fluent Design & Modern Windows Desktop Apps
+   Palette (Restrained & Executive):
+     Primary Red      : #820D16
+     Deep Burgundy    : #550810
+     Metallic Gold    : #C9A24D
+     Background       : #F8F7F4
+     Surface          : #FFFFFF
+     Active Tint      : #FBECEF
+     Text             : #242424
+     Secondary Text   : #6B625C
+     Border           : #E7E0D6
+     Success Green    : #15803D
+     Warning Amber    : #B45309
    ========================================================================== */
 
 :root,
-html[data-theme="dark"] {
-  --sh-red-dark: #8B0000;
-  --sh-red-primary: #B91C1C;
-  --sh-burgundy: #650B0B;
-  --sh-gold: #D4A017;
-  --sh-gold-bright: #FFD700;
-  --sh-cream: #FFF9EF;
-  --sh-white: #FFFFFF;
-  --sh-dark-bg: #241818;
-  --sh-dark-surface: #331B1B;
-  --sh-success: #22C55E;
+html[data-theme="light"] {
+  --sh-red: #820D16;
+  --sh-burgundy: #550810;
+  --sh-gold: #C9A24D;
+  --sh-bg: #F8F7F4;
+  --sh-surface: #FFFFFF;
+  --sh-surface-alt: #F3F0EA;
+  --sh-active-tint: #FBECEF;
+  --sh-text: #242424;
+  --sh-text-secondary: #6B625C;
+  --sh-border: #E7E0D6;
+  --sh-success: #15803D;
+  --sh-success-bg: #DCFCE7;
+  --sh-warn: #B45309;
+  --sh-warn-bg: #FEF3C7;
 
-  --bg-primary: #241818;
-  --bg-secondary: #331B1B;
-  --accent-color: #FFD700;
-  --accent-secondary: #D4A017;
-  --text-main: #FFF9EF;
-  --text-secondary: #FDE68A;
-  --text-muted: #E5C78A;
-  --glass-bg: rgba(101, 11, 11, 0.78);
-  --glass-bg-hover: rgba(139, 0, 0, 0.86);
-  --glass-border: rgba(212, 160, 23, 0.42);
-  --glass-border-hover: rgba(255, 215, 0, 0.80);
-  --glass-shadow: 0 20px 48px rgba(24, 6, 6, 0.60), inset 0 1px 1px rgba(255, 215, 0, 0.28);
+  --bg-primary: #F8F7F4;
+  --bg-secondary: #FFFFFF;
+  --accent-color: #820D16;
+  --accent-secondary: #C9A24D;
+  --text-main: #242424;
+  --text-secondary: #6B625C;
+  --text-muted: #6B625C;
+  --glass-bg: #FFFFFF;
+  --glass-bg-hover: #FAF8F5;
+  --glass-border: #E7E0D6;
+  --glass-border-hover: #C9A24D;
+  --glass-shadow: 0 1px 3px rgba(36, 36, 36, 0.06), 0 4px 12px rgba(36, 36, 36, 0.04);
+  --font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 }
 
-html[data-theme="light"] {
-  --bg-primary: #FFF9EF;
-  --bg-secondary: #FFFFFF;
-  --accent-color: #B91C1C;
-  --accent-secondary: #D4A017;
-  --text-main: #241818;
-  --text-secondary: #650B0B;
-  --text-muted: #7C2D12;
-  --glass-bg: rgba(255, 255, 255, 0.94);
-  --glass-bg-hover: rgba(255, 249, 239, 0.99);
-  --glass-border: rgba(185, 28, 28, 0.26);
-  --glass-border-hover: rgba(212, 160, 23, 0.72);
-  --glass-shadow: 0 12px 32px rgba(101, 11, 11, 0.10), inset 0 1px 1px #FFFFFF;
+html[data-theme="dark"] {
+  --sh-red: #820D16;
+  --sh-burgundy: #550810;
+  --sh-gold: #C9A24D;
+  --sh-bg: #1B1918;
+  --sh-surface: #252221;
+  --sh-surface-alt: #2F2B29;
+  --sh-active-tint: rgba(130, 13, 22, 0.28);
+  --sh-text: #F5F2EE;
+  --sh-text-secondary: #C2B8B0;
+  --sh-border: #3D3633;
+  --sh-success: #22C55E;
+  --sh-success-bg: rgba(21, 128, 61, 0.22);
+  --sh-warn: #F59E0B;
+  --sh-warn-bg: rgba(180, 83, 9, 0.22);
+
+  --bg-primary: #1B1918;
+  --bg-secondary: #252221;
+  --accent-color: #C9A24D;
+  --accent-secondary: #820D16;
+  --text-main: #F5F2EE;
+  --text-secondary: #C2B8B0;
+  --text-muted: #A89E96;
+  --glass-bg: #252221;
+  --glass-bg-hover: #2F2B29;
+  --glass-border: #3D3633;
+  --glass-border-hover: #C9A24D;
+  --glass-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Remove heavy ambient blobs & frosted blur for crisp Fluent performance on low-spec PCs */
+body.vp360-theme .ambient-mesh,
+body.red-gold-theme .ambient-mesh,
+body.fluent-theme .ambient-mesh {
+  display: none !important;
 }
 
 body.vp360-theme,
-body.red-gold-theme {
-  background: linear-gradient(145deg, #241818 0%, #650B0B 52%, #8B0000 100%) !important;
-  color: var(--text-main);
+body.red-gold-theme,
+body.fluent-theme {
+  background: var(--sh-bg) !important;
+  color: var(--sh-text) !important;
+  font-family: var(--font-sans) !important;
+  line-height: 1.5;
 }
 
-html[data-theme="light"] body.vp360-theme,
-html[data-theme="light"] body.red-gold-theme {
-  background: linear-gradient(145deg, #FFF9EF 0%, #FFF3DE 55%, #FCE8D5 100%) !important;
-  color: #241818;
+/* Executive Crimson Top Brand Header with subtle Metallic Gold bottom accent */
+body.fluent-theme .site-header,
+body.vp360-theme .site-header,
+body.red-gold-theme .site-header {
+  background: var(--sh-red) !important;
+  border-bottom: 2px solid var(--sh-gold) !important;
+  box-shadow: 0 2px 8px rgba(85, 8, 16, 0.16) !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 !important;
 }
 
-body.vp360-theme .ambient-blob.blob-1,
-body.red-gold-theme .ambient-blob.blob-1 {
-  background: radial-gradient(circle, rgba(185, 28, 28, 0.34), transparent 70%) !important;
-}
-body.vp360-theme .ambient-blob.blob-2,
-body.red-gold-theme .ambient-blob.blob-2 {
-  background: radial-gradient(circle, rgba(212, 160, 23, 0.24), transparent 70%) !important;
-}
-body.vp360-theme .ambient-blob.blob-3,
-body.red-gold-theme .ambient-blob.blob-3 {
-  background: radial-gradient(circle, rgba(139, 0, 0, 0.32), transparent 70%) !important;
-}
-body.vp360-theme .ambient-blob.blob-4,
-body.red-gold-theme .ambient-blob.blob-4 {
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.16), transparent 70%) !important;
+body.fluent-theme .glass-nav,
+body.vp360-theme .glass-nav,
+body.red-gold-theme .glass-nav {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px !important;
 }
 
+body.fluent-theme .brand-title,
+body.vp360-theme .brand-title,
+body.red-gold-theme .brand-title {
+  color: #FFFFFF !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 1.02rem !important;
+  letter-spacing: -0.01em;
+}
+
+body.fluent-theme .brand-sub,
+body.vp360-theme .brand-sub,
+body.red-gold-theme .brand-sub {
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 0.78rem !important;
+}
+
+body.fluent-theme .nav-link,
+body.vp360-theme .nav-link,
+body.red-gold-theme .nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 500 !important;
+  font-size: 0.90rem !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+body.fluent-theme .nav-link:hover,
+body.vp360-theme .nav-link:hover,
+body.red-gold-theme .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+
+body.fluent-theme .nav-link.active,
+body.vp360-theme .nav-link.active,
+body.red-gold-theme .nav-link.active {
+  background: var(--sh-burgundy) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 -2px 0 var(--sh-gold) !important;
+}
+
+body.fluent-theme .glass-btn-icon,
+body.vp360-theme .glass-btn-icon,
+body.red-gold-theme .glass-btn-icon {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+}
+
+/* Crisp White Fluent Surfaces */
+body.fluent-theme .detail-hero-box,
+body.fluent-theme .features-box,
+body.fluent-theme .product-card,
+body.fluent-theme .feature-glass-card,
+body.fluent-theme .studio-box,
+body.vp360-theme .detail-hero-box,
+body.vp360-theme .features-box,
+body.vp360-theme .product-card,
+body.vp360-theme .feature-glass-card,
+body.vp360-theme .studio-box,
+body.red-gold-theme .detail-hero-box,
+body.red-gold-theme .features-box,
+body.red-gold-theme .product-card,
+body.red-gold-theme .feature-glass-card,
+body.red-gold-theme .studio-box {
+  background: var(--sh-surface) !important;
+  border: 1px solid var(--sh-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--sh-text) !important;
+}
+
+body.fluent-theme .studio-topbar,
+body.vp360-theme .studio-topbar,
+body.red-gold-theme .studio-topbar {
+  background: var(--sh-surface-alt) !important;
+  border-bottom: 1px solid var(--sh-border) !important;
+  color: var(--sh-text) !important;
+}
+
+/* Consistent Fluent Buttons */
+body.fluent-theme .btn-glass-primary,
+body.fluent-theme .btn-tool.primary,
 body.vp360-theme .btn-glass-primary,
 body.vp360-theme .btn-tool.primary,
 body.red-gold-theme .btn-glass-primary,
 body.red-gold-theme .btn-tool.primary {
-  background: linear-gradient(135deg, #8B0000 0%, #B91C1C 60%, #D4A017 100%) !important;
+  background: var(--sh-red) !important;
   color: #FFFFFF !important;
-  border: 1px solid #FFD700 !important;
-  box-shadow: 0 6px 20px rgba(139, 0, 0, 0.45);
+  border: 1px solid var(--sh-burgundy) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 2px rgba(85, 8, 16, 0.18) !important;
+  font-weight: 600 !important;
 }
 
+body.fluent-theme .btn-glass-primary:hover,
+body.fluent-theme .btn-tool.primary:hover,
 body.vp360-theme .btn-glass-primary:hover,
 body.vp360-theme .btn-tool.primary:hover,
 body.red-gold-theme .btn-glass-primary:hover,
 body.red-gold-theme .btn-tool.primary:hover {
-  background: linear-gradient(135deg, #B91C1C 0%, #8B0000 55%, #FFD700 100%) !important;
-  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.45);
+  background: var(--sh-burgundy) !important;
+  border-color: var(--sh-gold) !important;
 }
 
+body.fluent-theme .btn-tool,
+body.vp360-theme .btn-tool,
+body.red-gold-theme .btn-tool {
+  background: var(--sh-surface) !important;
+  color: var(--sh-text) !important;
+  border: 1px solid var(--sh-border) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.fluent-theme .btn-tool:hover,
+body.vp360-theme .btn-tool:hover,
+body.red-gold-theme .btn-tool:hover {
+  background: var(--sh-active-tint) !important;
+  border-color: var(--sh-red) !important;
+  color: var(--sh-red) !important;
+}
+
+body.fluent-theme .btn-tool.active,
+body.vp360-theme .btn-tool.active,
+body.red-gold-theme .btn-tool.active {
+  background: var(--sh-active-tint) !important;
+  color: var(--sh-red) !important;
+  border-color: var(--sh-red) !important;
+  font-weight: 600 !important;
+}
+
+/* Badges & Version Pills (Restrained) */
+body.fluent-theme .card-version,
+body.fluent-theme .badge-featured,
 body.vp360-theme .card-version,
 body.vp360-theme .badge-featured,
 body.red-gold-theme .card-version,
 body.red-gold-theme .badge-featured {
-  background: rgba(212, 160, 23, 0.20) !important;
-  color: #FFD700 !important;
-  border: 1px solid rgba(255, 215, 0, 0.55) !important;
+  background: var(--sh-active-tint) !important;
+  color: var(--sh-red) !important;
+  border: 1px solid rgba(130, 13, 22, 0.24) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
 }
 
-html[data-theme="light"] body.vp360-theme .card-version,
-html[data-theme="light"] body.vp360-theme .badge-featured,
-html[data-theme="light"] body.red-gold-theme .card-version,
-html[data-theme="light"] body.red-gold-theme .badge-featured {
-  background: rgba(185, 28, 28, 0.10) !important;
-  color: #8B0000 !important;
-  border: 1px solid rgba(185, 28, 28, 0.35) !important;
+html[data-theme="dark"] body.fluent-theme .card-version,
+html[data-theme="dark"] body.vp360-theme .card-version,
+html[data-theme="dark"] body.red-gold-theme .card-version {
+  color: var(--sh-gold) !important;
+  border-color: rgba(201, 162, 77, 0.45) !important;
 }
 
-body.vp360-theme .detail-hero-box,
-body.vp360-theme .features-box,
-body.vp360-theme .glass-nav,
-body.red-gold-theme .detail-hero-box,
-body.red-gold-theme .features-box,
-body.red-gold-theme .glass-nav {
-  border-color: rgba(212, 160, 23, 0.38) !important;
+body.fluent-theme .section-heading,
+body.vp360-theme .section-heading,
+body.red-gold-theme .section-heading,
+body.fluent-theme h1,
+body.fluent-theme h2,
+body.fluent-theme h3 {
+  color: var(--sh-text) !important;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
 }
 
-/* Preserve neutral white A4 document/preview & OCR paper surfaces */
+/* Accessible Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--sh-gold) !important;
+  outline-offset: 2px !important;
+}
+
+/* Footer */
+body.fluent-theme .site-footer,
+body.vp360-theme .site-footer,
+body.red-gold-theme .site-footer {
+  background: var(--sh-surface) !important;
+  border-top: 1px solid var(--sh-border) !important;
+  color: var(--sh-text-secondary) !important;
+}
+
+/* Preserve neutral pure white A4 document & OCR surfaces regardless of app theme */
 .a4-preview-page,
 .a4-paper,
 #previewPaper,
@@ -140,10 +318,24 @@ body.red-gold-theme .glass-nav {
   color: #111827 !important;
 }
 
-/* Semantic success indicators remain green */
-.status-ok,
-.badge-success,
-.badge-stable,
-.status-indicator-dot {
-  --semantic-success: #16A34A;
+/* Fluent Details / Advanced Disclosure */
+details.fluent-disclosure {
+  background: var(--sh-surface-alt);
+  border: 1px solid var(--sh-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+details.fluent-disclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sh-red);
+  font-size: 0.92rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+html[data-theme="dark"] details.fluent-disclosure summary {
+  color: var(--sh-gold);
 }

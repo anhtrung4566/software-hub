@@ -1,0 +1,13 @@
+ĐIỀU KHOẢN SỬ DỤNG — SOFTWARE HUB (VP360 SMART OFFICE & VIETNAMOCR PRO)
+
+1. Phạm vi sử dụng
+Phần mềm thuộc hệ sinh thái Software Hub phục vụ công tác soạn thảo, chuẩn hóa thể thức văn bản hành chính (Hướng dẫn 05-HD/VPTW, Nghị định 30/2020/NĐ-CP), quản lý công việc và số hóa tài liệu tiếng Việt.
+
+2. Nguyên tắc bảo mật dữ liệu (Offline-First)
+- Toàn bộ văn bản, cơ sở dữ liệu SQLite, từ điển và cấu hình của người dùng được lưu trữ cục bộ trên máy tính cá nhân (%LOCALAPPDATA%\VP360 và %LOCALAPPDATA%\VietNamOCR).
+- Phần mềm không thu thập dữ liệu ẩn, không bắt buộc đăng nhập tài khoản và không bắt buộc nhập API Key đám mây.
+- Khi nâng cấp hoặc gỡ cài đặt, trình cài đặt mặc định GIỮ NGUYÊN toàn bộ thư mục dữ liệu người dùng.
+
+3. Trạng thái phát hành & Chữ ký số
+- VP360 Smart Office 4.1.0-rc.5 là bản phát hành thử nghiệm (Release Candidate).
+- Bộ cài đặt hiện ở trạng thái UNSIGNED; người dùng có thể đối chiếu mã kiểm tra toàn vẹn SHA-256 công bố tại Trung tâm Tải xuống Software Hub.
