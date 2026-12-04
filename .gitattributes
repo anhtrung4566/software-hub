@@ -1,0 +1,17 @@
+# Preserve exact byte integrity for vendored assets and binary packages across OSes
+assets/vendor/** -text
+downloads/** binary
+*.min.js -text
+*.min.mjs -text
+*.ico binary
+*.png binary
+*.exe binary
+*.zip binary
+
+# Keep consistent LF for JavaScript/JSON/CSS/HTML sources
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
