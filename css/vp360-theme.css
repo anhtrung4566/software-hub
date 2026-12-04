@@ -124,6 +124,8 @@ body.fluent-theme .brand-title,
 body.vp360-theme .brand-title,
 body.red-gold-theme .brand-title {
   color: #FFFFFF !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   font-weight: 700 !important;
   font-size: 1.02rem !important;
   letter-spacing: -0.01em;
